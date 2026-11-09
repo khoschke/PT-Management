@@ -884,3 +884,28 @@ Reminders only. Each gets scoped and built in its own session.
   record the trainer can read. Karl's own observations about a trainer belong
   in `docs/pt-development-coaching-notes.md`, which is private to him. Do not
   merge the two.
+- **Karl's onboarding into Georgio's new gym system** — agreed in principle,
+  undated (9 Nov 2026). Georgio wants a long conversation with Karl about AI
+  and integrating the gym's systems so its processes run more smoothly. It is
+  happening after an operation Georgio is due to have, so there is no date and
+  **this is the item on this list most likely to quietly disappear.**
+  **How Karl frames it, and the framing matters:** not a negotiation between
+  two systems, but his onboarding as PT Manager into a new Fitaz Gym system
+  that Georgio is building. He is the stakeholder being brought in, not a rival
+  builder. Approach it that way.
+  **Context a future session will need:**
+  - Georgio is building software of his own. It already covers a group fitness
+    and front-of-house timetable, and on 27 Oct 2026 he wrote that "if I was to
+    go one stop further it will eventually replace GymMaster".
+  - He built Karl a GymMaster MCP in late October to give him better leverage
+    over GymMaster data.
+  - Karl asked him for three member tags (currently training with a PT, which
+    trainer, previously trained but no longer). That request is still open and
+    is the prerequisite for every PT metric, including the parked sign-up tick
+    box above.
+  - Karl's own asks for the timetable, sent 4 Nov: member engagement tracking
+    and automated lead follow-up metrics.
+  - The PT portal in this repository is the system of record for PT leads. How
+    the two fit together has never been discussed.
+  **Next step:** find out roughly when the operation is, so the follow-up has
+  something to anchor to rather than "down the track".
