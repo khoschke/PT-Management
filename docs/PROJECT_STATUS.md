@@ -356,10 +356,24 @@ strength". Change it in that one file and it flows to both sides.
   - `src/lib/onboarding/activity-keys.json` lists every workbook activity key
     that has shipped. Renaming or removing one fails CI, because it orphans
     trainers' saved answers. Add new keys to it.
-  - **Not covered:** React components and anything needing a browser or the
-    live database. The PR #60 workbook crash was in client components, so a
-    component test pass (Vitest + jsdom + Testing Library) is the obvious next
-    step. A green suite still says nothing about production.
+  - **Component tests (added 2 Dec 2026).** The workbook's two autosaving
+    client components, `ActivityField` and `PartStatusControl`, have tests
+    beside them as `src/app/onboarding/components/*.test.tsx`, using jsdom and
+    React Testing Library. Each was written against one of the three PR #60
+    faults and seen to go red with that fault put back: a failed save does not
+    crash the page, a failed answer stays unsaved and retries when the tab
+    comes back, and a failed status change puts back the saved status. The
+    server actions are mocked, so they need no credentials either. They run
+    with everything else under `npm test`.
+  - How the two kinds share one config: `vitest.config.ts` picks up
+    `src/**/*.test.{ts,tsx}` in the node environment. A component test opts
+    into the browser-like one with a `// @vitest-environment jsdom` comment on
+    its first line, so the unit tests run exactly as before. Render through
+    `src/test/CrashCatcher.tsx` to see a crash as text rather than a thrown
+    error.
+  - **Not covered:** the other React components, real browser behaviour (a
+    phone actually suspending a tab) and the live database. A green suite
+    still says nothing about production.
 - Verify changes in a real browser with screenshots where it matters
   (thoroughness is preferred over speed here).
 - **Branches merged via PR delete themselves.** "Automatically delete head
@@ -1187,7 +1201,7 @@ Unit tests and CI are in place: see "Working practices" above for what is
 covered and how to run it. The September branch
 `claude/superpowers-setup-jkjgnn` was used as a specification and rebuilt on
 current code, not merged. Karl deleted it on 2 December 2026. Its `verify-live-state` skill was deliberately not
-carried over. Next pass: component tests for the workbook's client components.
+carried over. Component tests for the workbook's client components followed on 2 Dec 2026.
 
 Two faults the tests surfaced, for their own sessions:
 
