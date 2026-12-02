@@ -93,7 +93,7 @@ export const part9: OnboardingPart = {
         "**Sales metrics (weekly):** leads contacted, booked consults, consults reaching a sales chat, sign-ons. Orientation while building your book: contact 5-10 leads/week, turn about half into booked consults, sign roughly 4-6 of every 10 you sit down with.",
         "**Business metrics (weekly):** paid sessions delivered, active paying clients, recurring revenue, sessions per client (two a week is the default for meaningful progress). A PT ramping up builds toward 15-20 active clients in six months; established sits around 25-35 active clients and 20-30 sessions/week.",
         "**Experience metrics (monthly):** churn, average length of stay, referrals. Healthy is roughly: monthly churn under 5%, average stay 9-12+ months, a referral or two a month. A churn spike with falling referrals is an experience problem, not a marketing one.",
-        "The Fitaz Business Health Tracker builds all three straight into a weekly log, monthly log, and a live dashboard against targets. Use it rather than a spreadsheet from scratch.",
+        "The Fitaz Gym Business Health Tracker builds all three straight into a weekly log, monthly log, and a live dashboard against targets. Use it rather than a spreadsheet from scratch.",
       ],
       activities: [
         { key: "business-health-tracking-plan", prompt: "Which numbers will you track each week and each month, and where will you keep them?", multiline: true },

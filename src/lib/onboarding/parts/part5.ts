@@ -103,7 +103,7 @@ export const part5: OnboardingPart = {
       heading: "Spotting red flags and referral triggers",
       body: [
         "Part of your job is knowing when not to train someone until a doctor has signed off. This protects the client, and it protects you and Fitaz Gym.",
-        "**PAR-Q** (Physical Activity Readiness Questionnaire): a short standard health screen. The Fitaz waiver's health questions do this job. If a prospect ticks one, treat it as a flag to investigate, not an automatic no.",
+        "**PAR-Q** (Physical Activity Readiness Questionnaire): a short standard health screen. The Fitaz Gym waiver's health questions do this job. If a prospect ticks one, treat it as a flag to investigate, not an automatic no.",
         "**Get medical clearance before training when a client reports:** chest pain or heart trouble, dizziness or fainting, uncontrolled high blood pressure, recent surgery/injury or an acute condition, pregnancy (especially first or with complications), an unstable chronic condition (diabetes, asthma, epilepsy, arthritis), or anything that makes you hesitate (your gut counts as a trigger).",
         "When a trigger comes up: you don't diagnose and you don't push on regardless. Pause the physical side and refer out. You can still build rapport, set goals, and plan in the meantime.",
       ],

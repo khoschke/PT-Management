@@ -91,6 +91,8 @@ Adjust to fit the surrounding text.
 
 ### 4. "Fitaz" always reads "Fitaz Gym" (logged 15 Nov 2026)
 
+**Portal DONE 2 Dec 2026.** The last two bare mentions fixed: Part 5 ("the Fitaz Gym waiver's health questions") and Part 9 ("the Fitaz Gym Business Health Tracker"; the Drive file is "Part 9 - Business Health Tracker", so no file name is affected). "FitazFK" in Part 1 is left as is: it is the business's former name, not a short form. **Masters: still to check** at the January rebuild.
+
 **Where:** The whole workbook: PT portal, per-part sources, both combined masters, PDFs and .md.
 
 **What:** Every mention of "Fitaz" on its own should read "Fitaz Gym".
@@ -185,6 +187,8 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 **Built 18 Nov 2026 (branch `claude/tender-gauss-hfm632`, migration `0021_own_leads.sql`, not yet applied).** As designed above. The Part 7 lead process section and the Part 6 "Tracking marketing performance" section now point PTs to Add my own lead. Tested on a throwaway database: own and unverified-list saves, the 48-hour clock, duplicates blocked (including a +61 number and a lead who had opted out), "Other" needs a description, staff and anon refused.
 
 ### 9. Rename "PT Onboarding" to "PT Workbook" (logged 15 Nov 2026, updated same day)
+
+**Portal DONE 2 Dec 2026** for everything visible: nav, workbook header and overview were renamed 18 Nov; the last label (the parts menu's screen-reader label, "Onboarding parts") now reads "Workbook parts". Browser tab titles are each part's own title, so nothing to rename there. Link paths stay `/onboarding/` (no redirect built, which the decision below allows). **Masters: the document title line** ("Fitaz Gym Personal Trainer Onboarding") **is still to do** at the January rebuild.
 
 **Where:** Every visible title and label: PT portal headings, buttons, navigation and page titles, plus the titles inside the workbook documents. PT portal and masters.
 
@@ -413,9 +417,9 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 **What:** In development session 6 (16 Nov), Dylan walked the team through presenting pricing as a short slide deck rather than a number said out loud. He approved the structure and his own slides going into the workbook on 24 Nov, credited as "Dylan Heycox, INTNT Performance". Template: Canva design `DAHbtJbCaSg`, "Visual Pricing Template", in the Fitaz Gym account.
 
-**Portal: applied 2 Dec 2026** (branch `claude/part7-visual-pricing-item-19`): the sequence, the reasoning, the credit line, the example-not-policy framing, a new activity (`visual-pricing-problems`), and a manager note on sharing. Template figures framed as Taylor's example split, per the figure rule.
+**Portal: shipped 2 Dec 2026** (PR #69, merged): the sequence, the reasoning, the credit line, the example-not-policy framing, a new activity (`visual-pricing-problems`), and a manager note on sharing. Template figures framed as Taylor's example split, per the figure rule.
 
-**Template link (Karl, 2 Dec 2026):** view-only, `https://canva.link/0yvcb61fuys728i` (anyone with the link can view). The template is a guide for PTs to look at, not a file to copy and edit, so the section tells them to build their own version. Never swap in an edit link. Note: the template's own page 1 read-me still says "Duplicate it, replace everything in [square brackets]", which no longer matches.
+**Template link (Karl, 2 Dec 2026):** view-only, `https://canva.link/0yvcb61fuys728i` (anyone with the link can view). The template is a guide for PTs to look at, not a file to copy and edit, so the section tells them to build their own version. Never swap in an edit link. Canva template reworded to match on 2 Dec 2026: page 1 read-me is now view-and-build-your-own, the credit reads "Dylan Heycox, INTNT Performance", and page 9 says "Think hard before discounting" rather than "Never discount the rate".
 
 **Masters:** deferred to the January rebuild with everything else (Karl, 2 Dec 2026). Full text for the masters is in the Claude project doc `claude/part7-visual-pricing-item-19.md`.
 
