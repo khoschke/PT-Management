@@ -181,7 +181,7 @@ describe("rule 3: goal and availability scoring", () => {
     );
 
     expect(result?.trainer.id).toBe("two");
-    expect(result?.reason).toContain("Shares 2 goals (Weight loss, Increase strength)");
+    expect(result?.reason).toContain("Shares 2 tags (Weight loss, Increase strength)");
   });
 
   it("gives no availability credit when the member will take either slot", () => {
@@ -245,7 +245,7 @@ describe("the reason shown to the manager", () => {
     );
 
     expect(result?.reason).toBe(
-      "Matches gender preference (female), shares 1 goal (Weight loss); 2 active leads on their books.",
+      "Matches gender preference (female), shares 1 tag (Weight loss); 2 active leads on their books.",
     );
   });
 

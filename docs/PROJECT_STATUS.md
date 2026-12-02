@@ -499,27 +499,32 @@ a shallow clone. A session that had trusted it would have rewritten ten correct
 rows into a panic. Run `git rev-parse --is-shallow-repository` before you
 believe a single "unmerged".
 
-### Snapshot, 19 November 2026 (verified with the command above, on a full clone)
+### Snapshot, 2 December 2026 (verified with the command above, on a full clone)
 
-Every row in the table below was checked and every one was already right. The
-only correction this pass needed was to the command itself, above.
+Every remaining row was checked against the command and was right. Three rows
+were removed because their branches no longer exist, all deleted on merge:
+`claude/gym-nurture-email-design-uw9nvu` (PR #65),
+`claude/pt-onboarding-workbook-updates-xmrtqs` and `claude/tender-gauss-hfm632`.
+Their work is on production and their detail is under Outstanding.
 
-**Branches not in this table.** The command also lists `ccr-9a0af25a-7urz50`,
-`ccr-a32f1d93-nm4hq5`, `claude/modest-tesla-anh612`,
-`claude/superpowers-setup-jkjgnn`, `claude/weekly-fitness-standup-1h0mzj` and
-`claude/pt-email-nurture-flow-t2e5e7`, all carrying unmerged commits. They are
-deliberately not given rows here, because this session does not know what they
-are and a row guessing at a workstream is worse than no row. Whoever owns one:
-add it, or delete the branch.
+**The one branch not in this table.** The command also lists
+`claude/modest-tesla-anh612`, carrying 1 unmerged commit. It is deliberately
+not given a row, because no session so far knows what it is and a row guessing
+at a workstream is worse than no row. Whoever owns it: add it, or delete the
+branch.
+
+The other unowned branches the 19 November snapshot named are gone:
+`claude/superpowers-setup-jkjgnn` (deleted 2 December 2026, its tests rebuilt
+on current code in PR #63), `claude/weekly-fitness-standup-1h0mzj`,
+`ccr-9a0af25a-7urz50` and `ccr-a32f1d93-nm4hq5` (deleted 19 November 2026), and
+`claude/pt-email-nurture-flow-t2e5e7` (merged in PR #64 and deleted with it).
 
 The three branches the August reconciliation left behind
 (`reconcile-database-security-deploy-01sf2h`, `security-merge-pending-parta`,
 `security-hardening-validation-0ry4cz`) have been deleted, along with
 `apple-design-pass-ymnm14` and `claude/practical-mayer-dujpqd`. Their rows are
 removed: a merged branch that no longer exists is noise here, and its record is
-the commit history. `claude/pt-email-nurture-flow-t2e5e7` was on that list on
-18 November and is back on the remote with four unmerged commits, so it is
-named above instead.
+the commit history.
 
 | Branch / thread | Workstream | State |
 |---|---|---|
@@ -528,13 +533,10 @@ named above instead.
 | `claude/gymmaster-phase-1-pull-7yuxuy` | GymMaster integration | **4 unmerged** (was 3; re-counted 18 Nov 2026). Phase 1 pull scaffolding plus migrations `0007` and `0008`, which keep those numbers. |
 | `claude/pt-team-onboarding-rw5awg` | PT team update email | **Merged.** The team update email and the login details email, from `docs/handoff-pt-team-update-email.md`. Both were sent on 12 August 2026; the files are kept as the record of what went out and as the template for the next trainer who joins. |
 | `claude/handoff-email-notifications-9m67a6` | Branded HTML notification emails | **Merged** (PR #4). Replaced the plain-text ops emails with branded HTML plus a dashboard link. |
-| `claude/gym-nurture-email-design-uw9nvu` | Member email series | **Merged** (PR #13 and #14, plus the August logo and template work). Emails 1 to 3, CMS-safe variants, brand assets, this doc. |
 | `claude/pt-document-expiry-feature-ppsy30` | PT compliance documents with expiry reminders | **Merged** (PR #8). |
 | `claude/availability-am-pm-model-yj1dby` | Trainer AM/PM availability | Merged. |
 | `claude/trainer-portal-handoff-doc-o0on8j` | Editable trainer pages (scoping) | Merged. Scoping note only; the build is the branch below. |
 | `claude/pt-onboarding-dashboard-9wwl17` | PT onboarding workbook | Merged and live. |
-| `claude/pt-onboarding-workbook-updates-xmrtqs` | Onboarding workbook content changes, and the figure rule | **Merged** (PRs #27, #30, #32, #58). The 33-change spec from the source `.docx`, the manager-view gate, the scripts and tables Parts 2, 3, 4, 7 and 9 had condensed away, and `CLAUDE.md`. Closed 19 November 2026. |
-| `claude/tender-gauss-hfm632` | Part 7 workbook rewrite; flagged, unverified and own lead types; 2-2-2 follow-ups and the 48-hour clock on a no; post-chat reflections; My numbers; Part 6 pass | **Merged** (PRs #49, #51 to #55; migrations `0020` to `0024`). The Part 7 `.docx` masters are in Drive for Karl to swap in. Details under Outstanding. |
 | `claude/handoff-trainer-profiles-link-buudia` | Trainer profile links | Merged. |
 | `claude/project-pause-prevention-083n5y` | Supabase keep-alive cron | Merged and live. |
 
@@ -1171,8 +1173,7 @@ leads by when they came in). Logic in `src/lib/metrics.ts`, computed from
 Unit tests and CI are in place: see "Working practices" above for what is
 covered and how to run it. The September branch
 `claude/superpowers-setup-jkjgnn` was used as a specification and rebuilt on
-current code, not merged; it can now be deleted (by Karl: sessions cannot
-delete remote branches). Its `verify-live-state` skill was deliberately not
+current code, not merged. Karl deleted it on 2 December 2026. Its `verify-live-state` skill was deliberately not
 carried over. Next pass: component tests for the workbook's client components.
 
 Two faults the tests surfaced, for their own sessions:
