@@ -10,6 +10,7 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
+  brisbaneToday,
   daysUntilExpiry,
   reminderDecision,
   supersededDocumentIds,
@@ -52,8 +53,12 @@ export async function GET(request: Request) {
     .from("document_reminders")
     .select("document_id, milestone, sent_on");
 
+  // One "today" for the whole run, and it is Brisbane's: the same date the
+  // expiry maths uses, and the date stamped on the reminder log, which is what
+  // stops the expired alert going out twice in a day. The cron runs at 8am
+  // Brisbane, when the UTC date is still yesterday.
   const now = new Date();
-  const todayStr = now.toISOString().slice(0, 10);
+  const todayStr = brisbaneToday(now);
 
   // What has already been reminded: pre-expiry milestones ever, expired today.
   const sentMilestones = new Map<string, Set<string>>();

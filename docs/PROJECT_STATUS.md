@@ -1180,11 +1180,16 @@ Two faults the tests surfaced, for their own sessions:
 - **Fixed here:** the CSV export's header was never quoted, so "Goal, other"
   split into two headings and every column heading after it sat one place to
   the right of its data ("Allocated trainer" over the status, and so on).
-- **Not fixed, needs deciding:** `daysUntilExpiry` in `src/lib/documents.ts`
-  counts days in the server's time zone, which is UTC on Vercel. The document
-  expiry cron runs at 8am Brisbane, which is still the previous day in UTC, so
-  every reminder and the expired alert go out one day late, and pages
-  rendered before 10am Brisbane show expiry labels a day off.
+- **Fixed 2 Dec 2026:** document expiry counted days in the server's time
+  zone (UTC on Vercel). The expiry cron runs at 8am Brisbane, when UTC is
+  still the previous day, so every reminder and the expired alert went out a
+  day late, and pages rendered before 10am Brisbane showed expiry labels a day
+  off. `daysUntilExpiry` now counts from today's Brisbane date
+  (`brisbaneToday()` in `src/lib/documents.ts`), and the cron stamps the
+  reminder log with the Brisbane date too. **On the first run after deploy**,
+  any document that crossed a 60, 30 or 7 day mark during the shift gets its
+  reminder straight away (the catch-up in `reminderDecision`), so nothing is
+  skipped. Nothing else changes.
 
 ### Newly added, not yet scoped
 
