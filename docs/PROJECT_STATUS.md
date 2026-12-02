@@ -520,13 +520,21 @@ were removed because their branches no longer exist, all deleted on merge:
 `claude/pt-onboarding-workbook-updates-xmrtqs` and `claude/tender-gauss-hfm632`.
 Their work is on production and their detail is under Outstanding.
 
-**The one branch not in this table.** The command also lists
-`claude/modest-tesla-anh612`, carrying 1 unmerged commit. It is deliberately
-not given a row, because no session so far knows what it is and a row guessing
-at a workstream is worse than no row. Whoever owns it: add it, or delete the
-branch.
+**No unowned branches remain.** Every branch the command lists either has a
+row below or is a live session's working branch. On 2 December 2026 that was
+`claude/dreamy-turing-oqa5o0`, the workbook component tests, open as its own
+PR.
 
-The other unowned branches the 19 November snapshot named are gone:
+`claude/modest-tesla-anh612` was deleted on 2 December 2026. Its one commit
+added a note to `CLAUDE.md` claiming Supabase stopped auto-granting Data API
+access to new tables from 30 October 2026. The live database showed otherwise:
+`post_chat_reflections` and `lead_reopens` (both 18 November, no grants in
+their migrations) were reachable by `authenticated`, so the note would have
+misled. What actually guards the data is row-level security, which is on for
+every public table, with every policy scoped to `authenticated`, so `anon`
+reads no rows even where a table grant exists.
+
+The unowned branches the 19 November snapshot named are all gone:
 `claude/superpowers-setup-jkjgnn` (deleted 2 December 2026, its tests rebuilt
 on current code in PR #63), `claude/weekly-fitness-standup-1h0mzj`,
 `ccr-9a0af25a-7urz50` and `ccr-a32f1d93-nm4hq5` (deleted 19 November 2026), and
