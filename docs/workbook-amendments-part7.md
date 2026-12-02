@@ -405,6 +405,20 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 **Portal idea (optional, for Karl to decide):** a short post-chat reflection form attached to each lead in the portal (what went well, where it stalled, which certainty was missing, what to do differently). Useful for the PT's own learning and for PT Manager coaching in the fortnightly development sessions.
 
+### 19. Visual pricing option, contributed by Dylan Heycox (logged 16 Nov 2026, written 2 Dec 2026)
+
+**Where:** Part 7 Making Sales, a new section straight after "Explaining pricing with confidence". PT portal (`part7.ts`) and masters.
+
+**What:** In development session 6 (16 Nov), Dylan walked the team through presenting pricing as a short slide deck rather than a number said out loud. He approved the structure and his own slides going into the workbook on 24 Nov, credited as "Dylan Heycox, INTNT Performance". Template: Canva design `DAHbtJbCaSg`, "Visual Pricing Template", in the Fitaz Gym account.
+
+**Portal: applied 2 Dec 2026** (branch `claude/part7-visual-pricing-item-19`): the sequence, the reasoning, the credit line, the example-not-policy framing, a new activity (`visual-pricing-problems`), and a manager note on sharing. Template figures framed as Taylor's example split, per the figure rule.
+
+**Blocked on:** the Canva **template** link (Share, then Share link, then Template link). The link supplied on 2 Dec resolves to an `/edit` link, which would let anyone with it edit the master. The section's link is a placeholder until the template link exists. Do not merge before then.
+
+**Masters:** deferred to the January rebuild with everything else (Karl, 2 Dec 2026). Full text for the masters is in the Claude project doc `claude/part7-visual-pricing-item-19.md`.
+
+**Change log line, once shipped:** "November 2026. Added the visual pricing option to Part 7, contributed by Dylan Heycox."
+
 ## Done
 
 (nothing yet)

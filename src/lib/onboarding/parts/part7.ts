@@ -229,6 +229,44 @@ export const part7: OnboardingPart = {
         "The split in the example, $80 per 45-minute session plus a flat $20 a week for the program and coaching app, is one model that works well here, not a rate the gym sets. The PT prices their own business. What is worth teaching is the logic of the weekly fee: it keeps them paid for programming and check-ins in weeks a session doesn't happen. If a PT's instinct is to drop the price to close, that's a confidence problem, not a pricing problem. Fix the value conversation, not the number.",
     },
     {
+      heading: "Showing your prices: the visual option",
+      body: [
+        "Some trainers don't say the price out loud at all. They walk the prospect through a short slide deck on a tablet or phone: the problem, the plan, what's included, then the options side by side.",
+        "Showing two or three options changes the question the prospect is answering. A price said out loud is a yes-or-no decision. Options on a screen is a which-one decision, and that's a far easier place to sit. Nothing has to be held in their head either, which is the same reason you give the weekly total as one number.",
+        "This is one way to do it, not the Fitaz Gym way. Use it, adapt it, or keep saying the number plainly. The principles in “Explaining pricing with confidence” hold either way.",
+        "This structure came from **Dylan Heycox, INTNT Performance**, who walked the team through his own version in a development session.",
+        "**The sequence**",
+        "- **1. The problem first, no numbers.** Name three problems most of the people in front of you will recognise. They agree on the problem before a price exists in the room.",
+        "- **2. The solution, mapped one to one.** The same three words, in the same order. Nothing new comes in.",
+        "- **3. An upgrade option, if you have one.** Framed against the same three words again. Optional.",
+        "- **4. What's included, before the price.** Show the value as a list first, then the number.",
+        "- **5. The options side by side.** Mark the one most people start with, and put it in the middle rather than at an end. In the template that's twice a week, because it's the starting point this workbook recommends.",
+        "- **6. A way to sign up on the spot.** A QR code to your own booking or payment link. The gap between “yes” and signed up is where people talk themselves out of it.",
+        "- **7. What happens next.** Four numbered steps from locking in to the first session. Naming them takes the surprise out without turning it into a pitch.",
+        "- **8. Your terms, once, at the bottom.** Stated flat and small. No apology.",
+        "Steps 1, 4 and 5 do the work. The rest is scaffolding you talk over.",
+        "Three things about how the prices are laid out make it easier to read:",
+        "- **One flat add-on price across every option,** so there's no maths.",
+        "- **The marked option in the middle,** not at the top or the bottom.",
+        "- **Inclusions and terms given the same weight as the price.**",
+        "What your actual numbers are is your business.",
+        "**The template.** Use the Visual Pricing Template link below. It opens as your own copy, so change anything you like. Page 1 is a read-me and page 9 is notes: delete both before you show anyone. Page 10 is Dylan's own build with his pricing taken out, so you can see what it looks like done properly. You're not copying his business. You're copying the thinking, then making it your own.",
+        "The figures in the template are an example only, the same split Taylor uses earlier in this part: $80 per 45-minute session plus a flat $20 a week for the program and coaching app, so $100, $180 or $260 a week for one, two or three sessions. They aren't a gym rate and they aren't Dylan's. Swap in your own.",
+      ],
+      activities: [
+        {
+          key: "visual-pricing-problems",
+          prompt: "For the clients you see most, what three problems would go on your first slide? Write them in the words a client would use, not yours.",
+          multiline: true,
+        },
+      ],
+      // TEMPLATE LINK PENDING: must be a Canva *template* link (Share > Share link > Template link),
+      // never a view or edit link. Do not merge until this is filled in.
+      links: [{ label: "Visual Pricing Template (opens as your own copy in Canva)", url: "TEMPLATE_LINK_PENDING" }],
+      managerNote:
+        "This is an example, not a method, and every PT sets their own prices. If the template ever reads as gym policy, fix it in how you introduce it (this section, the read-me page, how you talk about it in a session), not by making the template plainer. When you share the template, always use Canva's template link: Share, then Share link, then Template link. Never hand out a view or edit link. A template link gives each PT their own copy and leaves the master alone. An edit link is how the master gets broken. Keep the credit to Dylan in: it tells every new PT that the best version in the room becomes the standard, whoever holds it, and a visible contribution buys better contributions next time.",
+    },
+    {
       heading: "Handling hesitations",
       body: [
         "Often the hesitation isn't price, it's frequency: “Do I really need two sessions a week?” Movement is a skill and skills need reps, two touchpoints a week keep momentum, and most goals need enough frequency to drive change.",
