@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   MAX_FILE_BYTES,
+  brisbaneToday,
   daysUntilExpiry,
   getDocumentDisplayStatus,
   getExpiryBand,
@@ -14,20 +15,65 @@ import type { TrainerDocument } from "./types";
 // Compliance documents: insurance, first aid, CPR. A trainer whose cover has
 // lapsed is not insured to train on the floor, so the expiry bands and the
 // reminder schedule are worth pinning down. The suite runs in UTC (see
-// vitest.config.ts); `now` is passed in so no test depends on the real date.
+// vitest.config.ts), as Vercel does; `now` is passed in so no test depends on
+// the real date.
+//
+// "Today" is the Brisbane date, not the server's. An expiry date is a calendar
+// date on a Queensland certificate, and the server runs in UTC, ten hours
+// behind: from midnight to 10am Brisbane it is still yesterday there.
 
 const NOW = new Date("2026-11-19T09:00:00Z");
 
+describe("today, in Brisbane", () => {
+  it("is the Brisbane date, which runs ahead of UTC until 10am", () => {
+    expect(brisbaneToday(new Date("2026-11-21T13:59:59Z"))).toBe("2026-11-21"); // 11:59pm
+    expect(brisbaneToday(new Date("2026-11-21T14:00:00Z"))).toBe("2026-11-22"); // midnight
+    expect(brisbaneToday(new Date("2026-11-21T22:00:00Z"))).toBe("2026-11-22"); // 8am, UTC still says 21st
+  });
+});
+
 describe("days until expiry", () => {
-  it("is 0 on the day itself, at any time of day", () => {
-    expect(daysUntilExpiry("2026-11-19", new Date("2026-11-19T00:00:01Z"))).toBe(0);
-    expect(daysUntilExpiry("2026-11-19", new Date("2026-11-19T23:59:59Z"))).toBe(0);
+  it("is 0 for the whole of the expiry date in Brisbane, and -1 from midnight", () => {
+    expect(daysUntilExpiry("2026-11-21", new Date("2026-11-20T14:00:00Z"))).toBe(0); // 12am
+    expect(daysUntilExpiry("2026-11-21", new Date("2026-11-21T13:59:59Z"))).toBe(0); // 11:59pm
+    expect(daysUntilExpiry("2026-11-21", new Date("2026-11-21T14:00:00Z"))).toBe(-1); // next midnight
   });
 
   it("counts whole days forward and back", () => {
     expect(daysUntilExpiry("2026-11-20", NOW)).toBe(1);
     expect(daysUntilExpiry("2026-12-19", NOW)).toBe(30);
     expect(daysUntilExpiry("2026-11-18", NOW)).toBe(-1);
+  });
+
+  it("counts across a month and a year end", () => {
+    expect(daysUntilExpiry("2027-01-01", new Date("2026-12-31T22:00:00Z"))).toBe(0);
+    expect(daysUntilExpiry("2027-03-01", new Date("2027-02-27T22:00:00Z"))).toBe(1);
+  });
+});
+
+// The document-expiry cron runs at 22:00 UTC, which is 8am the next day in
+// Brisbane. Read in UTC, every document looked a day further from expiry than
+// it was, so each reminder and the expired alert went out a day late.
+describe("at the time the cron runs (8am Brisbane)", () => {
+  const CRON = new Date("2026-11-21T22:00:00Z"); // Sun 22 Nov, 8am Brisbane
+
+  it("says a certificate expiring today expires today", () => {
+    expect(getDocumentDisplayStatus("2026-11-22", CRON).expiryLabel).toBe("Expires today");
+  });
+
+  it("treats yesterday's expiry as expired, and sends the alert", () => {
+    expect(getExpiryBand("2026-11-21", CRON)).toBe("expired");
+    expect(reminderDecision(daysUntilExpiry("2026-11-21", CRON), new Set(["60", "30", "7"]), false)).toEqual({
+      send: "expired",
+      record: ["expired"],
+    });
+  });
+
+  it("sends the 7-day reminder seven Brisbane days out, not eight", () => {
+    expect(reminderDecision(daysUntilExpiry("2026-11-29", CRON), new Set(["60", "30"]), false)).toEqual({
+      send: "7",
+      record: ["7"],
+    });
   });
 });
 
