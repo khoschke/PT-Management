@@ -250,7 +250,7 @@ export const part7: OnboardingPart = {
         "- **The marked option in the middle,** not at the top or the bottom.",
         "- **Inclusions and terms given the same weight as the price.**",
         "What your actual numbers are is your business.",
-        "**The template.** Use the Visual Pricing Template link below. It opens as your own copy, so change anything you like. Page 1 is a read-me and page 9 is notes: delete both before you show anyone. Page 10 is Dylan's own build with his pricing taken out, so you can see what it looks like done properly. You're not copying his business. You're copying the thinking, then making it your own.",
+        "**The template.** Open the Visual Pricing Template link below to see the whole sequence laid out, then build your own version in your own Canva, slides or whatever you use. The read-me on page 1 and the notes on page 9 explain how it's put together. Page 10 is Dylan's own build with his pricing taken out, so you can see what it looks like done properly. You're not copying his business. You're copying the thinking, then making it your own.",
         "The figures in the template are an example only, the same split Taylor uses earlier in this part: $80 per 45-minute session plus a flat $20 a week for the program and coaching app, so $100, $180 or $260 a week for one, two or three sessions. They aren't a gym rate and they aren't Dylan's. Swap in your own.",
       ],
       activities: [
@@ -260,11 +260,11 @@ export const part7: OnboardingPart = {
           multiline: true,
         },
       ],
-      // TEMPLATE LINK PENDING: must be a Canva *template* link (Share > Share link > Template link),
-      // never a view or edit link. Do not merge until this is filled in.
-      links: [{ label: "Visual Pricing Template (opens as your own copy in Canva)", url: "TEMPLATE_LINK_PENDING" }],
+      // View-only Canva link (anyone with the link can view), by Karl's choice on 2 Dec 2026:
+      // the template is a guide to look at, not a file for PTs to edit. Never swap in an edit link.
+      links: [{ label: "Visual Pricing Template (view in Canva)", url: "https://canva.link/0yvcb61fuys728i" }],
       managerNote:
-        "This is an example, not a method, and every PT sets their own prices. If the template ever reads as gym policy, fix it in how you introduce it (this section, the read-me page, how you talk about it in a session), not by making the template plainer. When you share the template, always use Canva's template link: Share, then Share link, then Template link. Never hand out a view or edit link. A template link gives each PT their own copy and leaves the master alone. An edit link is how the master gets broken. Keep the credit to Dylan in: it tells every new PT that the best version in the room becomes the standard, whoever holds it, and a visible contribution buys better contributions next time.",
+        "This is an example, not a method, and every PT sets their own prices. If the template ever reads as gym policy, fix it in how you introduce it (this section, the read-me page, how you talk about it in a session), not by making the template plainer. The template is shared view-only on purpose: it's a guide to look at, and each PT builds their own version. Never hand out an edit link, because that's how the master gets broken. Keep the credit to Dylan in: it tells every new PT that the best version in the room becomes the standard, whoever holds it, and a visible contribution buys better contributions next time.",
     },
     {
       heading: "Handling hesitations",

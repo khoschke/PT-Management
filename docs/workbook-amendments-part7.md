@@ -413,7 +413,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 **Portal: applied 2 Dec 2026** (branch `claude/part7-visual-pricing-item-19`): the sequence, the reasoning, the credit line, the example-not-policy framing, a new activity (`visual-pricing-problems`), and a manager note on sharing. Template figures framed as Taylor's example split, per the figure rule.
 
-**Blocked on:** the Canva **template** link (Share, then Share link, then Template link). The link supplied on 2 Dec resolves to an `/edit` link, which would let anyone with it edit the master. The section's link is a placeholder until the template link exists. Do not merge before then.
+**Template link (Karl, 2 Dec 2026):** view-only, `https://canva.link/0yvcb61fuys728i` (anyone with the link can view). The template is a guide for PTs to look at, not a file to copy and edit, so the section tells them to build their own version. Never swap in an edit link. Note: the template's own page 1 read-me still says "Duplicate it, replace everything in [square brackets]", which no longer matches.
 
 **Masters:** deferred to the January rebuild with everything else (Karl, 2 Dec 2026). Full text for the masters is in the Claude project doc `claude/part7-visual-pricing-item-19.md`.
 
