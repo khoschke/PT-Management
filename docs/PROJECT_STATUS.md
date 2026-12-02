@@ -31,7 +31,7 @@ leads/month. The full lead flow: `docs/pipeline-stage-definitions.md`.
 - **Supabase**: Postgres, Auth, Row Level Security. Project ref `fbzearypwpjcyrmdivsz`.
 - **Resend**: the lead notification emails (trainer allocation, manager daily digest, manager new-lead alert). **LIVE** and sending from `noreply@mail.fitazgym.com` (confirmed 4 Aug 2026 by a real trainer allocation email landing in the inbox). Georgio added the DNS records. **DNS lives at CrazyDomains (Dreamscape), not Shopify** (confirmed 5 Aug 2026); fitazgym.com is connected to Shopify but not bought through it, so the zone is elsewhere. The SPF record had a copy-paste error early on but **has since been corrected** (confirmed 11 Aug 2026 in the CrazyDomains DNS panel): `send.mail.fitazgym.com` now reads `v=spf1 include:amazonses.com ~all` and is Active, alongside the Active `resend._domainkey` DKIM record. SPF and DKIM both pass.
 - **Vercel**: hosting + crons in `vercel.json`: daily follow-ups (closes and trainer reminders), daily manager digest, Monday trainer summary, document expiry, Supabase keep-alive. Hobby (free) plan, so each cron runs once a day at most and lands somewhere within its hour.
-- **GitHub:** `khoschke/pt-management`. Active branch: `claude/fitaz-gym-pt-leads-76ffhv` (this is also Vercel's production branch; pushing to it auto-deploys).
+- **GitHub:** `khoschke/pt-management`. Active branch: `claude/fitaz-gym-pt-leads-76ffhv` (this is also Vercel's production branch; every merge into it auto-deploys). It is protected: changes arrive only by pull request, and only once CI passes. See Working practices.
 
 ## Environment variables (names only; values live in Vercel + local .env.local)
 
@@ -324,8 +324,21 @@ strength". Change it in that one file and it flows to both sides.
   and its scope (what the workbook may and may not say about money), that the
   workbook content is hand-authored and must never be regenerated, the migration
   discipline, and the check to run before reporting a fault in a source document.
-- Develop on branch `claude/fitaz-gym-pt-leads-76ffhv` (or a dedicated branch
-  per workstream, merged back via PR; that's how the onboarding dashboard came in).
+- Develop on a dedicated branch per workstream and merge it back via PR.
+  **Nobody can push straight to `claude/fitaz-gym-pt-leads-76ffhv` any more,
+  sessions included.** A branch ruleset called "Production" (set up 2 December
+  2026, Settings > Rules) protects the default branch:
+  - a pull request is required, with 0 approvals (sessions open PRs under
+    Karl's account, and GitHub will not let him approve his own);
+  - the **Typecheck, lint, test, build** CI check must pass, and the PR must be
+    up to date with production first. When another PR merges, an open one
+    shows **Update branch**: click it, let CI run again, then merge;
+  - force pushes and deleting the branch are blocked.
+
+  Why: on 2 December 2026 three PRs opened before CI existed merged without it
+  ever running, and production went red. CI could report but not stop a
+  merge. Now it can. Karl, as admin, can switch the ruleset off in an
+  emergency; there is no standing bypass.
 - Commit messages end with the Co-Authored-By / Claude-Session trailers.
 - Before pushing, run `npm install` (cloud sessions have no `node_modules`),
   then `npx tsc --noEmit`, `npx eslint src`, `npm test` and `npm run build`.
