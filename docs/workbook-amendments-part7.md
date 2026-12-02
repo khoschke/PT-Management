@@ -413,9 +413,9 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 **What:** In development session 6 (16 Nov), Dylan walked the team through presenting pricing as a short slide deck rather than a number said out loud. He approved the structure and his own slides going into the workbook on 24 Nov, credited as "Dylan Heycox, INTNT Performance". Template: Canva design `DAHbtJbCaSg`, "Visual Pricing Template", in the Fitaz Gym account.
 
-**Portal: applied 2 Dec 2026** (branch `claude/part7-visual-pricing-item-19`): the sequence, the reasoning, the credit line, the example-not-policy framing, a new activity (`visual-pricing-problems`), and a manager note on sharing. Template figures framed as Taylor's example split, per the figure rule.
+**Portal: shipped 2 Dec 2026** (PR #69, merged): the sequence, the reasoning, the credit line, the example-not-policy framing, a new activity (`visual-pricing-problems`), and a manager note on sharing. Template figures framed as Taylor's example split, per the figure rule.
 
-**Template link (Karl, 2 Dec 2026):** view-only, `https://canva.link/0yvcb61fuys728i` (anyone with the link can view). The template is a guide for PTs to look at, not a file to copy and edit, so the section tells them to build their own version. Never swap in an edit link. Note: the template's own page 1 read-me still says "Duplicate it, replace everything in [square brackets]", which no longer matches.
+**Template link (Karl, 2 Dec 2026):** view-only, `https://canva.link/0yvcb61fuys728i` (anyone with the link can view). The template is a guide for PTs to look at, not a file to copy and edit, so the section tells them to build their own version. Never swap in an edit link. Canva template reworded to match on 2 Dec 2026: page 1 read-me is now view-and-build-your-own, the credit reads "Dylan Heycox, INTNT Performance", and page 9 says "Think hard before discounting" rather than "Never discount the rate".
 
 **Masters:** deferred to the January rebuild with everything else (Karl, 2 Dec 2026). Full text for the masters is in the Claude project doc `claude/part7-visual-pricing-item-19.md`.
 
