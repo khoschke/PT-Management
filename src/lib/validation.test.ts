@@ -8,7 +8,7 @@ import {
   sweepLeadSchema,
 } from "./validation";
 
-// This is the real gate before anything reaches the database — the client-side
+// This is the real gate before anything reaches the database. The client-side
 // copy is only for instant feedback. A member who cannot submit a valid
 // Brisbane landline is a lead the gym never hears about, so the accepted forms
 // are worth stating explicitly.

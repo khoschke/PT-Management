@@ -1,4 +1,4 @@
-# Test harness and CI — BUILT 19 November 2026
+# Test harness and CI: BUILT 19 November 2026
 
 > This was the brief. It has been built: see "Working practices" in
 > `docs/PROJECT_STATUS.md` for what exists and how to run it. Kept as the

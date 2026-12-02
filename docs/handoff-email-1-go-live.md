@@ -8,8 +8,13 @@ this, then `docs/emails/README.md` for the emails themselves.
 **The series is sending.** New members are getting email 1 on day 1, email 2 on
 day 10 and email 3 on day 30, from GymMaster, timed off their own join date.
 
-The last blocker was the unsubscribe, and **GymMaster handles it**. That closes
-the open item in section 2 below and, with it, the send.
+The last blocker was the unsubscribe, which was recorded as handled by
+GymMaster. **It is not, and that is now confirmed rather than suspected.** Karl
+sent all three emails to himself on 19 November 2026 and read the raw source:
+no unsubscribe link in any footer, and no `List-Unsubscribe` header. The series
+has been sending to members since 1 September with no way out. See the item in
+section 2 below, which is reopened and is the most important thing on this
+note.
 
 Two things follow from going live, and they are the live work now:
 
@@ -64,7 +69,7 @@ and chase them; do not try to answer them from this repo.
 ### 0. The SPF record. ✅ Fixed (11 August 2026).
 
 The SPF value that first went into DNS on 4 August 2026 had a copy-paste error
-(`v=spf1 include: v=spf1 include:amazonses.com ~all` — the prefix doubled and
+(`v=spf1 include: v=spf1 include:amazonses.com ~all`: the prefix doubled and
 the first `include:` empty, which made the record invalid). **This has since
 been corrected.** The `send.mail` TXT record in the CrazyDomains (Dreamscape)
 zone now reads, exactly:
@@ -74,7 +79,7 @@ v=spf1 include:amazonses.com ~all
 ```
 
 and shows Active, alongside the Active `resend._domainkey.mail` DKIM record.
-SPF and DKIM both pass — no action left here. (Kept as a record; nothing to do.)
+SPF and DKIM both pass, so no action is left here. (Kept as a record; nothing to do.)
 
 ### 1. Verified sending domain on `fitazgym.com`
 
@@ -94,8 +99,22 @@ sender. It is fine for proving the flow internally and nothing else.
 The platform is decided, but three things still have to be **checked inside
 GymMaster** before a real send, because the emails assume them:
 
-- ~~**There is currently no unsubscribe link.**~~ **Resolved, 1 September 2026:
-  GymMaster handles the unsubscribe.** The club template stopped being used on
+- **The unsubscribe. REOPENED 18 November 2026, and the most important open
+  item on this note.** It was closed on 1 September on the understanding that
+  GymMaster supplies one, and the series was released to send on that basis.
+  Karl has since said he does not recall seeing it and is not confident it is
+  there. Nothing in this repo can answer it: the templates carry none by
+  design, the `docs/emails/` files are what we hand GymMaster rather than what
+  GymMaster delivers, and Karl is not on the member list, so his own inbox has
+  no copy to check. **Somebody has to look at a delivered email.** Fastest
+  route: add yourself or a spare address as a member in GymMaster so the day 1
+  email fires, then open it and scroll to the footer. Also open the raw source
+  (in Gmail, the three dots then Show original) and search for
+  `List-Unsubscribe`, which is a header rather than anything visible, and only
+  GymMaster can set it. **If either is missing, the series is sending marketing
+  mail to members without a way out**, and the fix is to put an unsubscribe and
+  the header back, which means reversing the decision below. The original note
+  follows. The club template stopped being used on
   19 August 2026, so the templates carry their own footer with the socials, the
   address and a permission line, and the placeholder unsubscribe was taken out
   the same day because a dead link is worse than none. The gap is now filled on
@@ -104,12 +123,12 @@ GymMaster** before a real send, because the emails assume them:
   back**: a second one means two, pointing at different places. If these
   templates are ever sent from anywhere other than GymMaster, the unsubscribe and
   the `List-Unsubscribe` header have to come from that platform instead.
-- **The header logo is on a borrowed host.** It points at Designmodo's CDN,
-  because our own copy at `pt.fitazgym.com/brand/` only exists on the email
-  branch and 404d in GymMaster. Designmodo already serves that file to members
-  through the Postcards onboarding email, so it works today. **Point it back
-  once the branch is deployed**, and restore the reversed logo for dark mode
-  with it. The two social icons predate all this and already resolve.
+- ~~**The header logo is on a borrowed host.**~~ **Done, 19 November 2026.**
+  The masthead now points at `pt.fitazgym.com/brand/fitaz-gym-logo-official.png`,
+  our own host, and the box was resized to that file's own ratio at the same
+  time. The Designmodo CDN was a stopgap taken in August while the file existed
+  only on an unmerged branch; it is retired, so nothing here needs pointing
+  back. The two social icons predate all of it and have always resolved.
 - **A suppression list that is honoured.** So an unsubscribe on email 1 actually
   stops emails 2 and 3.
 - **Which domain it sends from.** If GymMaster sends from its own infrastructure,
@@ -139,9 +158,14 @@ get skipped:
   email is lying to members in writing.
 - **The templates carry their own header and footer again.** The masthead is
   the official logo served from `pt.fitazgym.com/brand/`, and the footer holds
-  the socials, the address, the permission line and the unsubscribe. Check the
-  images actually load from that host, and that the unsubscribe placeholder has
-  been replaced with a real token.
+  the socials, the address and a permission line. Check the images load from
+  that host.
+  **The footer holds no unsubscribe link**, and this bullet claimed otherwise
+  until 19 November 2026. There is no placeholder to replace: the placeholder
+  was deleted in August, nothing went back in its place, and the series has
+  been sending without one ever since. That is the open risk on the series, not
+  a checklist item to tick here. See the unsubscribe entry above and
+  `docs/PROJECT_STATUS.md`.
 - **Suppression before each send of emails 2 and 3.** See
   `docs/emails/README.md`. Both are written so that reaching the wrong person is
   awkward rather than wrong, but suppression is still the thing that keeps them

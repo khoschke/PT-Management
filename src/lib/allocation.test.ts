@@ -70,7 +70,7 @@ describe("rule 0: paused trainers", () => {
 
   // This is the regression that migration 0012 existed to fix. Before it,
   // availability was scored at +5 rather than filtered, so a paused trainer
-  // stayed in the running — and because rule 4 favours the lightest book, an
+  // stayed in the running. Because rule 4 favours the lightest book, an
   // empty-booked paused trainer was MORE likely to win, not less.
   it("does not suggest a paused trainer with an empty book over a busy available one", () => {
     const trainers = [
