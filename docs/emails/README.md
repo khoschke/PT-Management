@@ -25,7 +25,10 @@ a "real" or "full" session, or a "first session" now says consultation. Emails
 1 and 3 changed their headline, title and body; email 2 its body copy and
 preheader; all three their footer. **Karl pasted all three into GymMaster on 3
 December 2026, body only, in code view, and set the new subject lines for
-emails 1 and 3.** These files and GymMaster match again.
+emails 1 and 3.** These files and GymMaster match again. A test of email 1 the same day
+came through clean (preview line hidden and showing in the inbox, no stray
+title), and Karl confirmed that replying goes to the gym's inbox, not the
+`no-reply@gymmasteronline.com` sender address.
 
 **The preheader is live too, as of the 05:05 re-paste**, with its
 `display:none` intact in the delivered HTML, so it feeds the inbox preview and
