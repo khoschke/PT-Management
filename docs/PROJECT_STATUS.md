@@ -783,9 +783,8 @@ masters are rebuilt in Drive; the combined masters wait for Karl's full pass.
   telling trainers to put what the tags don't cover (rehab, boxing,
   certifications) there. Allocation reasons now say "shares N tags". No
   migration. **As of 3 Dec 2026 no trainer had ticked a new tag.** The email
-  asking them to, `docs/pt-profile-tags-update-email.md`, is saved as a Gmail
-  draft (3 Dec) for Karl to send, deadline Friday 11 December, with a team chat
-  message to go with it. **Check after 11 Dec:** if the new tags are still
+  asking them to, `docs/pt-profile-tags-update-email.md`, was sent on 3 Dec
+  2026, deadline Friday 11 December, with a team chat message to go with it. **Check after 11 Dec:** if the new tags are still
   empty, member picks in those groups match nobody and the feature is inert.
 - **Whole-workbook items, for their own thread:** 1 (em dashes: **done
   everywhere, 19 Nov 2026**, see "Em dash sweep" below), 4 ("Fitaz" to "Fitaz Gym": none left in Parts 6

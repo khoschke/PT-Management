@@ -11,10 +11,9 @@ Internal, from Karl's own address. Same audience and voice as
 for the team chat, which says the same thing in three lines and points at the
 email.
 
-**PR #67 merged and deployed 2 Dec 2026. Saved as a Gmail draft on 3 Dec
-2026**, with the deadline moved to next Friday (11 December) and the link
-pointing at the My profile page. The Gmail draft is the version to send; edit
-it there rather than here.
+**PR #67 merged and deployed 2 Dec 2026. Sent on 3 Dec 2026** from a Gmail
+draft, with the deadline moved to next Friday (11 December) and the link
+pointing at the My profile page. The sent email in Gmail is the final wording.
 
 ## Send details
 
