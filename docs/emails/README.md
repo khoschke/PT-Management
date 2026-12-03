@@ -18,14 +18,14 @@ padding on a `<td bgcolor>`, which is the exact thing that broke in August; the
 lines are the reconciled ones, typo included. Email 3's subject was changed to
 "Karl, Last Week to Claim Your Session" at the same time.
 
-**Consultation only, from 3 December 2026 (PR #77). NOT YET PASTED INTO
-GYMMASTER.** Karl's call: the complimentary offer is a PT consultation (a
-chat), not a consultation plus a starter session, so every member-facing line
-that promised a starter session, a "real" or "full" session, or a "first
-session" now says consultation. Emails 1 and 3 change their headline, title and
-body; email 2 changes body copy and its preheader; all three change the footer.
-Until Karl pastes these in and confirms, the live emails still promise a
-starter session. Once he confirms, update this paragraph to say so and when.
+**Consultation only, live from 3 December 2026 (PR #77).** Karl's call: the
+complimentary offer is a PT consultation (a chat), not a consultation plus a
+starter session, so every member-facing line that promised a starter session,
+a "real" or "full" session, or a "first session" now says consultation. Emails
+1 and 3 changed their headline, title and body; email 2 its body copy and
+preheader; all three their footer. **Karl pasted all three into GymMaster on 3
+December 2026, body only, in code view, and set the new subject lines for
+emails 1 and 3.** These files and GymMaster match again.
 
 **The preheader is live too, as of the 05:05 re-paste**, with its
 `display:none` intact in the delivered HTML, so it feeds the inbox preview and
@@ -279,21 +279,14 @@ from the originals and a deliberate one.
 
 | | Live subject | Was |
 |---|---|---|
-| Email 1 | **{58:Member First Name}, Your First Session is on us!** | {58:Member First Name}, your first session is on us |
+| Email 1 | **{58:Member First Name}, Your PT Consultation is on us!** (3 Dec 2026) | {58:Member First Name}, Your First Session is on us! |
 | Email 2 | **{58:Member First Name}, Motivation is not the Problem** | Most people run out of plan, not motivation |
-| Email 3 | **{58:Member First Name}, Last Week to Claim Your Session** | Your complimentary session closes in seven days |
+| Email 3 | **{58:Member First Name}, Last Week to Claim Your Consultation** (3 Dec 2026) | {58:Member First Name}, Last Week to Claim Your Session |
 
-**Proposed with the consultation-only change (3 December 2026), not yet
-live:** Email 1 **{58:Member First Name}, Your PT Consultation is on us!** and
-Email 3 **{58:Member First Name}, Last Week to Claim Your Consultation**, so the
-subject matches the new headline. Email 2's subject does not mention a session
-and stays. Once Karl sets them, move them into the table above.
-
-**Email 3's subject needs changing in GymMaster.** It currently reads
-"Still Time to Grab Your Free Session". Karl's call on 19 November 2026 was to
-get the word "free" out of the emails and the subject lines, so the row above is
-what it should say, not what it says today. Anything that keeps the deadline and
-drops "free" works; this one keeps their new voice and says the same thing.
+Emails 1 and 3 were changed on 3 December 2026 to match the consultation-only
+headlines. Email 2's subject never mentioned a session and stays. Setting email
+3's new subject also retired the old "Still Time to Grab Your Free Session",
+which had been waiting on the no-"free" call of 19 November 2026.
 
 **Why "free" is out**, since it will be tempting to put back: the body copy
 never says free either. The session is framed as something the member already

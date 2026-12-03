@@ -295,7 +295,8 @@ strength". Change it in that one file and it flows to both sides.
   "train with someone" promise. Staff-facing wording is unchanged. The member
   emails in `docs/emails/` were updated to match in the same PR (all three,
   cms-safe copies regenerated), with new subject lines proposed for emails 1
-  and 3. **Waiting on Karl to paste them into GymMaster and confirm.** Part 7
+  and 3. **Live: Karl pasted all three into GymMaster on 3 Dec 2026 and set
+  the new subject lines.** Part 7
   updated to match, at Karl's instruction: the cold-call note about the welcome
   emails, the cold-call script, Taylor's worked example and the cold text now
   say "complimentary PT consultation". The general trainer phrase
