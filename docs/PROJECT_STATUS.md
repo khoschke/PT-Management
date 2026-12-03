@@ -288,6 +288,20 @@ strength". Change it in that one file and it flows to both sides.
 
 ## Small shipped touches
 
+- **Member form offers a consultation only (PR #77, 3 Dec 2026).** Karl's call:
+  the complimentary offer is currently a consultation (a chat), not a
+  consultation plus a starter session. The `/pt-session` heading, intro, page
+  titles, privacy line and success message now say "consultation" and drop the
+  "train with someone" promise. Staff-facing wording is unchanged. The member
+  emails in `docs/emails/` were updated to match in the same PR (all three,
+  cms-safe copies regenerated), with new subject lines proposed for emails 1
+  and 3. **Live: Karl pasted all three into GymMaster on 3 Dec 2026 and set
+  the new subject lines.** Part 7
+  updated to match, at Karl's instruction: the cold-call note about the welcome
+  emails, the cold-call script, Taylor's worked example and the cold text now
+  say "complimentary PT consultation". The general trainer phrase
+  "complimentary session" (Part 4, Part 7 status table, "Comp. Booked") is
+  unchanged.
 - **The 48 hour clock stops once a lead is past first contact.** It used to stop
   only when `first_contacted_at` was stamped, which the DB trigger does only on the
   exact "Contacted" status. A lead advanced straight to Booked/Completed kept

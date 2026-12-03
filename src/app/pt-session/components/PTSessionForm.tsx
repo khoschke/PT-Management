@@ -148,7 +148,7 @@ export default function PTSessionForm({ trainers }: { trainers: Trainer[] }) {
         </h2>
         <p className="mx-auto mt-3 max-w-sm text-[17px] leading-relaxed text-secondary-label">
           One of our trainers will be in touch within a couple of days to lock in your
-          complimentary session. Can&rsquo;t wait to get you started.
+          complimentary consultation. Can&rsquo;t wait to get you started.
         </p>
       </div>
     );
