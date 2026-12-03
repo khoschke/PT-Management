@@ -295,9 +295,12 @@ strength". Change it in that one file and it flows to both sides.
   "train with someone" promise. Staff-facing wording is unchanged. The member
   emails in `docs/emails/` were updated to match in the same PR (all three,
   cms-safe copies regenerated), with new subject lines proposed for emails 1
-  and 3. **Waiting on Karl to paste them into GymMaster and confirm.** Still
-  saying "consultation and starter session": the Part 7 cold-call note, which
-  describes the welcome emails. It needs a workbook change from Karl.
+  and 3. **Waiting on Karl to paste them into GymMaster and confirm.** Part 7
+  updated to match, at Karl's instruction: the cold-call note about the welcome
+  emails, the cold-call script, Taylor's worked example and the cold text now
+  say "complimentary PT consultation". The general trainer phrase
+  "complimentary session" (Part 4, Part 7 status table, "Comp. Booked") is
+  unchanged.
 - **The 48 hour clock stops once a lead is past first contact.** It used to stop
   only when `first_contacted_at` was stamped, which the DB trigger does only on the
   exact "Contacted" status. A lead advanced straight to Booked/Completed kept
