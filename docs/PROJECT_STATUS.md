@@ -871,7 +871,16 @@ masters are rebuilt in Drive; the combined masters wait for Karl's full pass.
     not the thing that was needed, and the honest move is to say so rather than
     to add the stall nudge and alert an unused screen at somebody.
 
-### Batch 1 from the change list (opened 14 Oct 2026, decided 17 Nov 2026)
+### ~~Batch 1 from the change list~~: DONE (opened 14 Oct 2026, closed 3 Dec 2026)
+
+**All four items are live and verified, and the thread is closed.** Everything
+below is the record. The Monday trainer summary sent cleanly on 23 and 30 Nov
+2026 (five delivered each week, Karl CC'd on all but his own). Trainers
+cleared the old Attended and stale Comp. Booked leads after the heads-up email
+(`docs/pt-lead-status-update-email.md`). The funnel has since been extended by
+the Part 7 work (Said no and Agreed to check-in, `0022`). The current list and
+meanings live in `docs/pipeline-stage-definitions.md` and `STATUS_DEFINITIONS`,
+not in the Q1 decision below.
 
 Four portal changes, three from Dylan. **[4] is shipped. Karl answered Q1 to Q3
 on 17 Nov 2026 (decisions below). [1]+[2] shipped (PR #46, migration `0018`
@@ -1008,7 +1017,7 @@ After that, in this order:
     check-in), and Declined and Ended became recorded close reasons instead of
     statuses (`0022`, `docs/spec-item-11-follow-ups.md`). "Not now" is covered
     by Said no plus the permission question.
-  - **Overlap to resolve in that thread:** amendments items 10 and 11 (the 2-2-2
+  - ~~**Overlap to resolve in that thread:**~~ Superseded by the "Resolved" line above. amendments items 10 and 11 (the 2-2-2
     rule and automated follow-ups) propose further statuses: "Said no",
     "Agreed to check-in", "Declined", and an "Ended" close from a 48 hour timer
     on nos. Those would extend the funnel above, so they are a portal change to
