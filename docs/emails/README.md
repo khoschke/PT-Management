@@ -18,6 +18,15 @@ padding on a `<td bgcolor>`, which is the exact thing that broke in August; the
 lines are the reconciled ones, typo included. Email 3's subject was changed to
 "Karl, Last Week to Claim Your Session" at the same time.
 
+**Consultation only, from 3 December 2026 (PR #77). NOT YET PASTED INTO
+GYMMASTER.** Karl's call: the complimentary offer is a PT consultation (a
+chat), not a consultation plus a starter session, so every member-facing line
+that promised a starter session, a "real" or "full" session, or a "first
+session" now says consultation. Emails 1 and 3 change their headline, title and
+body; email 2 changes body copy and its preheader; all three change the footer.
+Until Karl pastes these in and confirms, the live emails still promise a
+starter session. Once he confirms, update this paragraph to say so and when.
+
 **The preheader is live too, as of the 05:05 re-paste**, with its
 `display:none` intact in the delivered HTML, so it feeds the inbox preview and
 stays out of the body. The method that works is below.
@@ -205,9 +214,9 @@ buyer's remorse instead of riding the honeymoon.
 ## The strategic moves in the copy
 
 **Reframe from offer to entitlement.** The email never sells a PT session. It
-tells them they already own one. *"Your PT consultation and starter session
-came with your membership"* and *"The session is already yours. This just tells
-us who to send."* Claiming something you own is a far lower bar than accepting
+tells them they already own one. *"A complimentary PT consultation is
+included with your membership"* and *"The consultation is already yours. This
+just tells us who to send."* Claiming something you own is a far lower bar than accepting
 something you are being offered, and it sidesteps the reflex that any free
 fitness thing is a hook.
 
@@ -273,6 +282,12 @@ from the originals and a deliberate one.
 | Email 1 | **{58:Member First Name}, Your First Session is on us!** | {58:Member First Name}, your first session is on us |
 | Email 2 | **{58:Member First Name}, Motivation is not the Problem** | Most people run out of plan, not motivation |
 | Email 3 | **{58:Member First Name}, Last Week to Claim Your Session** | Your complimentary session closes in seven days |
+
+**Proposed with the consultation-only change (3 December 2026), not yet
+live:** Email 1 **{58:Member First Name}, Your PT Consultation is on us!** and
+Email 3 **{58:Member First Name}, Last Week to Claim Your Consultation**, so the
+subject matches the new headline. Email 2's subject does not mention a session
+and stays. Once Karl sets them, move them into the table above.
 
 **Email 3's subject needs changing in GymMaster.** It currently reads
 "Still Time to Grab Your Free Session". Karl's call on 19 November 2026 was to

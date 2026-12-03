@@ -292,10 +292,12 @@ strength". Change it in that one file and it flows to both sides.
   the complimentary offer is currently a consultation (a chat), not a
   consultation plus a starter session. The `/pt-session` heading, intro, page
   titles, privacy line and success message now say "consultation" and drop the
-  "train with someone" promise. Staff-facing wording is unchanged. **Still
-  promising a starter session, not yet decided:** the member emails in
-  `docs/emails/` (01 welcome and 03 last call, plus their cms-safe copies, which
-  are what GymMaster sends) and the Part 7 cold-call note that quotes them.
+  "train with someone" promise. Staff-facing wording is unchanged. The member
+  emails in `docs/emails/` were updated to match in the same PR (all three,
+  cms-safe copies regenerated), with new subject lines proposed for emails 1
+  and 3. **Waiting on Karl to paste them into GymMaster and confirm.** Still
+  saying "consultation and starter session": the Part 7 cold-call note, which
+  describes the welcome emails. It needs a workbook change from Karl.
 - **The 48 hour clock stops once a lead is past first contact.** It used to stop
   only when `first_contacted_at` was stamped, which the DB trigger does only on the
   exact "Contacted" status. A lead advanced straight to Booked/Completed kept
