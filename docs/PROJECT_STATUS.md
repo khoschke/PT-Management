@@ -197,10 +197,16 @@ Michael Hammett. Specialties captured via the shared goal tags + free-text bio.
 
 ## Goal / specialty taxonomy
 
-`src/lib/goals.ts` holds ONE shared list used by both the public form ("what
-results do you want to achieve?") and trainer specialties. This is what powers
-allocation matching. It mirrors the Kinetic Hustl waiver form plus "Increase
-strength". Change it in that one file and it flows to both sides.
+`src/lib/goals.ts` holds ONE shared list used by both the public form and
+trainer specialties. This is what powers allocation matching. Since change list
+Batch 3 (PR #67, merged 2 Dec 2026) it is three groups: **Goals** (the Kinetic
+Hustl waiver list plus "Increase strength"), **Who they work with** and **How
+they work**. Each tag has a trainer label and, for the two new groups, a
+plain-language `memberLabel` for the request form. Codes are plain text in
+`leads.goals` and `trainers.specialties`, with no database enum, so adding a
+tag is a change to that one file. Never rename an existing code: saved leads
+and profiles hold it. A member must still pick at least one Goal; the other two
+groups are optional.
 
 ## Design system
 
@@ -741,8 +747,15 @@ masters are rebuilt in Drive; the combined masters wait for Karl's full pass.
   leads (`sendTrainerUnverifiedBatchEmail`). No migration. Tested on a
   throwaway database (manager insert, allocation stamps, trainer sees and
   works it, trainer refused) and against the real 1 to 7 Nov report (9 rows,
-  1 already in the portal). **Still open:** retiring the Google Sheet once its
-  existing leads are moved across, which needs Karl's go-ahead.
+  1 already in the portal). **Merged 2 Dec 2026 (PR #68) and in use:** 11
+  leads came in through it that day.
+  **The Google Sheet is retired as is (Karl, 3 Dec 2026).** No names from it
+  were imported. Karl's reasoning: the data has to start somewhere, and
+  starting from the portal as it stands is cleaner than back-filling from an
+  arbitrary point in the past and disrupting leads trainers are already
+  working. So the portal's unverified history begins in late November 2026;
+  anything earlier lives only in the Sheet. Don't treat that gap as missing
+  data, and don't offer to import the Sheet.
 - **Em dash sweep (change list Batch 0, 19 Nov 2026).** Every em dash, spaced
   en dash and dash entity is gone from the repo: workbook Parts 1 to 5 and 8 to
   10, all portal UI copy and email subjects, code comments, docs and migration
@@ -758,7 +771,21 @@ masters are rebuilt in Drive; the combined masters wait for Karl's full pass.
   deploy fails if one comes back (also `npm run check:dashes`). Empty values
   that used to show as a dash now read "n/a". Change log line for the combined
   masters at Karl's next regeneration: "November 2026. Removed all em dashes
-  from the workbook masters and the PT portal."
+  from the workbook masters and the PT portal." **Merged 2 Dec 2026 (PR #66).**
+- **Trainer tags in three groups (change list Batch 3, merged 2 Dec 2026, PR
+  #67).** New "Who they work with" and "How they work" groups beside Goals
+  (taxonomy above), shown as grouped chips in `SpecialtyPicker`, which the
+  roster editor, My profile and both Add lead modals share. The request form
+  asks two optional questions in member wording. Small group and partner
+  training is "(up to 3)" and only for trainers whose business offers it.
+  **Trainers tick their own tags; nobody was pre-tagged (Karl's call).** The
+  bio is relabelled "How a member should hear about you", with helper text
+  telling trainers to put what the tags don't cover (rehab, boxing,
+  certifications) there. Allocation reasons now say "shares N tags". No
+  migration. **As of 3 Dec 2026 no trainer had ticked a new tag.** The email
+  asking them to, `docs/pt-profile-tags-update-email.md`, was sent on 3 Dec
+  2026, deadline Friday 11 December, with a team chat message to go with it. **Check after 11 Dec:** if the new tags are still
+  empty, member picks in those groups match nobody and the feature is inert.
 - **Whole-workbook items, for their own thread:** 1 (em dashes: **done
   everywhere, 19 Nov 2026**, see "Em dash sweep" below), 4 ("Fitaz" to "Fitaz Gym": none left in Parts 6
   and 7; the other parts and masters unchecked), and the rest of 9 (the "PT

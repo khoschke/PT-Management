@@ -11,8 +11,9 @@ Internal, from Karl's own address. Same audience and voice as
 for the team chat, which says the same thing in three lines and points at the
 email.
 
-**Send only after PR #67 is merged and deployed.** Until then the new tags
-aren't on anyone's profile screen.
+**PR #67 merged and deployed 2 Dec 2026. Sent on 3 Dec 2026** from a Gmail
+draft, with the deadline moved to next Friday (11 December) and the link
+pointing at the My profile page. The sent email in Gmail is the final wording.
 
 ## Send details
 
@@ -74,7 +75,7 @@ like you talking to a member, not a list. Two or three sentences: who you work
 best with, what you help them do, and how you work. Anything the tags don't
 cover (rehab, boxing, kettlebells, your certifications) goes in here too.
 
-**What to do, by Friday**
+**What to do, by next Friday (11 December)**
 
 Sign in at pt.fitazgym.com/admin, open My profile, tick your new tags, and
 give your bio a read with fresh eyes. Five minutes.
@@ -90,5 +91,5 @@ Cheers,
 
 Hey team, new tags are live on your PT Portal profile (who you work with and
 how you work), and members can now pick the same ones on the request form.
-Can you tick yours and check your bio by Friday? It's what members and front
+Can you tick yours and check your bio by next Friday (11 Dec)? It's what members and front
 of house read now. Five minutes, details in my email.
