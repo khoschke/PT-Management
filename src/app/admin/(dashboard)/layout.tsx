@@ -78,57 +78,44 @@ export default async function DashboardLayout({ children }: { children: React.Re
           longer nav the items wrapped onto two lines and overlapped. The nav
           now scrolls sideways if it runs out of room instead of wrapping. */}
       <header className="sticky top-0 z-10 border-b border-black/5 bg-surface">
-        <div className="mx-auto flex max-w-7xl items-center gap-4 whitespace-nowrap px-5 py-3.5 sm:px-6">
-          <div className="flex min-w-0 flex-1 items-center gap-6">
-            <div className="flex shrink-0 items-center gap-2.5">
-              <Image src="/brand/fitaz-gym-logo.svg" alt="Fitaz Gym" width={138} height={18} priority />
-              <span className="hidden h-3.5 w-px bg-black/15 2xl:block" aria-hidden />
-              <span className="hidden text-[13px] font-medium text-secondary-label 2xl:inline">PT leads</span>
-            </div>
-            <DashboardNav
-              items={[
-                ...(isStaff ? [] : [{ href: "/admin", label: "Lead board" }]),
-                ...(isManager
-                  ? [
-                      { href: "/admin/metrics", label: "Metrics" },
-                      { href: "/admin/trainers", label: "Trainers" },
-                      // "Setup" rather than anything with "onboarding" in it.
-                      // The workbook already owns that word twice over, and a
-                      // second "Onboarding" tab is exactly the confusion the
-                      // scoping note warned about. This is the business setup
-                      // checklist; "PT Workbook" below is the workbook.
-                      { href: "/admin/setup", label: "Setup" },
-                      { href: "/admin/staff", label: "Staff" },
-                      { href: "/admin/development", label: "Development" },
-                      { href: "/admin/compliance", label: "Compliance" },
-                    ]
-                  : []),
-                // A trainer's own numbers (Karl, 18 Nov 2026). Same page as the
-                // manager's Metrics; RLS limits it to their own leads.
-                ...(isTrainer ? [{ href: "/admin/metrics", label: "My numbers" }] : []),
-                ...(seesOwnDevelopment(user.profile.role)
-                  ? [{ href: "/admin/development", label: "My development" }]
-                  : []),
-                ...(isTrainer || isStaff ? [{ href: "/admin/documents", label: "My documents" }] : []),
-                ...(hasOwnProfile ? [{ href: "/admin/profile", label: "My profile" }] : []),
-                { href: "/onboarding", label: "PT Workbook" },
-                { href: "/admin/account", label: "Account" },
-              ]}
-            />
+        <div className="relative mx-auto flex max-w-7xl items-center gap-6 whitespace-nowrap px-5 py-3.5 sm:px-6">
+          <div className="flex shrink-0 items-center gap-2.5">
+            <Image src="/brand/fitaz-gym-logo.svg" alt="Fitaz Gym" width={138} height={18} priority />
+            <span className="hidden h-3.5 w-px bg-black/15 2xl:block" aria-hidden />
+            <span className="hidden text-[13px] font-medium text-secondary-label 2xl:inline">PT leads</span>
           </div>
-          <div className="flex shrink-0 items-center gap-4 text-sm text-secondary-label">
-            <span className="flex items-center gap-1.5">
-              <span className="hidden max-w-[12rem] truncate xl:inline">{user.profile.full_name ?? user.email}</span>
-              <span className="rounded-full bg-fill px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-secondary-label">
-                {user.profile.role}
-              </span>
-            </span>
-            <form action={signOut}>
-              <button type="submit" className="font-semibold text-foreground underline">
-                Sign out
-              </button>
-            </form>
-          </div>
+          <DashboardNav
+            items={[
+              ...(isStaff ? [] : [{ href: "/admin", label: "Lead board" }]),
+              ...(isManager
+                ? [
+                    { href: "/admin/metrics", label: "Metrics" },
+                    { href: "/admin/trainers", label: "Trainers" },
+                    // "Setup" rather than anything with "onboarding" in it.
+                    // The workbook already owns that word twice over, and a
+                    // second "Onboarding" tab is exactly the confusion the
+                    // scoping note warned about. This is the business setup
+                    // checklist; "PT Workbook" below is the workbook.
+                    { href: "/admin/setup", label: "Setup" },
+                    { href: "/admin/staff", label: "Staff" },
+                    { href: "/admin/development", label: "Development" },
+                    { href: "/admin/compliance", label: "Compliance" },
+                  ]
+                : []),
+              // A trainer's own numbers (Karl, 18 Nov 2026). Same page as the
+              // manager's Metrics; RLS limits it to their own leads.
+              ...(isTrainer ? [{ href: "/admin/metrics", label: "My numbers" }] : []),
+              ...(seesOwnDevelopment(user.profile.role)
+                ? [{ href: "/admin/development", label: "My development" }]
+                : []),
+              ...(isTrainer || isStaff ? [{ href: "/admin/documents", label: "My documents" }] : []),
+              ...(hasOwnProfile ? [{ href: "/admin/profile", label: "My profile" }] : []),
+              { href: "/onboarding", label: "PT Workbook" },
+              { href: "/admin/account", label: "Account" },
+            ]}
+            displayName={user.profile.full_name ?? user.email ?? ""}
+            role={user.profile.role}
+          />
         </div>
       </header>
       {isPaused && (
