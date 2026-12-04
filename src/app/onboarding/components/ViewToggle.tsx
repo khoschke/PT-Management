@@ -20,15 +20,18 @@ export function ViewToggle() {
             type="button"
             role="tab"
             aria-selected={active}
+            aria-label={option === "pt" ? "PT view" : "Manager view"}
             onClick={() => setView(option)}
-            className="rounded-full px-3.5 py-1.5 transition-colors"
+            className="rounded-full px-3 py-1.5 transition-colors sm:px-3.5"
             style={
               active
                 ? { background: "var(--ob-accent)", color: "#fff" }
                 : { color: "var(--ob-text-secondary)" }
             }
           >
-            {option === "pt" ? "PT view" : "Manager view"}
+            {/* Short labels on a phone keep the toggle on one line. */}
+            {option === "pt" ? "PT" : "Manager"}
+            <span className="hidden sm:inline"> view</span>
           </button>
         );
       })}
