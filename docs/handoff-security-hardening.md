@@ -193,6 +193,16 @@ Reviewed against production. Findings and what was done:
   interpolation of anything this app holds; merge tags are resolved by
   GymMaster, not here.
 
+## Later fixes
+
+- **Open redirect on sign-in: fixed in PR #80 (4 Dec 2026).** `login()` in
+  `src/app/admin/login/actions.ts` passed the `redirectTo` form field straight
+  to `redirect()`, so `/admin/login?redirectTo=https://lookalike.example` sent a
+  trainer off-site the moment they signed in. It now goes through
+  `safeRedirectPath()` (`src/lib/safe-redirect.ts`), which accepts only a path
+  on this site and refuses `//host`, `/\host`, absolute URLs and control
+  characters. Tests in `src/lib/safe-redirect.test.ts`.
+
 ## Process notes
 
 - Verify against current production: branch off `claude/fitaz-gym-pt-leads-76ffhv`.

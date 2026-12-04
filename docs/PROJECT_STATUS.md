@@ -294,6 +294,27 @@ groups are optional.
 
 ## Small shipped touches
 
+- **Phone-friendly headers and a safe sign-in redirect (PR #80, 4 Dec 2026).**
+  Karl reported having to scroll sideways or zoom out on his phone.
+  - *Dashboard:* below `lg` the links, name/role and Sign out sit behind a menu
+    button (`DashboardNav.tsx`) that opens a full-width list and closes on any
+    navigation. From `lg` up the 18 Nov one-line header with its sideways
+    scrolling strip is unchanged.
+  - *Workbook header* (`src/app/onboarding/layout.tsx`): a back chevron to
+    `/admin` at every width (labelled "Dashboard" from `sm` up). The old text
+    link was hidden on phones, so the browser's back button was the only way
+    out. The "F" tile is replaced by the Fitaz logo, which swaps to the white
+    SVG in dark mode, with "PT Workbook" beside it from `sm` up. The view
+    toggle reads "PT | Manager" on phones.
+  - *Open redirect fixed:* the login action passed `?redirectTo=` straight to
+    `redirect()`, so a link to the real sign-in page could send a trainer
+    off-site right after they entered their password. `safeRedirectPath()`
+    (`src/lib/safe-redirect.ts`, with tests) allows only a same-site path and
+    falls back to `/admin`.
+  - Karl confirmed both headers on his phone, on the preview and on live.
+  - Check any header change at 390px. The Vercel preview's root is the member
+    form; the dashboard is at `/admin` on the preview URL.
+
 - **Member form offers a consultation only (PR #77, 3 Dec 2026).** Karl's call:
   the complimentary offer is currently a consultation (a chat), not a
   consultation plus a starter session. The `/pt-session` heading, intro, page
@@ -571,7 +592,9 @@ reads no rows even where a table grant exists.
 The unowned branches the 19 November snapshot named are all gone:
 `claude/superpowers-setup-jkjgnn` (deleted 2 December 2026, its tests rebuilt
 on current code in PR #63), `claude/weekly-fitness-standup-1h0mzj`,
-`ccr-9a0af25a-7urz50` and `ccr-a32f1d93-nm4hq5` (deleted 19 November 2026), and
+`ccr-9a0af25a-7urz50` and `ccr-a32f1d93-nm4hq5` (deleted 19 November 2026;
+`ccr-9a0af25a-7urz50` was recreated on 4 December 2026 for PR #80 and deleted
+again on merge), and
 `claude/pt-email-nurture-flow-t2e5e7` (merged in PR #64 and deleted with it).
 
 The three branches the August reconciliation left behind
