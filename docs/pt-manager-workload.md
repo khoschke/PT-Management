@@ -449,6 +449,10 @@ Supporting Karl's position:
 Cutting against it, and Karl should know these before he opens the
 conversation rather than during it:
 
+- **A director asked for the website.** Georgio saw the workbook Karl had
+  written on his own initiative, asked him to turn it into an interactive
+  website, and introduced him to Claude in order to do it. That request is the
+  origin of the portal.
 - **A director asked him in writing to build the form.** Daniel Catanzaro,
   30 June 2026: *"it would be amazing if you were able to take the lead on this
   and create the form."* That is sixteen days before the first commit.
@@ -463,15 +467,74 @@ conversation rather than during it:
   you"*. Two of the automated functions, lead distribution and compliance
   records, are named duties in that role description.
 
-### The unknown that would settle most of it
+### Checked 6 December 2026: both agreements assign IP to the gym
 
-**Whether the letter of engagement or the independent contractor agreement
-contains an intellectual property assignment clause.** This has not been
-checked. The contract was read in September 2026 for the hours and remuneration
-clauses only, and the file is no longer available to this repository. Re-upload
-it and check for an IP or inventions clause before taking the question any
-further, because if one exists it likely settles the code question and the rest
-is moot.
+The contract was located in Karl's Drive and read in full. **Both agreements
+contain an intellectual property assignment clause, and both are broad.**
+
+Letter of engagement, clause 9.1: *"All Intellectual Property rights arising
+from any works created or developed by you in the course of your contract
+(whether alone or with others) will belong to the organisation and you agree to
+immediately disclose to the organisation all such works."*
+
+Clause 9.2 goes further: existing rights *"are vested in the organisation"*, and
+*"You agree to execute all documents and do all acts required to secure any
+Intellectual Property rights for the organisation."* Clause 9.3 is a consent
+covering moral rights.
+
+The definition of "Works" in the same clause names the categories directly:
+*"all inventions, policies, practices, designs, drawings, plans, **software**,
+hardware, reports, documents, **systems**, improvements and other materials."*
+
+The Personal Training Contract repeats it at clause 7.1: the gym owns Inventions
+and Works created *"during and in the course of this Agreement"*, owns them
+*"absolutely and without further payment by Us to You"*, and Karl
+*"irrevocably assign[s]"* present and future rights including moral rights.
+
+Letter clause 7.4 also requires, on termination for any reason, immediate return
+of all property *"including ... information, programs, records and documents,
+intellectual property and other information, in whatever form, relating in any
+way to the organization or its clients."*
+
+### What that leaves
+
+On a plain reading this is settled against Karl, and the parked question is much
+narrower than it looked. It is not "who owns the portal". It is whether work
+done outside the contracted hours, on his own equipment, at his own cost, on
+something he initiated himself, falls *"in the course of"* the contract.
+
+That is a genuine question of Australian law and **nothing in this document is
+legal advice**. A lawyer would weigh it against the facts above, which point
+the other way: "software" and "systems" are named in the definition, the portal
+automates two duties named in his own role description, and three director
+requests are on the record (Georgio asking for the workbook to be made into an
+interactive website, Danny asking for the form on 30 June 2026, and clause 1.3
+covering assigned duties).
+
+**Two practical consequences.**
+
+First, clause 9.2 obliges Karl to do what is needed to secure the gym's IP
+rights. Withholding the work, or using ownership as leverage, would itself be a
+breach. That route is closed, and it is better to know that now than to discover
+it mid-negotiation.
+
+Second, and more useful: if the gym owns the work, **the gym owns an asset it
+did not pay to build.** That is not an ownership claim, it is a value argument,
+and it belongs in the scope and compensation conversation rather than a legal
+one. It strengthens the case already being made rather than competing with it.
+
+### Origin, for the record
+
+Karl wrote the onboarding workbook on his own initiative, as a tool to help him
+do the job, particularly onboarding new PTs. Georgio liked it and asked him to
+turn it into an interactive website, and introduced him to Claude for that
+purpose. Everything since grew from recognising that no system existed for any
+part of PT management.
+
+Karl's own framing, which is the honest one: *"I created this to help me do my
+job, not because it was my job to create this."* That distinction matters for
+how the contribution is understood. On the evidence above it does not appear to
+change who holds the rights.
 
 ### A note on sequencing
 
