@@ -316,13 +316,32 @@ which is the ceiling Karl set for anything he has to sustain.
 
 ## Status of the measurement itself
 
-**Not yet started.** Proposed 29 September 2026. As at 6 December the calendar
-had not been created and no variable component had been logged. The build work
-was prioritised ahead of it because that work carried due dates and this did
-not, which is the same mechanism the measurement is meant to expose.
+**Live from 6 December 2026.** The calendar is
+`Fitaz Gym PT Manager`
+(`df20edac2a2192bd8535e4f38ebc8c4cd54b9b15d320713c4a9d60c5dc440d88@group.calendar.google.com`),
+timezone Australia/Brisbane. The four fixed commitments are on it as recurring
+events, marked as free so they do not double-block against the primary
+calendar, and with reminders off so nothing fires twice.
 
-The portal build continued at pace through the same period. The one deliverable
-designed to protect Karl's own time is the only one that did not ship.
+The development session is on it as a **single event on 14 December**, not a
+recurrence, because the January block has not been agreed. Its prep is not
+pre-blocked, deliberately: prep gets logged after it happens, with its real
+duration, which is the rule the 45-minute planning block broke.
+
+Variable components start accruing from this date. Nothing before 6 December
+2026 is captured for V1 to V8.
+
+### Why it took ten weeks to start
+
+Proposed 29 September 2026, created 6 December 2026. The build work was
+prioritised ahead of it throughout, because that work carried due dates and
+this did not.
+
+That is worth recording rather than glossing, because it is the mechanism the
+measurement exists to expose: the only task with nobody waiting on it is
+Karl's own. It went last for ten weeks while the portal shipped a setup
+checklist, a funnel rework, a metrics dashboard, automated follow-ups and a
+Part 7 rewrite. Not a question of discipline. A question of queue order.
 
 ## Open questions
 
