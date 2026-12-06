@@ -75,14 +75,23 @@ Four classes. The split between them matters more than the categories.
 
 | Activity | Slot | Duration | Verified |
 |---|---|---|---|
-| FGT class delivery | Mon and Tue, 09:30–10:20 | 50 min × 2 | Calendar, still current 7 Dec 2026 |
-| Weekly Standup (Fitaz Gym) | Mon 13:30–14:00 | 30 min | Calendar, Georgio's invite |
+| FGT class delivery | Mon and Tue, 09:30 to 10:20 | 50 min × 2 | Calendar, still current 7 Dec 2026 |
+| Weekly Standup (Fitaz Gym) | Mon 13:30 to 14:00 | 30 min | Calendar, Georgio's invite |
 | PT Development Session | Fortnightly Mon, 30 min | 30 min | Calendar, block 7 Sep to 14 Dec |
 | PT Development Session prep | Before each session | ~30 min | Karl's recollection, one instance |
 | "PT leads" allocation block | Weekly, now Tue 17:00 | 15 min | Calendar |
 
 That is about **2 h 40 m a week of named, recurring, scheduled work**, against
 five contracted hours.
+
+**F3's fortnightly cadence is finite, and that matters.** The block exists to
+walk the PT group through the PT Workbook, which is a contracted duty (*"design
+and deliver continuous training programs"*). The workbook is nearly finished.
+From January the session is expected to cover Part 10 and whatever else the
+group raises, not another full fortnightly block. So the fortnightly rate is
+**project cadence, not steady state**. The contracted rate is one technical
+session a quarter, and that is roughly where this returns to once the workbook
+walkthrough is done.
 
 FGT is group training delivery, not management, and does not appear in the role
 description. It counts inside the five hours by agreement with the owners,
@@ -262,7 +271,7 @@ The hours and the output belong side by side.
 
 | Gap | Status | What would close it |
 |---|---|---|
-| All variable components (V1–V8) | **Unmeasured** | The capture method below |
+| All variable components (V1 to V8) | **Unmeasured** | The capture method below |
 | Session lead-in before the first commit | **Unknown** | Prospective measurement, below |
 | Time inside Claude Project threads | **Unreachable** | Log it on the capital calendar |
 | Gym floor, phone and in-person work | **Unreachable** | Log it as it happens |
@@ -352,9 +361,38 @@ Part 7 rewrite. Not a question of discipline. A question of queue order.
    owner has asked in writing whether Karl still does all the lead allocating,
    which suggests the role is not well understood from outside.
 
-## The forcing function
+## Peak and steady state are two different numbers
 
-The PT Development Session block ends **14 December 2026**, with the next block
-to be set in January. Agreeing another block without the scope conversation
-commits a further quarter at the current load before anyone has discussed it.
-That date is the natural place to put the conversation.
+The single biggest risk to the scope conversation is arguing one number when
+two are needed, because two components are winding down:
+
+- **The portal build** has shipped the bulk of its scope. Monthly spans already
+  show the shape: 22.1 h in August, 3.1 h in October.
+- **The fortnightly development block** ends with the workbook walkthrough and
+  returns toward the contracted quarterly cadence.
+
+So the honest position is two figures doing two jobs:
+
+| | What it is | What it is for |
+|---|---|---|
+| **Peak** | 60.7 h floor of build time, July to December, plus the fixed and variable load on top | What the gym received. The asset, the automated duties, the KPI infrastructure. |
+| **Steady state** | The fixed load at contracted cadence, plus measured variable load, with the build at maintenance | What the role costs to run from here. The basis for scope and compensation. |
+
+Arguing the peak as though it were the ongoing load would be the one move that
+costs credibility, because the owners will see the steady state eventually and
+the gap would look like overstatement. Arguing the steady state while
+evidencing the peak is both honest and stronger: the build is a completed
+contribution that the gym keeps, and the ask is about what comes next.
+
+**This is why the January and February measurement matters more than the ten
+weeks that were missed.** Those weeks would have captured the project peak.
+January onwards captures the steady state, which is the number the
+renegotiation actually turns on.
+
+## Dates that matter
+
+- **14 December 2026.** Final session of the workbook block. Natural point to
+  put the scope conversation, and to settle what January's session covers.
+- **January 2027.** Part 10 and any group-raised topics, not a new full block.
+- **Early February 2027.** Four to six weeks of variable data in hand. Enough
+  to state a steady-state figure with a confidence level per component.
