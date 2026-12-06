@@ -1,0 +1,341 @@
+# PT Manager workload and scope
+
+Karl's own record of what the PT Manager role at Fitaz Gym actually consists
+of, what it costs him, and what it has produced. Written up 6 December 2026
+from a working thread that began 21 September 2026.
+
+> **This document is not trainer-facing and must never feed trainer-facing
+> content.** It contains figures from Karl's own letter of engagement and
+> personal remuneration. The figure rule in `CLAUDE.md` exists because a
+> session once had the contract in reach and used it. This document puts the
+> contract in reach again. Do not carry anything from here into
+> `src/lib/onboarding/parts/*.ts`, or into any email, workbook or portal copy a
+> trainer will read. If you are working on workbook content, close this file.
+
+## Why this exists
+
+Two goals, and they are linked rather than alternatives:
+
+1. **Reduce the risk of burnout.** Karl runs the PT Manager role and his own
+   coaching business at the same time.
+2. **Be paid appropriately for the work.** Not as a separate ask, but as the
+   mechanism for the first goal: if the PT Manager role paid in proportion to
+   the work, Karl would not need to spend the equivalent hours generating
+   income in his own business. Underpaying the role is what forces the double
+   load.
+
+The measurement is for a scope conversation with the gym's owners. The owners
+know about and support the portal work, so this is not a justification
+exercise. It is so the time reads as what the gym received rather than as a
+figure on its own.
+
+## Method
+
+Built from components, not from a weekly guess. For each activity: what
+triggers it, how often it recurs, how long an instance takes. The total is
+assembled from those, so a week where everything is unusual does not break it.
+
+**Every figure here is either measured from a named source or marked unknown.**
+No estimated or illustrative numbers. A plausible figure Karl cannot defend is
+worse than a gap, because the gaps are themselves findings.
+
+### Sources that can be read
+
+- **Google Calendar.** Fixed commitments and their real durations.
+- **Gmail.** Sent timestamps for communication and liaison work.
+- **This repository.** Commit timestamps for the portal build.
+
+### Sources that cannot be read, and are therefore gaps
+
+- Anything on the gym floor, on the phone, or in conversation.
+- Claude Project threads, where a real share of the writing and thinking
+  happens. The repository and Gmail capture the output of those sessions but
+  not the time inside them.
+
+### Calendar events are three different things, and only one is a time record
+
+This was established by correction, after 45 minutes was nearly recorded for a
+30-minute task.
+
+1. **Appointments with other people.** Duration reliable. Use these.
+2. **Reminders parked in a gap in the client schedule.** Evidence the task
+   happened, not how long it took. A "Plan PT PD" block of 45 minutes held
+   about 30 minutes of work.
+3. **To-do lists dated to a day.** Not time records at all, and often mixed
+   with Karl's own business.
+
+Duration is taken only from type 1. Types 2 and 3 establish that a trigger
+fired.
+
+## The decomposition
+
+Four classes. The split between them matters more than the categories.
+
+### Fixed: recurs on the clock regardless of what happens
+
+| Activity | Slot | Duration | Verified |
+|---|---|---|---|
+| FGT class delivery | Mon and Tue, 09:30–10:20 | 50 min × 2 | Calendar, still current 7 Dec 2026 |
+| Weekly Standup (Fitaz Gym) | Mon 13:30–14:00 | 30 min | Calendar, Georgio's invite |
+| PT Development Session | Fortnightly Mon, 30 min | 30 min | Calendar, block 7 Sep to 14 Dec |
+| PT Development Session prep | Before each session | ~30 min | Karl's recollection, one instance |
+| "PT leads" allocation block | Weekly, now Tue 17:00 | 15 min | Calendar |
+
+That is about **2 h 40 m a week of named, recurring, scheduled work**, against
+five contracted hours.
+
+FGT is group training delivery, not management, and does not appear in the role
+description. It counts inside the five hours by agreement with the owners,
+because Karl enjoys taking the classes. Under the standard PT contract a class
+earns a rent reduction, but Karl's rent is already complimentary, so he cannot
+receive it.
+
+### Variable: triggered by an event
+
+Each maps to a named duty in the role description.
+
+- **V1** Lead intake, allocation and follow-through, including outside the
+  15-minute block and the 48-hour clock
+- **V2** Trainer support and mentoring, ad hoc and one to one
+- **V3** Recruitment and candidate pipeline
+- **V4** Compliance and trainer records
+- **V5** Member and client support, ongoing through their journey
+- **V6** Owner liaison outside standup, including chasing decisions
+- **V7** PT rent collection oversight
+- **V8** Counter cover, unrostered, when the managers are out
+
+**No V component has been measured.** See Gaps.
+
+### Capital: finite, produces a durable asset
+
+- **C1** The PT portal
+- **C2** Workbook authoring
+- **C3** Policy and procedure documents, such as the Staff Development Pathway
+
+The split against V6 matters: writing the policy document is capital, the email
+negotiation and chasing around it is V6.
+
+### Carried availability
+
+Four PTs plus Karl, plus Henry pending, reachable in person, by phone and by
+message, plus members at any point in their journey. A real cost, not a
+duration. Named deliberately without an hours figure rather than smuggled into
+V2.
+
+## The contract position
+
+From the letter of engagement, Personal Training Manager, Fitaz Health Pty Ltd.
+
+**Clause 4.1.** Ordinary hours are five per week *"plus any reasonable
+additional hours that are necessary to fulfill your duties"*. The overage is
+contracted, so working beyond five hours is compliance, not grievance. The live
+question is whether the current load is still "reasonable additional hours" or
+whether the role has outgrown the engagement.
+
+Clause 4.1 says the five hours are "as set out below" and nothing is then set
+out. Clause 4.2 gives permitted days, not a breakdown. **The five hours has
+never been defined**, so there is no baseline to be over or under. This
+document is the first definition.
+
+**Remuneration is rent relief, not pay** (clause 5). Compensation does not move
+with hours, so every additional hour lowers the effective rate.
+
+The relief is pegged to what Karl would otherwise pay, and that figure has
+fallen as his tenure has grown. Clause 5.2 names $325, the standard weekly rent
+when the letter was signed. The standard has since dropped to $275, and at five
+years and over Karl's loyalty tier puts his own rent at **$225 a week**. So the
+role pays less now than when he started, while the workload has grown. That is
+a structural fault in how the remuneration was designed, and it is worth
+raising as exactly that.
+
+The effective rate is arithmetic on two real numbers once the hours are known:
+
+| Actual hours per week | Effective rate |
+|---|---|
+| 5 (contracted) | $45.00 |
+| 10 | $22.50 |
+| 15 | $15.00 |
+
+The hours figure is the unknown, not the rate.
+
+### Role description duties and current reality
+
+Duties Karl performs: recruit, train and mentor PTs; set expectations; lead
+allocation and distribution; trainer records and compliance; PT rent collection
+oversight; counter cover when the managers and assistant managers are out,
+unrostered and on an as-needed basis; marketing initiatives.
+
+The monthly PT performance report is not produced as specified. It depends
+heavily on each PT's own buy-in, and its purpose was to help them track their
+own business.
+
+### KPIs, and why two of them matter
+
+- *"Organize 1 quarterly technical sessions for professional development."*
+  Karl runs a **fortnightly** session, an eight-session block from 7 September
+  to 14 December. Roughly six times the contracted frequency.
+- *"Maintain 8 full-paying PTs."* Currently five including Karl, with one more
+  sought. Karl's position, which is the right one: the gym's model has changed
+  substantially over four years and **would not currently sustain eight PTs**.
+  The KPI was set without the metrics to support it. The portal is the
+  instrument that makes the number measurable, so the build is KPI
+  infrastructure rather than a side project.
+- *"Ensure all of the PT's folders are up to date with compliance"* and
+  *"Ensure all leads generated are distributed correctly"* are both now
+  automated by the portal.
+
+## Measured: the portal build
+
+Commit timestamps, 16 July 2026 (first commit, 11:44 Brisbane) to 4 December
+2026. 380 commits across 53 working sessions.
+
+Commits are grouped into sessions by the gap between them, and each session is
+measured from its first commit to its last.
+
+| Session gap threshold | Sessions | Total span |
+|---|---|---|
+| 60 min | 62 | 49.4 h |
+| 90 min | 53 | **60.7 h** |
+| 120 min | 51 | 64.0 h |
+
+| Month | Span | Sessions | Commits |
+|---|---|---|---|
+| Jul | 7.3 h | 15 | 35 |
+| Aug | 22.1 h | 12 | 97 |
+| Sep | 12.5 h | 10 | 98 |
+| Oct | 3.1 h | 4 | 12 |
+| Nov | 11.9 h | 7 | 97 |
+| Dec | 3.8 h | 5 | 41 |
+
+**This is a floor, not an estimate.** Span counts nothing before each session's
+first commit, and 14 single-commit sessions count as zero minutes. The true
+figure is above the range, not inside it.
+
+Supporting measurements, all from the same data:
+
+- Median gap between commits within a session: **6.0 minutes**. These were
+  continuous working sessions, not commits sprinkled through a day.
+- 14 of 21 calendar weeks had any build activity. Median active week 2.7 h,
+  maximum 11.9 h. Violently lumpy, which is the pattern that causes burnout
+  rather than the average.
+- 317 of 380 commits fall between 9am and 6pm, concentrated Tuesday to
+  Thursday. This is the gap after the morning client block. **The portal was
+  not built inside the five contracted hours.** It was built in the space
+  between Karl's own business and the rest of his day.
+
+**Confidence: high** on the session count, the distribution and the shape.
+The total is a floor that can be defended in the room. Reproduced
+independently: a first pass in September measured 42.0 h to 19 September; a
+second pass in December over a different clone returned 41.9 h for July to
+September.
+
+## What that time built
+
+The hours and the output belong side by side.
+
+- **Public lead form** at pt.fitazgym.com/pt-session, taking real leads
+- **Manager and trainer dashboard** at `/admin`, with allocation logic scoring
+  trainer fit and lead load
+- **PT Workbook** at `/onboarding`, ten parts, hand authored
+- **Automated lead distribution**, which is a contracted duty, automated
+- **Compliance document store** with expiry reminders, which is a contracted
+  duty, automated
+- **Row Level Security** across the schema, so each trainer sees only their own
+  leads and documents
+- **Trainer allocation email and manager daily digest**, live from a branded
+  sender
+- **Self-editable trainer profiles** with a "pause my leads" control
+- **PT setup checklist** at `/admin/setup`
+- **Lead funnel rework**: Comp. Booked, Attended, Converted, plus Flagged leads
+  and trainers adding their own
+- **Weekly lead summary email**, Mondays 7am Brisbane, with contact dates and a
+  Log contact button
+- **Stale lead flags**, worded as next steps
+- **Automated 2-2-2 follow-ups** and 48-hour clock handling
+- **Manager metrics dashboard** at `/admin/metrics` with a cohort date filter,
+  and **My numbers** so each trainer sees their own funnel
+- **Post-chat reflections**, optional and prompted
+- **Three member lifecycle emails**, live in GymMaster since 1 September 2026
+- **Staff Development Pathway** policy and scope
+
+## Gaps, named as gaps
+
+| Gap | Status | What would close it |
+|---|---|---|
+| All variable components (V1–V8) | **Unmeasured** | The capture method below |
+| Session lead-in before the first commit | **Unknown** | Prospective measurement, below |
+| Time inside Claude Project threads | **Unreachable** | Log it on the capital calendar |
+| Gym floor, phone and in-person work | **Unreachable** | Log it as it happens |
+| Displaced client revenue | **One confirmed instance** | Below |
+
+### Displaced client revenue
+
+One calendar event, 23 November 2026, reads "Liv Mapleson - moved due to PT
+development meeting". Karl recalls perhaps two instances. The dominant cause of
+that client's moves is her own schedule, not the PT meeting, so this is **not a
+reliable pattern** and should not be presented as one. It is recorded here as a
+real but rare cost, with one confirmed instance, because displaced revenue is a
+different kind of cost from time and is worth counting properly if it recurs.
+
+### Closing the lead-in gap
+
+The historical 60.7 h cannot be corrected, because nothing recorded when each
+session started. It stays a floor.
+
+Going forward: note the clock when a build session starts. The first commit
+timestamp is already recorded. The difference is the lead-in. After five
+sessions, take the median and apply it per session. That converts the floor
+into an estimate and gives the single-commit sessions a value, from
+measurement rather than assumption.
+
+## The capture method
+
+A **separate Google Calendar named "PT Manager"**, not a title prefix. A prefix
+can be mistyped, forgotten or half-applied, which leaves the analysis parsing
+titles and guessing. A separate calendar is binary and queries cleanly.
+
+**The rule: if it is on that calendar it is PT Manager time. If it is not, it
+does not exist for this purpose.** Client sessions, own-business admin and the
+Saturday to-do block stay where they are and stay out.
+
+Two habits:
+
+- **Set the fixed items once.** The four recurring commitments go on it and
+  then cost nothing.
+- **Log ad hoc work after it happens, not before.** Drop an event at the time
+  it actually happened, with the real duration. Fifteen seconds. Doing it
+  afterwards is what keeps it honest, because a block set in advance is a plan,
+  which is how the 45-minute planning block went wrong.
+
+Put the category code first in the title so the shape comes out for free:
+`V2 Dylan 1:1`, `C1 portal, metrics dashboard`, `V6 chased Danny re Henry`.
+
+Time cost: four recurring items set once, five to eight ad hoc entries a week
+at fifteen seconds, and a two-minute weekly sweep. Under five minutes a week,
+which is the ceiling Karl set for anything he has to sustain.
+
+## Status of the measurement itself
+
+**Not yet started.** Proposed 29 September 2026. As at 6 December the calendar
+had not been created and no variable component had been logged. The build work
+was prioritised ahead of it because that work carried due dates and this did
+not, which is the same mechanism the measurement is meant to expose.
+
+The portal build continued at pace through the same period. The one deliverable
+designed to protect Karl's own time is the only one that did not ship.
+
+## Open questions
+
+1. The lead-in figure, once five sessions have been measured prospectively.
+2. Whether displaced client sessions recur often enough to count.
+3. Whether the four fixed commitments are what the owners believe the five
+   contracted hours consist of. They have never been written down, and one
+   owner has asked in writing whether Karl still does all the lead allocating,
+   which suggests the role is not well understood from outside.
+
+## The forcing function
+
+The PT Development Session block ends **14 December 2026**, with the next block
+to be set in January. Agreeing another block without the scope conversation
+commits a further quarter at the current load before anyone has discussed it.
+That date is the natural place to put the conversation.
