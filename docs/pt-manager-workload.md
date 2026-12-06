@@ -417,6 +417,75 @@ weeks that were missed.** Those weeks would have captured the project peak.
 January onwards captures the steady state, which is the number the
 renegotiation actually turns on.
 
+## Parked: who holds the IP in the portal
+
+**Raised 6 December 2026. Not for resolution now.** Recorded here because the
+evidence is perishable and the question is not urgent. This is a question for
+an employment and IP lawyer, not something to settle from this document.
+
+It splits into at least three questions that have different answers:
+
+1. **The code.** This repository.
+2. **The data.** Real member and lead records in Supabase. Almost certainly the
+   gym's regardless of who holds the code, since they are the gym's customers.
+3. **The running service.** The hosting accounts, the domain, the sending
+   domain.
+
+### Facts that bear on it, from the record
+
+Supporting Karl's position:
+
+- Built on his own infrastructure and at his own cost. The repository sits
+  under his personal GitHub account, commits are authored from his personal
+  address, and he pays for the Claude account personally.
+- Built outside the five contracted hours. 317 of 380 commits fall between 9am
+  and 6pm, Tuesday to Thursday, in the gap after his morning client block. See
+  the build measurement above.
+- Scope far exceeds anything requested. What was asked for was a Google Form.
+  What exists is a Next.js application on Supabase with Row Level Security,
+  allocation logic, a ten-part workbook, a compliance document store, a metrics
+  dashboard and automated email.
+
+Cutting against it, and Karl should know these before he opens the
+conversation rather than during it:
+
+- **A director asked him in writing to build the form.** Daniel Catanzaro,
+  30 June 2026: *"it would be amazing if you were able to take the lead on this
+  and create the form."* That is sixteen days before the first commit.
+- **Karl himself argued for gym ownership of the form.** His own email of
+  29 June 2026: *"It should sit on the gym's Google account rather than mine, so
+  the gym owns it."*
+- **The gym contributed infrastructure.** `pt.fitazgym.com` is a gym domain,
+  Georgio added the DNS records, and the application sends from
+  `noreply@mail.fitazgym.com`.
+- **Clause 1.3** of the letter of engagement requires performance of the duties
+  in the role description *"and any other duties the organisation may assign to
+  you"*. Two of the automated functions, lead distribution and compliance
+  records, are named duties in that role description.
+
+### The unknown that would settle most of it
+
+**Whether the letter of engagement or the independent contractor agreement
+contains an intellectual property assignment clause.** This has not been
+checked. The contract was read in September 2026 for the hours and remuneration
+clauses only, and the file is no longer available to this repository. Re-upload
+it and check for an IP or inventions clause before taking the question any
+further, because if one exists it likely settles the code question and the rest
+is moot.
+
+### A note on sequencing
+
+This interacts with the employee-versus-contractor classification question
+already open in the Staff Development Pathway thread. Both turn on the same
+underlying facts about how Karl works and under whose direction. One
+conversation with an employment lawyer could reasonably cover both.
+
+**Raising IP during the scope and compensation conversation would be a
+mistake.** It converts a conversation about what the role is worth into a
+dispute about ownership, and the owners have been supportive of the portal
+throughout. Settle scope first. Keep this parked until there is a reason to
+move it.
+
 ## Dates that matter
 
 - **14 December 2026.** Final session of the workbook block. Natural point to
