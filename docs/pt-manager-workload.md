@@ -42,7 +42,9 @@ worse than a gap, because the gaps are themselves findings.
 ### Sources that can be read
 
 - **Google Calendar.** Fixed commitments and their real durations.
-- **Gmail.** Sent timestamps for communication and liaison work.
+- **Gmail.** Sent timestamps and counts for communication and liaison work.
+  The only source that can be read backwards, so it partly recovers the
+  variable load before the capture calendar existed. See Gaps.
 - **This repository.** Commit timestamps for the portal build.
 
 ### Sources that cannot be read, and are therefore gaps
@@ -285,6 +287,32 @@ that client's moves is her own schedule, not the PT meeting, so this is **not a
 reliable pattern** and should not be presented as one. It is recorded here as a
 real but rare cost, with one confirmed instance, because displaced revenue is a
 different kind of cost from time and is worth counting properly if it recurs.
+
+### Gmail can partly backfill the variable components
+
+Email is not a fifth component. It is a **measurement source** for the
+variable ones, chiefly V6 owner liaison, plus V1, V2 and V3.
+
+It is the only source that works backwards. Counts are recoverable from the
+archive; durations are not. Measured 6 December 2026:
+
+- **About 227 sent threads** to the PT team and owner addresses between 16 July
+  and 6 December 2026, roughly **11 a week**. Gmail's own result estimate, so
+  treat it as a magnitude rather than an exact count.
+- Addresses counted: the four PTs, Henry, Georgio, Danny and team@.
+- **Excludes** email to members, leads and recruitment candidates, so it is a
+  floor on the count as well. V1, V3 and V5 correspondence sits outside it.
+
+**How to turn the count into time without guessing.** Log V6 email sessions on
+the capture calendar for a few weeks with their real durations. That gives a
+measured minutes-per-email figure. Applying it to the historical counts then
+produces a **derived** figure for V6 back to 16 July, not a measured one, and
+it must be labelled that way wherever it appears. The counts are measured, the
+per-instance duration is measured, the product is derived.
+
+The frequency is a finding on its own, independent of any duration. Eleven
+outbound emails a week to a five-person team is evidence of the liaison and
+carried-availability load that an hours total describes poorly.
 
 ### Closing the lead-in gap
 
