@@ -712,3 +712,124 @@ export async function sendTrainerFollowUpReminder(
   });
   if (error) throw new Error(`Follow-up reminder to ${trainer.name} failed: ${error.message}`);
 }
+
+// ---------------------------------------------------------------------------
+// Rent-free weeks (0025_rent_free_weeks.sql)
+// ---------------------------------------------------------------------------
+
+const RENT_FREE_URL = SITE_URL ? `${SITE_URL}/admin/rent-free` : null;
+
+function rentFreeButton(label: string): string {
+  if (!RENT_FREE_URL) return "";
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0 4px;">
+    <tr>
+      <td style="border-radius:8px;background:#111111;">
+        <a href="${esc(RENT_FREE_URL)}" style="display:inline-block;padding:12px 22px;font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;">
+          ${esc(label)}
+        </a>
+      </td>
+    </tr>
+  </table>`;
+}
+
+function rentFreeTextLine(prompt: string): string {
+  return RENT_FREE_URL ? `${prompt} ${RENT_FREE_URL}` : prompt;
+}
+
+function rentFreeRows(rows: [string, string][]): string {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows
+    .map(
+      ([k, v]) => `<tr><td style="padding:8px 0;border-top:1px solid #eeeeee;font-size:13px;color:#666666;width:40%;vertical-align:top;">${esc(k)}</td>
+        <td style="padding:8px 0;border-top:1px solid #eeeeee;font-size:14px;color:#111111;white-space:pre-wrap;">${esc(v)}</td></tr>`,
+    )
+    .join("")}</table>`;
+}
+
+export interface RentFreeEmailParams {
+  trainerName: string;
+  week: string;
+  note: string | null;
+  /** e.g. "2 of 4 left this period (renews 15 March 2027) if approved" */
+  balanceLine: string;
+}
+
+// A trainer has asked for a rent-free week. To the PT Manager, to action.
+export async function sendRentFreeRequestManager(managerEmail: string, p: RentFreeEmailParams) {
+  const client = getClient();
+  if (!client) return;
+  const rows: [string, string][] = [
+    ["Trainer", p.trainerName],
+    ["Week", p.week],
+    ["Balance", p.balanceLine],
+    ...(p.note ? ([["Their note", p.note]] as [string, string][]) : []),
+  ];
+  const intro = `${p.trainerName} has asked for a rent-free week. It's waiting for you to approve or decline.`;
+  await client.emails.send({
+    from: FROM_ADDRESS,
+    to: managerEmail,
+    subject: `Rent-free week request: ${p.trainerName}, ${p.week}`,
+    text: [intro, "", ...rows.map(([k, v]) => `${k}: ${v}`), "", rentFreeTextLine("Approve or decline it here:")].join("\n"),
+    html: layout(`
+      <p style="margin:0 0 6px;font-size:20px;font-weight:600;line-height:1.3;">Rent-free week request</p>
+      <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#444444;">${esc(intro)}</p>
+      ${rentFreeRows(rows)}
+      ${rentFreeButton("Approve or decline")}
+    `),
+  });
+}
+
+// A trainer has withdrawn a week that was already approved. To the PT Manager,
+// so the rent side can be put back. (Withdrawing a pending one needs no email:
+// it just drops off the list.)
+export async function sendRentFreeWithdrawnManager(managerEmail: string, p: Omit<RentFreeEmailParams, "note">) {
+  const client = getClient();
+  if (!client) return;
+  const intro = `${p.trainerName} has withdrawn an approved rent-free week, so rent applies to that week as normal. The week is back in their balance.`;
+  const rows: [string, string][] = [
+    ["Trainer", p.trainerName],
+    ["Week", p.week],
+    ["Balance", p.balanceLine],
+  ];
+  await client.emails.send({
+    from: FROM_ADDRESS,
+    to: managerEmail,
+    subject: `Rent-free week withdrawn: ${p.trainerName}, ${p.week}`,
+    text: [intro, "", ...rows.map(([k, v]) => `${k}: ${v}`), "", rentFreeTextLine("See it here:")].join("\n"),
+    html: layout(`
+      <p style="margin:0 0 6px;font-size:20px;font-weight:600;line-height:1.3;">Rent-free week withdrawn</p>
+      <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#444444;">${esc(intro)}</p>
+      ${rentFreeRows(rows)}
+      ${rentFreeButton("Open rent-free weeks")}
+    `),
+  });
+}
+
+// The PT Manager has decided. To the trainer.
+export async function sendRentFreeDecisionTrainer(
+  trainerEmail: string,
+  p: { trainerName: string; week: string; approved: boolean; managerNote: string | null; balanceLine: string },
+) {
+  const client = getClient();
+  if (!client) return;
+  const first = p.trainerName.split(" ")[0];
+  const intro = p.approved
+    ? `Hi ${first}, your rent-free week has been approved.`
+    : `Hi ${first}, your rent-free week request wasn't approved this time. It hasn't come off your balance.`;
+  const rows: [string, string][] = [
+    ["Week", p.week],
+    ["Balance", p.balanceLine],
+    ...(p.managerNote ? ([["Note from the PT Manager", p.managerNote]] as [string, string][]) : []),
+  ];
+  await client.emails.send({
+    from: FROM_ADDRESS,
+    to: trainerEmail,
+    subject: p.approved ? `Rent-free week approved: ${p.week}` : `Rent-free week not approved: ${p.week}`,
+    text: [intro, "", ...rows.map(([k, v]) => `${k}: ${v}`), "", rentFreeTextLine("See your rent-free weeks:")].join("\n"),
+    html: layout(`
+      <p style="margin:0 0 6px;font-size:20px;font-weight:600;line-height:1.3;">${p.approved ? "Rent-free week approved" : "Rent-free week not approved"}</p>
+      <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#444444;">${esc(intro)}</p>
+      ${rentFreeRows(rows)}
+      ${rentFreeButton("See your rent-free weeks")}
+    `),
+  });
+}

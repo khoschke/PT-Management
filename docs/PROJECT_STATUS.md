@@ -105,6 +105,7 @@ that said "applied" about a migration nobody had run.
 | `0022_follow_ups.sql` | `lead_status` values Said no and Agreed to check-in; `lead_closed_reason`; follow-up columns on `leads`; `lead_reopens`; trigger `leads_apply_follow_up_rules`; functions `complete_follow_up`, `close_expired_leads`, `reopen_timer_close`; `record_status_history` stamps first contact on the two new statuses | Applied 18 Nov 2026 via the Supabase MCP, before the item 11 PR merged. Tested first on a throwaway database (every path in `docs/spec-item-11-follow-ups.md`). Safe with the old code: it never uses the new statuses, and the trigger only adds a schedule when a lead goes to Contacted. |
 | `0023_post_chat_reflections.sql` | `post_chat_reflections` (one per lead; skipped rows stop the prompt repeating); RLS: a trainer reads and adds only on their own leads, nobody edits, the manager reads all and deletes | Applied 18 Nov 2026 via the Supabase MCP, before the PR merged. Additive: the old code never reads it. Tested first on a throwaway database (own-lead insert, another trainer blocked, no edits, manager reads all, anon denied). |
 | `0024_reflection_edits.sql` | `post_chat_reflections.updated_at`, trigger `post_chat_reflections_stamp_updated`, and policy `post_chat_reflections_update_trainer`: the trainer who owns a reflection can edit it (Karl, 18 Nov 2026) | Applied 18 Nov 2026 via the Supabase MCP. Tested first on a throwaway database (owner edits, another trainer blocked, ownership fields can't change). |
+| `0025_rent_free_weeks.sql` | `rent_free_allowances` (per trainer, set by the PT Manager: weeks per period and the date the period runs from), `rent_free_requests` (one row per week, pending/approved/declined/cancelled, never deleted), `rent_free_status` enum, `rent_free_period_start()`, and the trainer functions `request_rent_free_week()` and `cancel_rent_free_request()`, which hold the rules (future Monday, no duplicates, balance of the period the week falls in). Trainers can't write either table directly. | **Not applied yet.** Tested on a throwaway database 7 Dec 2026 as trainer, second trainer, staff, manager and anon. Apply before the PR merges: the new page errors without it. |
 
 **The drift is closed and the hardening is deployed.** `0006` had never been
 applied despite this doc claiming it was, which left `/admin/compliance` and
@@ -130,7 +131,7 @@ have failed on a fresh setup. GymMaster keeps `0007/0008` untouched. `0010`, `00
 and `0012` are the trainer self-profile work; `0013` and `0014` are the staff
 development pathway, and `0015` is `contract_document_type`, merged via
 PR #27. `0016` is `stamp_first_contacted` and `0017` is `setup_checklist`.
-Anything new starts at **0025**.
+Anything new starts at **0026**.
 
 **Work out the next number from disk and from every branch, not from this
 line.** It said "starts at 0016" for a month after `0016` was taken, and a
@@ -293,6 +294,23 @@ groups are optional.
   service-role roles respectively.
 
 ## Small shipped touches
+
+- **Rent-free weeks and a plain-language reflection (branch `claude/laughing-bohr-lq4utz`, 7 Dec 2026; not merged yet).**
+  - *Reflection:* the post-chat reflection's options no longer use workbook
+    jargon. "Where did it stall" (Engage, Frame...) is now "Where did it lose
+    momentum?" with plain options, and "Which certainty was missing?" is now
+    "What were they still unsure about?" (if it's right for them, if it'll
+    work, if they can stick with it). Stored codes are unchanged, so saved
+    reflections and the metrics carry across with no migration. The manager's
+    Metrics table shows the workbook step in brackets for coaching.
+  - *Rent-free weeks* (`/admin/rent-free`, migration `0025`): a trainer asks
+    for a week, the PT Manager is emailed, approves or declines on the page,
+    and the trainer is emailed back. Shows each trainer's allowance, used,
+    booked, waiting and left, and when their period renews. The PT Manager
+    sets each trainer's weeks and period date from their own agreement:
+    **there is no default and nothing is seeded**, per the figure rule. Unused
+    weeks don't carry over. The PT Manager can also log a week agreed in
+    person, or withdraw one. Withdrawing an approved week emails the manager.
 
 - **Phone-friendly headers and a safe sign-in redirect (PR #80, 4 Dec 2026).**
   Karl reported having to scroll sideways or zoom out on his phone.

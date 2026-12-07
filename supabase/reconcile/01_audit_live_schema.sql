@@ -446,5 +446,21 @@ from (
     exists (select 1 from pg_trigger
             where tgrelid = to_regclass('public.post_chat_reflections')
               and tgname = 'post_chat_reflections_stamp_updated' and not tgisinternal)
+
+  -- 0025_rent_free_weeks ----------------------------------------------------------
+  union all select '0025', 'relations rent_free_allowances, rent_free_requests (RLS on)',
+    (select count(*) from pg_class
+      where oid in (to_regclass('public.rent_free_allowances'), to_regclass('public.rent_free_requests'))
+        and relrowsecurity) = 2
+  union all select '0025', 'anon cannot read rent-free tables',
+    to_regclass('public.rent_free_requests') is not null
+    and not has_table_privilege('anon', 'public.rent_free_requests', 'select')
+    and not has_table_privilege('anon', 'public.rent_free_allowances', 'select')
+  union all select '0025', 'one live request per trainer per week',
+    to_regclass('public.rent_free_requests_one_live_per_week') is not null
+  union all select '0025', 'functions request_rent_free_week, cancel_rent_free_request, rent_free_period_start',
+    to_regprocedure('public.request_rent_free_week(date,text)') is not null
+    and to_regprocedure('public.cancel_rent_free_request(uuid)') is not null
+    and to_regprocedure('public.rent_free_period_start(date,date)') is not null
 ) checks
 order by migration, item;
