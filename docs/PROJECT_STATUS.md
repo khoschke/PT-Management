@@ -106,6 +106,7 @@ that said "applied" about a migration nobody had run.
 | `0023_post_chat_reflections.sql` | `post_chat_reflections` (one per lead; skipped rows stop the prompt repeating); RLS: a trainer reads and adds only on their own leads, nobody edits, the manager reads all and deletes | Applied 18 Nov 2026 via the Supabase MCP, before the PR merged. Additive: the old code never reads it. Tested first on a throwaway database (own-lead insert, another trainer blocked, no edits, manager reads all, anon denied). |
 | `0024_reflection_edits.sql` | `post_chat_reflections.updated_at`, trigger `post_chat_reflections_stamp_updated`, and policy `post_chat_reflections_update_trainer`: the trainer who owns a reflection can edit it (Karl, 18 Nov 2026) | Applied 18 Nov 2026 via the Supabase MCP. Tested first on a throwaway database (owner edits, another trainer blocked, ownership fields can't change). |
 | `0025_rent_free_weeks.sql` | `rent_free_allowances` (per trainer, set by the PT Manager: weeks per period and the date the period runs from), `rent_free_requests` (one row per week, pending/approved/declined/cancelled, never deleted), `rent_free_status` enum, `rent_free_period_start()`, and the trainer functions `request_rent_free_week()` and `cancel_rent_free_request()`, which hold the rules (future Monday, no duplicates, balance of the period the week falls in). Trainers can't write either table directly. | Applied 7 Dec 2026 via the Supabase MCP, before the PR merged, in two parts (tables, then functions) to stay under the 60s timeout. Verified: full audit 85 checks, 83 PRESENT (only 0007/0008 missing, as expected). Rules exercised against live as real Julie, Dylan, staff, manager and anon inside a block that raised at the end so it rolled back; both tables confirmed empty afterwards. |
+| `0026_rent_free_standard_rule.sql` | `rent_free_settings` (one row: weeks of service first, weeks' notice, weeks for year 1, 2, 3... with the last carrying on; **not seeded**, entered by the PT Manager from clause 5 of the contract), `rent_free_adjustments` (once-off plus/minus weeks for one period, with a reason), `rent_free_allowances.weeks_per_period` made nullable (null = follow the standard; a figure = ongoing override) plus `on_hold`/`on_hold_reason` (serving notice or in breach), `rent_free_weeks_for()`, and `request_rent_free_week()` rewritten to check the wait, notice and hold. | **Not applied yet.** Tested on a throwaway database 7 Dec 2026 (standard by year, once-off, ongoing, wait, notice, hold, trainer and anon blocked from writing). Apply before PR #82 merges. |
 
 **The drift is closed and the hardening is deployed.** `0006` had never been
 applied despite this doc claiming it was, which left `/admin/compliance` and
@@ -131,7 +132,7 @@ have failed on a fresh setup. GymMaster keeps `0007/0008` untouched. `0010`, `00
 and `0012` are the trainer self-profile work; `0013` and `0014` are the staff
 development pathway, and `0015` is `contract_document_type`, merged via
 PR #27. `0016` is `stamp_first_contacted` and `0017` is `setup_checklist`.
-Anything new starts at **0026**.
+Anything new starts at **0027**.
 
 **Work out the next number from disk and from every branch, not from this
 line.** It said "starts at 0016" for a month after `0016` was taken, and a
@@ -311,6 +312,19 @@ groups are optional.
     **there is no default and nothing is seeded**, per the figure rule. Unused
     weeks don't carry over. The PT Manager can also log a week agreed in
     person, or withdraw one. Withdrawing an approved week emails the manager.
+  - *Set up automatically* (migration `0026`, same PR): every trainer follows a
+    **standard rule** entered once on the tab from clause 5 of the PT
+    contract (weeks of service first, weeks' notice, weeks per agreement
+    year). Per trainer the PT Manager enters only the commencement date
+    (pre-filled from the Setup checklist start date where there is one). Two
+    adjustments: **once-off** (plus or minus weeks for the current period,
+    with a reason the trainer sees) and **ongoing** (a different number every
+    period until put back on the standard). **On hold** blocks new requests
+    for a trainer serving notice or in breach, as clause 5 says. The
+    contract's figures live in the database, never in the code.
+  - Clause 5 was checked in the signed contracts (Dylan, Julie, Michael) and
+    the Jan 24 and Nov 26 masters, all identical. Karl's own 2020 Fitaz
+    Health contract has no rent-free clause.
 
 - **Phone-friendly headers and a safe sign-in redirect (PR #80, 4 Dec 2026).**
   Karl reported having to scroll sideways or zoom out on his phone.

@@ -462,5 +462,26 @@ from (
     to_regprocedure('public.request_rent_free_week(date,text)') is not null
     and to_regprocedure('public.cancel_rent_free_request(uuid)') is not null
     and to_regprocedure('public.rent_free_period_start(date,date)') is not null
+
+  -- 0026_rent_free_standard_rule --------------------------------------------------
+  union all select '0026', 'relations rent_free_settings, rent_free_adjustments (RLS on)',
+    (select count(*) from pg_class
+      where oid in (to_regclass('public.rent_free_settings'), to_regclass('public.rent_free_adjustments'))
+        and relrowsecurity) = 2
+  union all select '0026', 'rent_free_allowances: weeks optional, on_hold added',
+    exists (select 1 from pg_attribute
+            where attrelid = to_regclass('public.rent_free_allowances')
+              and attname = 'weeks_per_period' and not attnotnull and not attisdropped)
+    and exists (select 1 from pg_attribute
+                where attrelid = to_regclass('public.rent_free_allowances')
+                  and attname = 'on_hold' and not attisdropped)
+  union all select '0026', 'function rent_free_weeks_for, used by request_rent_free_week',
+    to_regprocedure('public.rent_free_weeks_for(uuid,date)') is not null
+    and (select prosrc from pg_proc
+          where oid = to_regprocedure('public.request_rent_free_week(date,text)')) like '%rent_free_weeks_for%'
+  union all select '0026', 'anon cannot read rent_free_settings or adjustments',
+    to_regclass('public.rent_free_settings') is not null
+    and not has_table_privilege('anon', 'public.rent_free_settings', 'select')
+    and not has_table_privilege('anon', 'public.rent_free_adjustments', 'select')
 ) checks
 order by migration, item;
