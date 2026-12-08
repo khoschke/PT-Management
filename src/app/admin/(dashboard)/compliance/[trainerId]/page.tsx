@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { toDocumentListItem } from "@/lib/documents";
 import type { DocumentType, Trainer, TrainerDocument } from "@/lib/types";
 import UploadForm from "../../documents/components/UploadForm";
@@ -17,7 +17,7 @@ export default async function TrainerCompliancePage({
   params: Promise<{ trainerId: string }>;
 }) {
   const user = await getCurrentUser();
-  if (user?.profile?.role !== "manager") redirect("/admin");
+  if (!hasManagerAccess(user?.profile?.role)) redirect("/admin");
 
   const { trainerId } = await params;
   const supabase = await createClient();

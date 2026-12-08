@@ -483,5 +483,21 @@ from (
     to_regclass('public.rent_free_settings') is not null
     and not has_table_privilege('anon', 'public.rent_free_settings', 'select')
     and not has_table_privilege('anon', 'public.rent_free_adjustments', 'select')
+
+  -- 0027_owner_role ----------------------------------------------------------------
+  union all select '0027', 'app_role has value owner',
+    exists (select 1 from pg_enum e join pg_type t on t.oid = e.enumtypid
+            where t.typname = 'app_role' and e.enumlabel = 'owner')
+  union all select '0027', 'is_manager() accepts owner',
+    (select prosrc from pg_proc where oid = to_regprocedure('public.is_manager()')) like '%owner%'
+  union all select '0027', 'owners need no trainer link',
+    exists (select 1 from pg_constraint
+            where conrelid = to_regclass('public.profiles')
+              and conname = 'trainer_role_needs_trainer_id'
+              and pg_get_constraintdef(oid) like '%owner%')
+  union all select '0027', 'trainer-documents bucket enforces 10 MB and PDF/JPG/PNG',
+    exists (select 1 from storage.buckets
+            where id = 'trainer-documents' and file_size_limit = 10485760
+              and allowed_mime_types @> array['application/pdf', 'image/jpeg', 'image/png'])
 ) checks
 order by migration, item;

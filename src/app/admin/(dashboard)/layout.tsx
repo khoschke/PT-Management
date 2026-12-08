@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser, seesOwnDevelopment } from "@/lib/auth";
+import { getCurrentUser, seesOwnDevelopment, hasManagerAccess } from "@/lib/auth";
 import { signOut } from "../actions";
 import DashboardNav from "./components/DashboardNav";
 
@@ -33,7 +33,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     );
   }
 
-  const isManager = user.profile.role === "manager";
+  const isManager = hasManagerAccess(user.profile.role);
   const isTrainer = user.profile.role === "trainer";
   // Staff on the development pathway: the workbook, their own compliance
   // documents and their account. No lead board, no roster, no compliance

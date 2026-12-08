@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { toDocumentListItem } from "@/lib/documents";
 import type { DocumentType, TrainerDocument } from "@/lib/types";
 import UploadForm from "./components/UploadForm";
@@ -15,7 +15,7 @@ export default async function MyDocumentsPage() {
   if (!user?.profile) redirect("/admin/login");
 
   // The manager has no documents of their own; send them to the overview.
-  if (user.profile.role === "manager" || !user.profile.trainer_id) {
+  if (hasManagerAccess(user.profile.role) || !user.profile.trainer_id) {
     redirect("/admin/compliance");
   }
 

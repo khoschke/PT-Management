@@ -107,6 +107,7 @@ that said "applied" about a migration nobody had run.
 | `0024_reflection_edits.sql` | `post_chat_reflections.updated_at`, trigger `post_chat_reflections_stamp_updated`, and policy `post_chat_reflections_update_trainer`: the trainer who owns a reflection can edit it (Karl, 18 Nov 2026) | Applied 18 Nov 2026 via the Supabase MCP. Tested first on a throwaway database (owner edits, another trainer blocked, ownership fields can't change). |
 | `0025_rent_free_weeks.sql` | `rent_free_allowances` (per trainer, set by the PT Manager: weeks per period and the date the period runs from), `rent_free_requests` (one row per week, pending/approved/declined/cancelled, never deleted), `rent_free_status` enum, `rent_free_period_start()`, and the trainer functions `request_rent_free_week()` and `cancel_rent_free_request()`, which hold the rules (future Monday, no duplicates, balance of the period the week falls in). Trainers can't write either table directly. | Applied 7 Dec 2026 via the Supabase MCP, before the PR merged, in two parts (tables, then functions) to stay under the 60s timeout. Verified: full audit 85 checks, 83 PRESENT (only 0007/0008 missing, as expected). Rules exercised against live as real Julie, Dylan, staff, manager and anon inside a block that raised at the end so it rolled back; both tables confirmed empty afterwards. |
 | `0026_rent_free_standard_rule.sql` | `rent_free_settings` (one row: weeks of service first, weeks' notice, weeks for year 1, 2, 3... with the last carrying on; **not seeded**, entered by the PT Manager from clause 5 of the contract), `rent_free_adjustments` (once-off plus/minus weeks for one period, with a reason), `rent_free_allowances.weeks_per_period` made nullable (null = follow the standard; a figure = ongoing override) plus `on_hold`/`on_hold_reason` (serving notice or in breach), `rent_free_weeks_for()`, and `request_rent_free_week()` rewritten to check the wait, notice and hold. | Applied 8 Dec 2026 via the Supabase MCP, before PR #82 merged, in two parts (tables, then functions). Verified: every 0025 and 0026 audit row PRESENT. Rules exercised against live as real trainers, the PT Manager and anon inside a rolled-back block (standard by year, notice, wait, once-off, ongoing, hold); all rent-free tables empty afterwards. The standard rule was entered on live at Karl's instruction from clause 5 of the signed contracts. Its figures are in the database only, deliberately not in this doc. No trainer has a commencement date yet. |
+| `0027_owner_role.sql` | `owner` added to `app_role`; `is_manager()` accepts manager or owner (compared as `role::text` so it runs in one transaction); `trainer_role_needs_trainer_id` lets an owner have no trainer link; `trainer-documents` bucket now enforces 10 MB and PDF/JPG/PNG itself, since files go straight from the browser. | Applied 8 Dec 2026 via the Supabase MCP. Verified: every 0027 audit row PRESENT. Daniel and Georgio moved from manager to owner the same day; checked as Daniel inside a rolled-back block that `is_manager()` is true and all trainers are visible. |
 
 **The drift is closed and the hardening is deployed.** `0006` had never been
 applied despite this doc claiming it was, which left `/admin/compliance` and
@@ -132,7 +133,7 @@ have failed on a fresh setup. GymMaster keeps `0007/0008` untouched. `0010`, `00
 and `0012` are the trainer self-profile work; `0013` and `0014` are the staff
 development pathway, and `0015` is `contract_document_type`, merged via
 PR #27. `0016` is `stamp_first_contacted` and `0017` is `setup_checklist`.
-Anything new starts at **0027**.
+Anything new starts at **0028**.
 
 **Work out the next number from disk and from every branch, not from this
 line.** It said "starts at 0016" for a month after `0016` was taken, and a
@@ -325,6 +326,29 @@ groups are optional.
   - Clause 5 was checked in the signed contracts (Dylan, Julie, Michael) and
     the Jan 24 and Nov 26 masters, all identical. Karl's own 2020 Fitaz
     Health contract has no rent-free clause.
+  - Julie's allowance is set **ongoing** on live at Karl's instruction (8 Dec
+    2026): long-standing trainer who returned on a new agreement, so the
+    standard rule's year count doesn't reflect her tenure.
+
+- **Document uploads fixed, and an Owner role (same branch, 8 Dec 2026; migration 0027 applied to live).**
+  - *Uploads:* Karl hit an error screen uploading documents. Cause: the file
+    went through a server action, which refuses a body over 1 MB (and Vercel
+    caps requests near 4.5 MB), so any real scan crashed the page. Every file
+    on live was under 1 MB, which fits. Now the browser uploads the file
+    straight to the `trainer-documents` bucket under the existing storage RLS
+    (trainer into their own folder, manager anywhere), and the server only
+    hands out the path and then records the row after confirming the object
+    is there and within size. The bucket enforces the limits too.
+    `UploadForm.test.tsx` covers it, and fails if the file goes back through
+    the server.
+  - *Error screen:* `src/app/admin/(dashboard)/error.tsx` keeps the header and
+    nav on any dashboard error, with Try again and Back to the dashboard.
+  - *Owner:* Daniel and Georgio are `owner`, their real title. Same access as
+    the PT Manager everywhere (`is_manager()` in the database,
+    `hasManagerAccess()` in the app). They get none of the PT Manager's
+    automated emails, which already go only to `PT_MANAGER_EMAIL`, never to a
+    role. Note: an owner's decision (e.g. approving a rent-free week) still
+    emails the trainer signed as "PT Manager".
 
 - **Phone-friendly headers and a safe sign-in redirect (PR #80, 4 Dec 2026).**
   Karl reported having to scroll sideways or zoom out on his phone.

@@ -9,3 +9,15 @@ export interface DocumentFormState {
 }
 
 export const initialDocumentFormState: DocumentFormState = { status: "idle" };
+
+// What the upload form sends the server: the form fields and the file's
+// details, never the file itself (it goes straight to storage).
+export interface UploadInput {
+  trainerId: string;
+  documentTypeId: string;
+  customLabel: string;
+  expiryDate: string;
+  fileName: string;
+  fileSize: number;
+  mimeType: string;
+}

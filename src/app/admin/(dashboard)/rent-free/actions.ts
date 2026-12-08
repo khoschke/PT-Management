@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { brisbaneToday } from "@/lib/documents";
 import {
   sendRentFreeDecisionTrainer,
@@ -225,7 +225,7 @@ export async function withdrawRentFreeRequest(
 
 async function requireManager(): Promise<{ id: string } | null> {
   const user = await getCurrentUser();
-  return user?.profile?.role === "manager" ? { id: user.id } : null;
+  return user && hasManagerAccess(user.profile?.role) ? { id: user.id } : null;
 }
 
 export async function decideRentFreeRequest(

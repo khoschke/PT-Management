@@ -1,17 +1,16 @@
 "use client";
 
-import { useActionState, useState } from "react";
-import { useFormStatus } from "react-dom";
+import { useRef, useState } from "react";
 import type { DocumentType } from "@/lib/types";
-import { ALLOWED_EXTENSIONS, OTHER_TYPE_KEY, expiryRuleHint } from "@/lib/documents";
-import { uploadDocument } from "../actions";
-import { initialDocumentFormState } from "../state";
+import { ALLOWED_EXTENSIONS, DOCUMENTS_BUCKET, OTHER_TYPE_KEY, expiryRuleHint, validateFile } from "@/lib/documents";
+import { createClient } from "@/lib/supabase/client";
+import { prepareDocumentUpload, recordUploadedDocument } from "../actions";
+import { initialDocumentFormState, type DocumentFormState } from "../state";
 
 const inputClass =
   "mt-1.5 w-full rounded-xl border-none bg-fill px-3.5 py-2.5 text-sm text-foreground outline-none ring-1 ring-transparent transition focus:ring-2 focus:ring-foreground";
 
-function UploadButton() {
-  const { pending } = useFormStatus();
+function UploadButton({ pending }: { pending: boolean }) {
   return (
     <button
       type="submit"
@@ -30,17 +29,66 @@ export default function UploadForm({
   trainerId: string;
   documentTypes: DocumentType[];
 }) {
-  const [state, formAction] = useActionState(uploadDocument, initialDocumentFormState);
+  const [state, setState] = useState<DocumentFormState>(initialDocumentFormState);
+  const [pending, setPending] = useState(false);
   const [open, setOpen] = useState(false);
   const [selectedTypeId, setSelectedTypeId] = useState(documentTypes[0]?.id ?? "");
+  const formRef = useRef<HTMLFormElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
 
-  // Reset and close the moment an upload succeeds.
-  const [lastHandledState, setLastHandledState] = useState(state);
-  if (state !== lastHandledState) {
-    setLastHandledState(state);
-    if (state.status === "success" && open) {
-      setOpen(false);
-      setSelectedTypeId(documentTypes[0]?.id ?? "");
+  // The file goes straight from the browser to storage, never through a server
+  // action: those refuse anything over 1 MB, which is what crashed the page on
+  // bigger scans (8 Dec 2026). Submitted by hand, so a failed upload keeps
+  // everything the person filled in.
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const file = fileRef.current?.files?.[0];
+    if (!file || file.size === 0) {
+      setState({ status: "error", message: "Choose a file to upload.", fieldErrors: { file: "Choose a file to upload." } });
+      return;
+    }
+    const fileError = validateFile(file);
+    if (fileError) {
+      setState({ status: "error", message: fileError, fieldErrors: { file: fileError } });
+      return;
+    }
+    const input = {
+      trainerId,
+      documentTypeId: form.get("documentTypeId")?.toString() ?? "",
+      customLabel: form.get("customLabel")?.toString() ?? "",
+      expiryDate: form.get("expiryDate")?.toString() ?? "",
+      fileName: file.name,
+      fileSize: file.size,
+      mimeType: file.type,
+    };
+
+    setPending(true);
+    setState(initialDocumentFormState);
+    try {
+      const prepared = await prepareDocumentUpload(input);
+      if (!prepared.ok) {
+        setState(prepared.state);
+        return;
+      }
+      const { error } = await createClient()
+        .storage.from(DOCUMENTS_BUCKET)
+        .upload(prepared.objectPath, file, { contentType: file.type || "application/octet-stream", upsert: false });
+      if (error) {
+        setState({ status: "error", message: "The file didn't upload. Check your connection and try again." });
+        return;
+      }
+      const result = await recordUploadedDocument({ ...input, objectPath: prepared.objectPath });
+      setState(result);
+      if (result.status === "success") {
+        formRef.current?.reset();
+        setOpen(false);
+        setSelectedTypeId(documentTypes[0]?.id ?? "");
+      }
+    } catch {
+      setState({ status: "error", message: "Something went wrong uploading that file. Please try again." });
+    } finally {
+      setPending(false);
     }
   }
 
@@ -72,7 +120,9 @@ export default function UploadForm({
 
   return (
     <form
-      action={formAction}
+      ref={formRef}
+      onSubmit={handleSubmit}
+      noValidate
       className="rounded-2xl border border-black/5 bg-surface p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_2px_8px_rgba(0,0,0,0.04)]"
     >
       <h2 className="text-sm font-semibold text-foreground">Upload a document</h2>
@@ -126,6 +176,7 @@ export default function UploadForm({
       <div className="mt-3">
         <label className="text-sm font-semibold text-foreground">File</label>
         <input
+          ref={fileRef}
           name="file"
           type="file"
           required
@@ -137,11 +188,12 @@ export default function UploadForm({
       </div>
 
       <div className="mt-4 flex gap-2">
-        <UploadButton />
+        <UploadButton pending={pending} />
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="press rounded-full bg-fill px-4 py-2 text-sm font-semibold text-foreground"
+          disabled={pending}
+          className="press rounded-full bg-fill px-4 py-2 text-sm font-semibold text-foreground disabled:opacity-50"
         >
           Cancel
         </button>

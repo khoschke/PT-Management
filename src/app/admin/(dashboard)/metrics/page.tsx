@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { computeFunnelMetrics, rate, type FunnelLead, type StageCounts } from "@/lib/metrics";
 import {
   LEAD_SOURCE_LABELS,
@@ -199,10 +199,10 @@ export default async function MetricsPage({ searchParams }: { searchParams: Prom
   // reflections to their own, so the same queries do the right thing. Staff
   // have no leads.
   const role = user?.profile?.role;
-  if (role !== "manager" && role !== "trainer") {
+  if (!hasManagerAccess(role) && role !== "trainer") {
     redirect(role === "staff" ? "/admin/development" : "/admin");
   }
-  const isManager = role === "manager";
+  const isManager = hasManagerAccess(role);
 
   const sp = await searchParams;
   const range = resolveRange(sp);

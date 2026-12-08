@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { brisbaneToday } from "@/lib/documents";
 import type {
   RentFreeAdjustment,
@@ -25,7 +25,7 @@ export default async function RentFreePage() {
   const supabase = await createClient();
   const today = brisbaneToday();
 
-  if (role === "manager") {
+  if (hasManagerAccess(role)) {
     const [
       { data: trainers },
       { data: settings },

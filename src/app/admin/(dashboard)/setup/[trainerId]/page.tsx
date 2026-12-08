@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { getAuthorNames, getStaffTrainerIds, workbookPercent } from "@/lib/staff";
 import {
   certsEvidence,
@@ -32,7 +32,7 @@ export default async function TrainerSetupPage({
   // Manager-only, refused here as well as in RLS and in every action. This
   // screen shows the bond, the Business Pack and the rent ramp. See the figure
   // rule in CLAUDE.md.
-  if (user?.profile?.role !== "manager") redirect("/admin");
+  if (!hasManagerAccess(user?.profile?.role)) redirect("/admin");
 
   const { trainerId } = await params;
   const supabase = await createClient();

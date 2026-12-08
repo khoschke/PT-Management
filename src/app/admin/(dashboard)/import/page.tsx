@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import ImportUnverified from "./components/ImportUnverified";
 
 export const dynamic = "force-dynamic";
@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export default async function ImportUnverifiedPage() {
   const user = await getCurrentUser();
   // Manager-only, refused here rather than relying on the button being hidden.
-  if (user?.profile?.role !== "manager") redirect("/admin");
+  if (!hasManagerAccess(user?.profile?.role)) redirect("/admin");
 
   return (
     <div className="mx-auto max-w-4xl">

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { closeExpiredLeads } from "@/lib/closeExpired";
 import { ACTIVE_LOAD_STATUSES, type Lead, type PostChatReflection, type Trainer } from "@/lib/types";
 import LeadBoard from "./components/LeadBoard";
@@ -33,7 +33,7 @@ export default async function AdminLeadBoardPage() {
     redirect("/admin/development");
   }
 
-  const isManager = user?.profile?.role === "manager";
+  const isManager = hasManagerAccess(user?.profile?.role);
 
   // Close anything past its deadline (a missed 48-hour window on a no, an
   // unanswered permission question, a finished 2-2-2) before reading the board.

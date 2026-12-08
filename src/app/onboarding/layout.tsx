@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { canSeeCoachingNotes, getCurrentUser } from "@/lib/auth";
+import { canSeeCoachingNotes, getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { onboardingParts } from "@/lib/onboarding/content";
 import { getTrainerOnboardingState, effectivePartStatus, partCompletionFraction } from "@/lib/onboarding/progress";
@@ -31,7 +31,7 @@ export default async function OnboardingLayout({ children }: { children: React.R
     );
   }
 
-  const isManager = user.profile.role === "manager";
+  const isManager = hasManagerAccess(user.profile.role);
   // Only the manager has anything to switch between. For everyone else the
   // coaching notes and worked examples are stripped server side in
   // [part]/page.tsx, so the toggle would flip between an identical pair of

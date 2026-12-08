@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { getStaffTrainerIds } from "@/lib/staff";
 import { getExpiryBand, supersededDocumentIds } from "@/lib/documents";
 import type { Trainer, TrainerDocument } from "@/lib/types";
@@ -33,7 +33,7 @@ function headlineFor(s: TrainerSummary): Headline {
 
 export default async function CompliancePage() {
   const user = await getCurrentUser();
-  if (user?.profile?.role !== "manager") redirect("/admin");
+  if (!hasManagerAccess(user?.profile?.role)) redirect("/admin");
 
   const supabase = await createClient();
   const now = new Date();

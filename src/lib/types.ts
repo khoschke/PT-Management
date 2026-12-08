@@ -81,7 +81,9 @@ export type TimePreference = "AM" | "PM" | "either";
 // They carry a `trainer_id` pointing at an inactive `trainers` row, which is
 // how they get onboarding progress and compliance documents for free, and is
 // what makes promotion to trainer two writes rather than a data migration.
-export type AppRole = "manager" | "trainer" | "staff";
+// "owner" (0027): the gym's owners. Same access as the PT Manager, none of the
+// PT Manager's automated emails (those go to PT_MANAGER_EMAIL only).
+export type AppRole = "manager" | "owner" | "trainer" | "staff";
 
 export interface Trainer {
   id: string;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import type { DocumentType } from "@/lib/types";
 import DocumentTypesManager from "./components/DocumentTypesManager";
 
@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function DocumentTypesPage() {
   const user = await getCurrentUser();
-  if (user?.profile?.role !== "manager") redirect("/admin");
+  if (!hasManagerAccess(user?.profile?.role)) redirect("/admin");
 
   const supabase = await createClient();
   const { data: types } = await supabase
