@@ -2,8 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { callerIsManager } from "@/lib/auth";
-import { sendTrainerAllocationEmail } from "@/lib/email";
+import { callerIsManager, getCurrentUser } from "@/lib/auth";
+import { actorFor } from "@/lib/actor";
+import { sendOwnerActionNotice, sendTrainerAllocationEmail } from "@/lib/email";
 import { ownLeadSchema, sweepLeadSchema } from "@/lib/validation";
 import { MANUAL_LEAD_SOURCES, type LeadStatus, type ManualLeadSource } from "@/lib/types";
 import type { ActionResult, AddSweepLeadState } from "./state";
@@ -40,11 +41,29 @@ export async function allocateLead(leadId: string, trainerId: string): Promise<A
   const { data: fullLead } = await supabase.from("leads").select("*").eq("id", leadId).single();
   const { data: trainer } = await supabase.from("trainers").select("*").eq("id", trainerId).single();
 
+  // An owner's allocation says so, to the trainer and to the PT Manager.
+  const actor = actorFor((await getCurrentUser())?.profile);
   if (fullLead && trainer) {
     try {
-      await sendTrainerAllocationEmail(trainer, fullLead);
+      await sendTrainerAllocationEmail(trainer, fullLead, actor.isOwner ? actor.signature : undefined);
     } catch (err) {
       console.error("Trainer allocation email failed", err);
+    }
+    const managerEmail = process.env.PT_MANAGER_EMAIL;
+    if (actor.isOwner && managerEmail) {
+      try {
+        await sendOwnerActionNotice(managerEmail, {
+          ownerName: actor.name,
+          what: "allocated a lead",
+          rows: [
+            ["Lead", fullLead.name],
+            ["Allocated to", trainer.name],
+          ],
+          path: "/admin",
+        });
+      } catch (err) {
+        console.error("Owner action email failed", err);
+      }
     }
   }
 

@@ -20,4 +20,21 @@ export interface UploadInput {
   fileName: string;
   fileSize: number;
   mimeType: string;
+  /**
+   * Other types the same file covers, each with its own expiry (0028). A
+   * First Aid and CPR certificate is one file, two documents.
+   */
+  alsoCovers?: CoverInput[];
+}
+
+export interface CoverInput {
+  documentTypeId: string;
+  expiryDate: string;
+}
+
+/** Fixing a document's details without uploading it again. */
+export interface DocumentDetailsInput {
+  documentTypeId: string;
+  customLabel: string;
+  expiryDate: string;
 }

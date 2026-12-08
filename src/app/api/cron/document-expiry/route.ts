@@ -3,6 +3,13 @@
 // out, then a daily alert once a document has lapsed, until a replacement with a
 // later expiry is uploaded. Triggered by Vercel Cron (see vercel.json).
 //
+// The trainer and the PT Manager get separate emails: the trainer's links
+// straight to the upload for that document, so they renew it themselves.
+//
+// On Mondays, while the PT Manager has it switched on (compliance_settings,
+// 0028), each trainer with a login who is missing a required document, or had
+// one rejected, gets one email listing them, each with its own upload link.
+//
 // A no-op if email isn't configured, so the rest of the app is unaffected.
 // Idempotent: every reminder sent is logged in document_reminders, so running
 // the cron more than once a day never double-sends.
@@ -16,9 +23,16 @@ import {
   supersededDocumentIds,
   type ReminderMilestone,
 } from "@/lib/documents";
-import { emailEnabled, sendDocumentExpiryReminder } from "@/lib/email";
+import { buildChecklist, slotLabel, slotsToChase } from "@/lib/compliance";
+import {
+  emailEnabled,
+  sendDocumentExpiryManager,
+  sendDocumentExpiryTrainer,
+  sendMissingDocumentsTrainer,
+} from "@/lib/email";
+import { getStaffTrainerIds } from "@/lib/staff";
 import { isAuthorisedCronRequest } from "@/lib/cron";
-import type { TrainerDocument } from "@/lib/types";
+import type { DocumentType, TrainerDocument } from "@/lib/types";
 
 type ReminderDocument = TrainerDocument & {
   trainer: { name: string; email: string | null } | null;
@@ -102,13 +116,20 @@ export async function GET(request: Request) {
     const typeLabel = doc.document_type?.label ?? "Document";
     const label = doc.custom_label ? `${typeLabel}: ${doc.custom_label}` : typeLabel;
 
-    await sendDocumentExpiryReminder([doc.trainer?.email, managerEmail], {
+    const params = {
+      trainerId: doc.trainer_id,
       trainerName: doc.trainer?.name ?? "A trainer",
+      documentTypeId: doc.document_type_id,
       documentLabel: label,
       expiryDate: doc.expiry_date,
       expired: decision.send === "expired",
       daysRemaining: Math.max(days, 0),
-    });
+    };
+    const trainerEmail = doc.trainer?.email;
+    if (trainerEmail) await sendDocumentExpiryTrainer(trainerEmail, params);
+    if (trainerEmail?.toLowerCase() !== managerEmail.toLowerCase()) {
+      await sendDocumentExpiryManager(managerEmail, { ...params, trainerEmailed: !!trainerEmail });
+    }
     sent += 1;
 
     for (const milestone of decision.record) {
@@ -124,5 +145,64 @@ export async function GET(request: Request) {
     if (logError) console.error("Could not log document reminders", logError);
   }
 
-  return NextResponse.json({ sent, checked: documents.length });
+  const missing = await remindMissing(supabase, now, todayStr);
+
+  return NextResponse.json({ sent, checked: documents.length, missing });
+}
+
+// Brisbane's day of the week for the run, Monday = "Mon".
+const BRISBANE_WEEKDAY = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Brisbane", weekday: "short" });
+
+async function remindMissing(
+  supabase: ReturnType<typeof createAdminClient>,
+  now: Date,
+  todayStr: string,
+): Promise<number | string> {
+  if (BRISBANE_WEEKDAY.format(now) !== "Mon") return "not Monday";
+
+  const { data: settings } = await supabase
+    .from("compliance_settings")
+    .select("missing_reminders_enabled")
+    .maybeSingle<{ missing_reminders_enabled: boolean }>();
+  if (!settings?.missing_reminders_enabled) return "switched off";
+
+  const [{ data: trainers }, { data: types }, { data: docs }, { data: logins }, { data: sentToday }, staffIds] =
+    await Promise.all([
+      supabase.from("trainers").select("id, name, email").eq("active", true).returns<{ id: string; name: string; email: string | null }[]>(),
+      supabase.from("document_types").select("*").returns<DocumentType[]>(),
+      supabase.from("trainer_documents").select("*").returns<TrainerDocument[]>(),
+      // Only people who can sign in and upload: a link they can't open just
+      // turns into an email to the PT Manager, which is what this prevents.
+      supabase.from("profiles").select("trainer_id").not("trainer_id", "is", null).returns<{ trainer_id: string }[]>(),
+      supabase.from("compliance_missing_reminders").select("trainer_id").eq("sent_on", todayStr).returns<{ trainer_id: string }[]>(),
+      getStaffTrainerIds(supabase),
+    ]);
+
+  const canSignIn = new Set((logins ?? []).map((l) => l.trainer_id));
+  const already = new Set((sentToday ?? []).map((r) => r.trainer_id));
+  let count = 0;
+  for (const trainer of trainers ?? []) {
+    if (!trainer.email || !canSignIn.has(trainer.id) || already.has(trainer.id)) continue;
+    const slots = buildChecklist(
+      types ?? [],
+      (docs ?? []).filter((d) => d.trainer_id === trainer.id),
+      { isStaff: staffIds.has(trainer.id), active: true },
+      now,
+    );
+    const chase = slotsToChase(slots);
+    if (chase.length === 0) continue;
+    try {
+      await sendMissingDocumentsTrainer(trainer.email, {
+        trainerName: trainer.name,
+        items: chase.map((s) => ({ label: slotLabel(s), rejected: s.state === "rejected", typeId: s.type.id })),
+      });
+    } catch (e) {
+      console.error("Missing documents email failed", e);
+      continue;
+    }
+    const { error } = await supabase.from("compliance_missing_reminders").insert({ trainer_id: trainer.id, sent_on: todayStr });
+    if (error) console.error("Could not log missing documents reminder", error);
+    count += 1;
+  }
+  return count;
 }

@@ -2,14 +2,12 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
-import { toDocumentListItem } from "@/lib/documents";
+import { getStaffTrainerIds } from "@/lib/staff";
 import type { DocumentType, Trainer, TrainerDocument } from "@/lib/types";
-import UploadForm from "../../documents/components/UploadForm";
-import DocumentList from "../../documents/components/DocumentList";
+import { checklistView } from "../../documents/checklist";
+import ChecklistView from "../../documents/components/ChecklistView";
 
 export const dynamic = "force-dynamic";
-
-type DocumentRow = TrainerDocument & { document_type: { label: string } | null };
 
 export default async function TrainerCompliancePage({
   params,
@@ -17,37 +15,35 @@ export default async function TrainerCompliancePage({
   params: Promise<{ trainerId: string }>;
 }) {
   const user = await getCurrentUser();
-  if (!hasManagerAccess(user?.profile?.role)) redirect("/admin");
+  if (!user || !hasManagerAccess(user.profile?.role)) redirect("/admin");
 
   const { trainerId } = await params;
   const supabase = await createClient();
 
-  const [{ data: trainer }, { data: documents }, { data: types }] = await Promise.all([
+  const [{ data: trainer }, { data: documents }, { data: types }, { data: people }, staffIds] = await Promise.all([
     supabase
       .from("trainers")
-      .select("id, name")
+      .select("id, name, active")
       .eq("id", trainerId)
-      .maybeSingle<Pick<Trainer, "id" | "name">>(),
-    supabase
-      .from("trainer_documents")
-      .select("*, document_type:document_types(label)")
-      .eq("trainer_id", trainerId)
-      .order("uploaded_at", { ascending: false })
-      .returns<DocumentRow[]>(),
-    supabase
-      .from("document_types")
-      .select("*")
-      .eq("active", true)
-      .order("sort_order")
-      .returns<DocumentType[]>(),
+      .maybeSingle<Pick<Trainer, "id" | "name" | "active">>(),
+    supabase.from("trainer_documents").select("*").eq("trainer_id", trainerId).returns<TrainerDocument[]>(),
+    supabase.from("document_types").select("*").order("sort_order").returns<DocumentType[]>(),
+    supabase.from("profiles").select("id, full_name").returns<{ id: string; full_name: string | null }[]>(),
+    getStaffTrainerIds(supabase),
   ]);
 
   if (!trainer) notFound();
 
-  const now = new Date();
-  const items = (documents ?? [])
-    .map((doc) => toDocumentListItem(doc, doc.document_type?.label ?? "Document", now))
-    .sort((a, b) => a.displayName.localeCompare(b.displayName));
+  const names = Object.fromEntries((people ?? []).filter((p) => p.full_name).map((p) => [p.id, p.full_name as string]));
+  const isStaff = staffIds.has(trainer.id);
+  const { slots, summary } = checklistView({
+    types: types ?? [],
+    docs: documents ?? [],
+    who: { isStaff, active: trainer.active },
+    isManager: true,
+    viewerId: user.id,
+    names,
+  });
 
   return (
     <div>
@@ -56,13 +52,21 @@ export default async function TrainerCompliancePage({
       </Link>
       <h1 className="mt-2 text-[28px] font-semibold tracking-tight text-foreground">{trainer.name}</h1>
       <p className="mt-1 max-w-2xl text-[15px] text-secondary-label">
-        Review uploaded documents, or add one on this trainer&rsquo;s behalf. Documents you upload here are verified
-        automatically.
+        {!trainer.active
+          ? "Inactive, so nothing is required of them. Their documents stay on file."
+          : summary.missing.length > 0
+            ? `Missing: ${summary.missing.join(", ")}. `
+            : "Every required document is on file. "}
+        {trainer.active && "Anything you upload here is verified straight away."}
       </p>
 
-      <div className="mt-6 flex flex-col gap-6">
-        <UploadForm trainerId={trainer.id} documentTypes={types ?? []} />
-        <DocumentList items={items} isManager />
+      <div className="mt-6">
+        <ChecklistView
+          slots={slots}
+          trainerId={trainer.id}
+          isManager
+          documentTypes={(types ?? []).filter((t) => t.active)}
+        />
       </div>
     </div>
   );

@@ -3,8 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
+import { actorFor, type Actor } from "@/lib/actor";
 import { brisbaneToday } from "@/lib/documents";
 import {
+  sendOwnerActionNotice,
   sendRentFreeDecisionTrainer,
   sendRentFreeRequestManager,
   sendRentFreeWithdrawnManager,
@@ -223,9 +225,31 @@ export async function withdrawRentFreeRequest(
 // PT Manager
 // ---------------------------------------------------------------------------
 
-async function requireManager(): Promise<{ id: string } | null> {
+async function requireManager(): Promise<{ id: string; actor: Actor } | null> {
   const user = await getCurrentUser();
-  return user && hasManagerAccess(user.profile?.role) ? { id: user.id } : null;
+  return user && hasManagerAccess(user.profile?.role)
+    ? { id: user.id, actor: actorFor(user.profile) }
+    : null;
+}
+
+// When an owner does something here, the PT Manager hears about it, so rent
+// never changes behind their back (Karl, 8 Dec 2026). The PT Manager's own
+// changes send nothing: they made them.
+async function tellPtManagerIfOwner(
+  manager: { actor: Actor },
+  what: string,
+  rows: [string, string][],
+) {
+  const managerEmail = process.env.PT_MANAGER_EMAIL;
+  if (!manager.actor.isOwner || !managerEmail) return;
+  await trySend(() =>
+    sendOwnerActionNotice(managerEmail, {
+      ownerName: manager.actor.name,
+      what,
+      rows,
+      path: "/admin/rent-free",
+    }),
+  );
 }
 
 export async function decideRentFreeRequest(
@@ -276,9 +300,19 @@ export async function decideRentFreeRequest(
         approved: approve,
         managerNote,
         balanceLine: balance,
+        decidedBy: manager.actor.signature,
       }),
     );
   }
+  await tellPtManagerIfOwner(
+    manager,
+    approve ? "approved a rent-free week" : "declined a rent-free week",
+    [
+      ["Trainer", trainer?.name ?? "A trainer"],
+      ["Week", weekLabel(updated.week_start)],
+      ...(managerNote ? ([["Their note", managerNote]] as [string, string][]) : []),
+    ],
+  );
   revalidate();
   return { ok: true };
 }
@@ -335,6 +369,9 @@ export async function saveRentFreeStandard(
       ok: false,
       message: "Couldn't save the standard rule. Please try again.",
     };
+  await tellPtManagerIfOwner(manager, "changed the rent-free standard rule", [
+    ["What changed", "The standard rule every trainer follows"],
+  ]);
   revalidate();
   return { ok: true };
 }
@@ -375,6 +412,10 @@ export async function setRentFreeCommencement(
         });
   if (error)
     return { ok: false, message: "Couldn't save that date. Please try again." };
+  await tellPtManagerIfOwner(manager, "set a rent-free commencement date", [
+    ["Trainer", await trainerName(trainerId)],
+    ["Commencement", dayLabel(anchor)],
+  ]);
   revalidate();
   return { ok: true };
 }
@@ -405,6 +446,10 @@ export async function setRentFreeOngoing(
     return { ok: false, message: "Couldn't save that. Please try again." };
   if (!data)
     return { ok: false, message: "Add their commencement date first." };
+  await tellPtManagerIfOwner(manager, "changed an ongoing rent-free allowance", [
+    ["Trainer", await trainerName(trainerId)],
+    ["Ongoing", weeks === null ? "Back on the standard rule" : `${weeks} week${weeks === 1 ? "" : "s"} every period`],
+  ]);
   revalidate();
   return { ok: true };
 }
@@ -456,6 +501,11 @@ export async function addRentFreeOnceOff(
       ok: false,
       message: "Couldn't save that adjustment. Please try again.",
     };
+  await tellPtManagerIfOwner(manager, "made a once-off rent-free adjustment", [
+    ["Trainer", await trainerName(trainerId)],
+    ["Adjustment", `${weeksDelta > 0 ? "+" : ""}${weeksDelta} week${Math.abs(weeksDelta) === 1 ? "" : "s"} this period`],
+    ["Reason", why],
+  ]);
   revalidate();
   return { ok: true };
 }
@@ -467,15 +517,24 @@ export async function removeRentFreeOnceOff(
   if (!manager)
     return { ok: false, message: "Only the PT Manager can do that." };
   const supabase = await createClient();
-  const { error } = await supabase
+  const { data: removed, error } = await supabase
     .from("rent_free_adjustments")
     .delete()
-    .eq("id", adjustmentId);
+    .eq("id", adjustmentId)
+    .select("trainer_id, weeks_delta, reason")
+    .maybeSingle<{ trainer_id: string; weeks_delta: number; reason: string }>();
   if (error)
     return {
       ok: false,
       message: "Couldn't remove that adjustment. Please try again.",
     };
+  if (removed) {
+    await tellPtManagerIfOwner(manager, "removed a once-off rent-free adjustment", [
+      ["Trainer", await trainerName(removed.trainer_id)],
+      ["Adjustment", `${removed.weeks_delta > 0 ? "+" : ""}${removed.weeks_delta} weeks`],
+      ["Reason", removed.reason],
+    ]);
+  }
   revalidate();
   return { ok: true };
 }
@@ -507,6 +566,14 @@ export async function setRentFreeHold(
     return { ok: false, message: "Couldn't save that. Please try again." };
   if (!data)
     return { ok: false, message: "Add their commencement date first." };
+  await tellPtManagerIfOwner(
+    manager,
+    onHold ? "put a trainer's rent-free weeks on hold" : "took a trainer's rent-free weeks off hold",
+    [
+      ["Trainer", await trainerName(trainerId)],
+      ...(onHold && (reason ?? "").trim() ? ([["Reason", (reason ?? "").trim()]] as [string, string][]) : []),
+    ],
+  );
   revalidate();
   return { ok: true };
 }
@@ -541,6 +608,10 @@ export async function logRentFreeWeek(
       ok: false,
       message: dbMessage(error, "Couldn't log that week. Please try again."),
     };
+  await tellPtManagerIfOwner(manager, "logged a rent-free week", [
+    ["Trainer", await trainerName(trainerId)],
+    ["Week", weekLabel(weekStart)],
+  ]);
   revalidate();
   return { ok: true };
 }
@@ -563,8 +634,8 @@ export async function managerWithdrawRentFreeWeek(
     })
     .eq("id", requestId)
     .in("status", ["pending", "approved"])
-    .select("id")
-    .maybeSingle();
+    .select("trainer_id, week_start")
+    .maybeSingle<{ trainer_id: string; week_start: string }>();
   if (error)
     return {
       ok: false,
@@ -575,6 +646,10 @@ export async function managerWithdrawRentFreeWeek(
       ok: false,
       message: "That week has already been decided or withdrawn.",
     };
+  await tellPtManagerIfOwner(manager, "withdrew a rent-free week", [
+    ["Trainer", await trainerName(updated.trainer_id)],
+    ["Week", weekLabel(updated.week_start)],
+  ]);
   revalidate();
   return { ok: true };
 }

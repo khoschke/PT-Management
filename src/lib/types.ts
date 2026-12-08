@@ -162,11 +162,15 @@ export interface DocumentType {
   key: string | null;
   label: string;
   expiry_rule: DocumentExpiryRule;
+  /** Who must have a current one (0028): nobody, active PTs, or PTs and staff. */
+  required_for: DocumentRequiredFor;
   active: boolean;
   sort_order: number;
   is_custom: boolean;
   created_at: string;
 }
+
+export type DocumentRequiredFor = "nobody" | "pts" | "everyone";
 
 export interface TrainerDocument {
   id: string;

@@ -25,8 +25,8 @@ export default async function DocumentTypesPage() {
       </Link>
       <h1 className="mt-2 text-[28px] font-semibold tracking-tight text-foreground">Document types</h1>
       <p className="mt-1 max-w-2xl text-[15px] text-secondary-label">
-        The kinds of document trainers can upload, and whether each one carries an expiry date. Hiding a type keeps
-        existing documents but removes it from the upload menu.
+        The kinds of document trainers can upload, who needs each one, and whether it carries an expiry date. Hiding
+        a type keeps existing documents but removes it from the upload menu and stops anyone being chased for it.
       </p>
       <DocumentTypesManager types={types ?? []} />
     </div>

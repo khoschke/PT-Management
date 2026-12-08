@@ -14,6 +14,7 @@ import type { DocumentTypeFormState } from "./state";
 const typeSchema = z.object({
   label: z.string().trim().min(1, "Name is required").max(80),
   expiryRule: z.enum(["none", "optional", "required"]),
+  requiredFor: z.enum(["nobody", "pts", "everyone"]),
 });
 
 function parseFieldErrors(error: z.ZodError): Record<string, string> {
@@ -42,6 +43,7 @@ export async function addDocumentType(
   const parsed = typeSchema.safeParse({
     label: formData.get("label")?.toString() ?? "",
     expiryRule: formData.get("expiryRule")?.toString(),
+    requiredFor: formData.get("requiredFor")?.toString() ?? "nobody",
   });
   if (!parsed.success) {
     return { status: "error", message: "Please check the highlighted fields.", fieldErrors: parseFieldErrors(parsed.error) };
@@ -61,6 +63,7 @@ export async function addDocumentType(
   const { error } = await supabase.from("document_types").insert({
     label: parsed.data.label,
     expiry_rule: parsed.data.expiryRule,
+    required_for: parsed.data.requiredFor,
     is_custom: true,
     active: true,
     sort_order: sortOrder,
@@ -87,6 +90,7 @@ export async function updateDocumentType(
   const parsed = typeSchema.safeParse({
     label: formData.get("label")?.toString() ?? "",
     expiryRule: formData.get("expiryRule")?.toString(),
+    requiredFor: formData.get("requiredFor")?.toString() ?? "nobody",
   });
   if (!parsed.success) {
     return { status: "error", message: "Please check the highlighted fields.", fieldErrors: parseFieldErrors(parsed.error) };
@@ -95,7 +99,7 @@ export async function updateDocumentType(
   const supabase = await createClient();
   const { error } = await supabase
     .from("document_types")
-    .update({ label: parsed.data.label, expiry_rule: parsed.data.expiryRule })
+    .update({ label: parsed.data.label, expiry_rule: parsed.data.expiryRule, required_for: parsed.data.requiredFor })
     .eq("id", typeId);
 
   if (error) {
@@ -112,6 +116,26 @@ export async function setDocumentTypeActive(typeId: string, active: boolean) {
 
   const supabase = await createClient();
   const { error } = await supabase.from("document_types").update({ active }).eq("id", typeId);
+  if (error) return { ok: false };
+  revalidate();
+  return { ok: true };
+}
+
+// Weekly "documents still needed" emails to trainers (0028). Off until the PT
+// Manager has loaded what's already on file, so nobody is told they're missing
+// a contract the gym already holds.
+export async function setMissingReminders(enabled: boolean) {
+  if (!(await callerIsManager())) return { ok: false };
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const { error } = await supabase.from("compliance_settings").upsert({
+    id: true,
+    missing_reminders_enabled: enabled,
+    updated_at: new Date().toISOString(),
+    updated_by: user?.id ?? null,
+  });
   if (error) return { ok: false };
   revalidate();
   return { ok: true };

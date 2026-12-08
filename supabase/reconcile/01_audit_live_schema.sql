@@ -499,5 +499,24 @@ from (
     exists (select 1 from storage.buckets
             where id = 'trainer-documents' and file_size_limit = 10485760
               and allowed_mime_types @> array['application/pdf', 'image/jpeg', 'image/png'])
+
+  -- 0028_compliance_checklist -------------------------------------------------------
+  union all select '0028', 'document_types.required_for, nobody/pts/everyone',
+    exists (select 1 from pg_constraint
+            where conrelid = to_regclass('public.document_types')
+              and conname = 'document_types_required_for_check')
+  union all select '0028', 'First Aid and CPR are separate types; CPR / First Aid is gone',
+    exists (select 1 from document_types where key = 'first_aid')
+    and exists (select 1 from document_types where key = 'cpr')
+    and not exists (select 1 from document_types where key = 'cpr_first_aid')
+  union all select '0028', 'trainers can edit their own pending uploads',
+    exists (select 1 from pg_policies
+            where tablename = 'trainer_documents' and policyname = 'trainer_documents_update_own_pending')
+  union all select '0028', 'compliance_settings row exists, missing reminders start off',
+    exists (select 1 from compliance_settings where id)
+  union all select '0028', 'anon cannot read compliance_settings or the reminder log',
+    to_regclass('public.compliance_missing_reminders') is not null
+    and not has_table_privilege('anon', 'public.compliance_settings', 'select')
+    and not has_table_privilege('anon', 'public.compliance_missing_reminders', 'select')
 ) checks
 order by migration, item;

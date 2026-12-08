@@ -108,6 +108,7 @@ that said "applied" about a migration nobody had run.
 | `0025_rent_free_weeks.sql` | `rent_free_allowances` (per trainer, set by the PT Manager: weeks per period and the date the period runs from), `rent_free_requests` (one row per week, pending/approved/declined/cancelled, never deleted), `rent_free_status` enum, `rent_free_period_start()`, and the trainer functions `request_rent_free_week()` and `cancel_rent_free_request()`, which hold the rules (future Monday, no duplicates, balance of the period the week falls in). Trainers can't write either table directly. | Applied 7 Dec 2026 via the Supabase MCP, before the PR merged, in two parts (tables, then functions) to stay under the 60s timeout. Verified: full audit 85 checks, 83 PRESENT (only 0007/0008 missing, as expected). Rules exercised against live as real Julie, Dylan, staff, manager and anon inside a block that raised at the end so it rolled back; both tables confirmed empty afterwards. |
 | `0026_rent_free_standard_rule.sql` | `rent_free_settings` (one row: weeks of service first, weeks' notice, weeks for year 1, 2, 3... with the last carrying on; **not seeded**, entered by the PT Manager from clause 5 of the contract), `rent_free_adjustments` (once-off plus/minus weeks for one period, with a reason), `rent_free_allowances.weeks_per_period` made nullable (null = follow the standard; a figure = ongoing override) plus `on_hold`/`on_hold_reason` (serving notice or in breach), `rent_free_weeks_for()`, and `request_rent_free_week()` rewritten to check the wait, notice and hold. | Applied 8 Dec 2026 via the Supabase MCP, before PR #82 merged, in two parts (tables, then functions). Verified: every 0025 and 0026 audit row PRESENT. Rules exercised against live as real trainers, the PT Manager and anon inside a rolled-back block (standard by year, notice, wait, once-off, ongoing, hold); all rent-free tables empty afterwards. The standard rule was entered on live at Karl's instruction from clause 5 of the signed contracts. Its figures are in the database only, deliberately not in this doc. No trainer has a commencement date yet. |
 | `0027_owner_role.sql` | `owner` added to `app_role`; `is_manager()` accepts manager or owner (compared as `role::text` so it runs in one transaction); `trainer_role_needs_trainer_id` lets an owner have no trainer link; `trainer-documents` bucket now enforces 10 MB and PDF/JPG/PNG itself, since files go straight from the browser. | Applied 8 Dec 2026 via the Supabase MCP. Verified: every 0027 audit row PRESENT. Daniel and Georgio moved from manager to owner the same day; checked as Daniel inside a rolled-back block that `is_manager()` is true and all trainers are visible. |
+| `0028_compliance_checklist.sql` | `document_types.required_for` (nobody / pts / everyone); `cpr_first_aid` renamed to `cpr` (keeping its id and documents) and a new `first_aid` type; contract required for PTs, qualification, First Aid, CPR and insurance for everyone; index on `trainer_documents.file_path` (one file can back several documents); `trainer_documents_update_own_pending` (a trainer fixes their own pending upload); `compliance_settings` (weekly missing-document emails, **off** by default) and `compliance_missing_reminders` (send log). | Applied 8 Dec 2026 via the Supabase MCP. Verified: every 0028 audit row PRESENT. Exercised as Dylan and as Daniel inside a rolled-back block: one file filed as two documents, trainer fixes own pending (1 row), self-verify refused, editing a verified doc 0 rows, owner verifies both halves. Henry's separate `First Aid.pdf` moved from CPR to First Aid on live; the two combined certificates (Dylan, Michael) stay as CPR, since their dates are the one-year ones, and need First Aid added with its own date. |
 
 **The drift is closed and the hardening is deployed.** `0006` had never been
 applied despite this doc claiming it was, which left `/admin/compliance` and
@@ -133,7 +134,7 @@ have failed on a fresh setup. GymMaster keeps `0007/0008` untouched. `0010`, `00
 and `0012` are the trainer self-profile work; `0013` and `0014` are the staff
 development pathway, and `0015` is `contract_document_type`, merged via
 PR #27. `0016` is `stamp_first_contacted` and `0017` is `setup_checklist`.
-Anything new starts at **0028**.
+Anything new starts at **0029**.
 
 **Work out the next number from disk and from every branch, not from this
 line.** It said "starts at 0016" for a month after `0016` was taken, and a
@@ -330,6 +331,34 @@ groups are optional.
     2026): long-standing trainer who returned on a new agreement, so the
     standard rule's year count doesn't reflect her tenure.
 
+- **Compliance checklist, First Aid and CPR split, owner emails (same branch, 8 Dec 2026; migration 0028 applied to live).**
+  - *Required documents:* each type says who needs one (Manage document
+    types). A missing required document is Action needed. Inactive trainers
+    are asked for nothing. Logic in `src/lib/compliance.ts`, tested.
+  - *Checklist:* the trainer's My documents and the PT Manager's view of one
+    trainer are a card per required document, plus anything else on file,
+    each with its own upload button. Renewed certificates drop into
+    "Previous versions". Edit fixes type, name or expiry without
+    re-uploading (trainers: own pending only). Upload date and uploader
+    shown. "Upload several files" guesses each file's type from its name.
+  - *First Aid and CPR:* separate types. One certificate is filed once with
+    "also covers", making one document per type sharing the file, each with
+    its own expiry. Verify and reject apply to both; deleting one keeps the
+    file for the other.
+  - *Grid:* Compliance shows trainers against required documents on a
+    desktop, cards on a phone.
+  - *Emails:* expiry reminders now go separately to the trainer (with a link
+    straight to that document's upload, `/admin/documents?upload=<type id>`)
+    and the PT Manager. A rejection emails the trainer the reason, who
+    rejected it, and an upload link. Weekly missing-document emails, each
+    item linked, go to trainers who can sign in, Mondays, once the PT Manager
+    switches them on from Compliance. Uploads still email the PT Manager,
+    now with a link to review.
+  - *Owners:* an owner's rent-free decision tells the trainer who decided;
+    an owner's lead allocation says who allocated it. Any rent-free change,
+    lead allocation or document rejection by an owner sends the PT Manager a
+    short "Owner action" email (`src/lib/actor.ts`).
+
 - **Document uploads fixed, and an Owner role (same branch, 8 Dec 2026; migration 0027 applied to live).**
   - *Uploads:* Karl hit an error screen uploading documents. Cause: the file
     went through a server action, which refuses a body over 1 MB (and Vercel
@@ -347,8 +376,7 @@ groups are optional.
     the PT Manager everywhere (`is_manager()` in the database,
     `hasManagerAccess()` in the app). They get none of the PT Manager's
     automated emails, which already go only to `PT_MANAGER_EMAIL`, never to a
-    role. Note: an owner's decision (e.g. approving a rent-free week) still
-    emails the trainer signed as "PT Manager".
+    role. An owner's decisions now name them (see the entry above).
 
 - **Phone-friendly headers and a safe sign-in redirect (PR #80, 4 Dec 2026).**
   Karl reported having to scroll sideways or zoom out on his phone.

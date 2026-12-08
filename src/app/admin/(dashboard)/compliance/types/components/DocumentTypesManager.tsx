@@ -2,7 +2,7 @@
 
 import { useActionState, useState, useTransition } from "react";
 import { useFormStatus } from "react-dom";
-import type { DocumentExpiryRule, DocumentType } from "@/lib/types";
+import type { DocumentExpiryRule, DocumentRequiredFor, DocumentType } from "@/lib/types";
 import { addDocumentType, setDocumentTypeActive, updateDocumentType } from "../actions";
 import { initialDocumentTypeFormState } from "../state";
 
@@ -13,6 +13,12 @@ const ruleLabel: Record<DocumentExpiryRule, string> = {
   none: "No expiry",
   optional: "Expiry optional",
   required: "Expiry required",
+};
+
+const requiredLabel: Record<DocumentRequiredFor, string> = {
+  nobody: "Optional",
+  pts: "Required for PTs",
+  everyone: "Required for PTs and staff",
 };
 
 function SaveButton({ label }: { label: string }) {
@@ -42,6 +48,17 @@ function TypeFields({ defaults }: { defaults?: DocumentType }) {
           <option value="optional">Expiry optional</option>
           <option value="required">Expiry required</option>
         </select>
+      </div>
+      <div className="sm:col-span-2">
+        <label className="text-sm font-semibold text-foreground">Who needs one</label>
+        <select name="requiredFor" defaultValue={defaults?.required_for ?? "nobody"} className={inputClass}>
+          <option value="nobody">Optional: nobody is chased for it</option>
+          <option value="pts">Every active PT</option>
+          <option value="everyone">Every active PT and staff member</option>
+        </select>
+        <p className="mt-1 text-xs text-secondary-label">
+          Anyone who needs one and doesn&rsquo;t have a current one shows as Action needed on Compliance.
+        </p>
       </div>
     </div>
   );
@@ -76,7 +93,9 @@ function TypeRow({ type }: { type: DocumentType }) {
               </span>
             )}
           </div>
-          <p className="mt-0.5 text-sm text-secondary-label">{ruleLabel[type.expiry_rule]}</p>
+          <p className="mt-0.5 text-sm text-secondary-label">
+            {requiredLabel[type.required_for]} · {ruleLabel[type.expiry_rule]}
+          </p>
         </div>
         <div className="flex gap-2">
           <button

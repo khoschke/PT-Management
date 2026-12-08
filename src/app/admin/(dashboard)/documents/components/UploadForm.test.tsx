@@ -95,3 +95,39 @@ describe("UploadForm", () => {
     expect(screen.getByText(/Something went wrong uploading/)).toBeTruthy();
   });
 });
+
+describe("one certificate, two documents", () => {
+  const faCpr: DocumentType[] = [
+    { id: "type-fa", key: "first_aid", label: "First Aid", expiry_rule: "required", required_for: "everyone", active: true, sort_order: 22 } as DocumentType,
+    { id: "type-cpr", key: "cpr", label: "CPR", expiry_rule: "required", required_for: "everyone", active: true, sort_order: 24 } as DocumentType,
+  ];
+
+  // Karl, 8 Dec 2026: First Aid and CPR come on one certificate but expire a
+  // year and three years out. Filing it as First Aid offers CPR alongside,
+  // with its own date, and sends both.
+  it("sends CPR with its own expiry when the file is filed as First Aid", async () => {
+    prepare.mockResolvedValue({ ok: true, objectPath: "trainer-1/abc_cert.pdf" });
+    upload.mockResolvedValue({ error: null });
+    record.mockResolvedValue({ status: "success" });
+
+    render(
+      <CrashCatcher>
+        <UploadForm trainerId="trainer-1" documentTypes={faCpr} presetTypeId="type-fa" startOpen />
+      </CrashCatcher>,
+    );
+    fireEvent.change(document.querySelector('input[name="expiryDate"]') as HTMLInputElement, { target: { value: "2029-12-08" } });
+    fireEvent.change(screen.getByLabelText("CPR expiry date"), { target: { value: "2027-12-08" } });
+    fireEvent.change(document.querySelector('input[type="file"]') as HTMLInputElement, { target: { files: [fileOf(500_000)] } });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Upload document" }));
+    });
+
+    expect(prepare).toHaveBeenCalledWith(
+      expect.objectContaining({
+        documentTypeId: "type-fa",
+        expiryDate: "2029-12-08",
+        alsoCovers: [{ documentTypeId: "type-cpr", expiryDate: "2027-12-08" }],
+      }),
+    );
+  });
+});

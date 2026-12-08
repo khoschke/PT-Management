@@ -97,7 +97,9 @@ const ALLOCATION_SOURCE_TEXT: Record<Lead["lead_source"], string> = {
     "Unverified lead: a new member who hasn't asked about PT yet. They've had two of the gym's three welcome emails telling them a complimentary session comes with their membership, so this is a cold lead. Use the cold call or cold text from Part 7.",
 };
 
-export async function sendTrainerAllocationEmail(trainer: Trainer, lead: Lead) {
+// `allocatedBy` is set only when an owner allocated it, so the trainer knows
+// who to ask; the PT Manager's own allocations read as they always have.
+export async function sendTrainerAllocationEmail(trainer: Trainer, lead: Lead, allocatedBy?: string) {
   const client = getClient();
   if (!client || !trainer.email) return;
 
@@ -110,6 +112,7 @@ export async function sendTrainerAllocationEmail(trainer: Trainer, lead: Lead) {
   const text = [
     `${lead.name} has been allocated to you for their complimentary PT session.`,
     "",
+    allocatedBy ? `Allocated by ${allocatedBy}.` : null,
     `Source: ${sourceText}`,
     `Phone: ${lead.phone}`,
     `Email: ${lead.email ?? "Not provided"}`,
@@ -134,6 +137,7 @@ export async function sendTrainerAllocationEmail(trainer: Trainer, lead: Lead) {
     <p style="margin:0 0 20px;font-size:14px;line-height:1.5;color:#444444;">
       has been allocated to you for their complimentary PT session.
     </p>
+    ${allocatedBy ? `<p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:#444444;">Allocated by ${esc(allocatedBy)}.</p>` : ""}
     <p style="margin:0 0 20px;font-size:14px;line-height:1.5;color:#444444;">${esc(sourceText)}</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #eeeeee;">
       ${detailRow("Phone", esc(lead.phone))}
@@ -382,70 +386,229 @@ export async function sendManagerDailyDigest(
   });
 }
 
+// ---------------------------------------------------------------------------
+// Compliance documents (0006, 0028)
+// ---------------------------------------------------------------------------
+// Every email a trainer gets about a document links straight to the upload for
+// that document, so they can do it themselves rather than email the PT Manager
+// to do it for them (Karl, 8 Dec 2026).
+
+/** A full URL for a portal path, or null when the site URL isn't configured. */
+function siteLink(path: string): string | null {
+  return SITE_URL ? `${SITE_URL}${path}` : null;
+}
+
+function linkButton(url: string | null, label: string): string {
+  if (!url) return "";
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0 4px;">
+    <tr>
+      <td style="border-radius:8px;background:#111111;">
+        <a href="${esc(url)}" style="display:inline-block;padding:12px 22px;font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;">
+          ${esc(label)}
+        </a>
+      </td>
+    </tr>
+  </table>`;
+}
+
+function detailRows(rows: [string, string][]): string {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows
+    .map(
+      ([k, v]) => `<tr><td style="padding:8px 0;border-top:1px solid #eeeeee;font-size:13px;color:#666666;width:40%;vertical-align:top;">${esc(k)}</td>
+        <td style="padding:8px 0;border-top:1px solid #eeeeee;font-size:14px;color:#111111;white-space:pre-wrap;">${esc(v)}</td></tr>`,
+    )
+    .join("")}</table>`;
+}
+
+function simpleEmail(heading: string, intro: string, rows: [string, string][], url: string | null, button: string, outro?: string) {
+  const text = [
+    intro,
+    "",
+    ...rows.map(([k, v]) => `${k}: ${v}`),
+    ...(outro ? ["", outro] : []),
+    ...(url ? ["", `${button}: ${url}`] : []),
+  ].join("\n");
+  const html = layout(`
+    <p style="margin:0 0 6px;font-size:20px;font-weight:600;line-height:1.3;">${esc(heading)}</p>
+    <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#444444;">${esc(intro)}</p>
+    ${rows.length ? detailRows(rows) : ""}
+    ${outro ? `<p style="margin:16px 0 0;font-size:14px;line-height:1.5;color:#444444;">${esc(outro)}</p>` : ""}
+    ${linkButton(url, button)}
+  `);
+  return { text, html };
+}
+
+function firstName(name: string): string {
+  return name.split(" ")[0] || name;
+}
+
 // A trainer uploaded a document that now needs the manager to review it.
 export async function sendDocumentUploadedManagerNotification(
   managerEmail: string,
-  params: { trainerName: string; documentLabel: string; expiryDate: string | null },
+  params: { trainerId: string; trainerName: string; documentLabel: string; expiryDates: string[] },
 ) {
   const client = getClient();
   if (!client) return;
-
+  const rows: [string, string][] = [
+    ["Trainer", params.trainerName],
+    ["Document", params.documentLabel],
+    ["Expiry", params.expiryDates.length ? params.expiryDates.join(", ") : "None recorded"],
+  ];
+  const { text, html } = simpleEmail(
+    "Document to review",
+    `${params.trainerName} has uploaded a new compliance document. It's waiting for you to verify or reject it.`,
+    rows,
+    siteLink(`/admin/compliance/${params.trainerId}`),
+    "Review it",
+  );
   await client.emails.send({
     from: FROM_ADDRESS,
     to: managerEmail,
     subject: `Document to review: ${params.trainerName} (${params.documentLabel})`,
-    text: [
-      `${params.trainerName} has uploaded a new compliance document that needs your review.`,
-      "",
-      `Document: ${params.documentLabel}`,
-      params.expiryDate ? `Expiry: ${params.expiryDate}` : "Expiry: none recorded",
-      "",
-      "Open the compliance dashboard to verify or reject it.",
-    ].join("\n"),
+    text,
+    html,
   });
 }
 
 interface ExpiryReminderParams {
+  trainerId: string;
   trainerName: string;
+  documentTypeId: string;
   documentLabel: string;
   expiryDate: string;
   expired: boolean;
   daysRemaining: number;
 }
 
-// Reminder that a document is approaching expiry, or has lapsed. Sent to both
-// the trainer and the PT manager. `to` may be one or more addresses; nulls are
-// dropped so a missing trainer email doesn't stop the manager's copy.
-export async function sendDocumentExpiryReminder(
-  to: (string | null | undefined)[],
-  params: ExpiryReminderParams,
-) {
+function expiryWhen(p: ExpiryReminderParams): string {
+  return p.expired
+    ? `expired on ${p.expiryDate}`
+    : `expires on ${p.expiryDate} (${p.daysRemaining} day${p.daysRemaining === 1 ? "" : "s"} away)`;
+}
+
+// A document is coming up for renewal, or has lapsed. To the trainer, with a
+// link straight to the upload for that document.
+export async function sendDocumentExpiryTrainer(trainerEmail: string, p: ExpiryReminderParams) {
   const client = getClient();
-  const recipients = [...new Set(to.filter((address): address is string => !!address))];
-  if (!client || recipients.length === 0) return;
-
-  const when = params.expired
-    ? `expired on ${params.expiryDate}`
-    : `expires on ${params.expiryDate} (${params.daysRemaining} day${params.daysRemaining === 1 ? "" : "s"} away)`;
-
+  if (!client) return;
+  const intro = `Hi ${firstName(p.trainerName)}, your ${p.documentLabel} ${expiryWhen(p)}.`;
+  const { text, html } = simpleEmail(
+    p.expired ? `${p.documentLabel} has expired` : `${p.documentLabel} renewal due`,
+    intro,
+    [],
+    siteLink(`/admin/documents?upload=${encodeURIComponent(p.documentTypeId)}`),
+    "Upload the new one",
+    p.expired
+      ? "Please renew it and upload the new certificate as soon as you can. You can do it yourself in the portal: the button below takes you straight there. These reminders stop once the new one is approved."
+      : "Once you've renewed it, upload the new certificate yourself in the portal: the button below takes you straight there. These reminders stop once the new one is approved.",
+  );
   await client.emails.send({
     from: FROM_ADDRESS,
-    to: recipients,
-    subject: params.expired
-      ? `Expired: ${params.trainerName} (${params.documentLabel})`
-      : `Renewal due: ${params.trainerName} (${params.documentLabel})`,
-    text: [
-      params.expired
-        ? `${params.trainerName}'s ${params.documentLabel} has ${when}.`
-        : `${params.trainerName}'s ${params.documentLabel} ${when}.`,
-      "",
-      params.expired
-        ? "Please renew it and upload the new document as soon as possible."
-        : "Please arrange the renewal and upload the new document before it lapses.",
-      "",
-      "Once a replacement with a later expiry date is uploaded and approved, these reminders stop.",
-    ].join("\n"),
+    to: trainerEmail,
+    subject: p.expired ? `Expired: your ${p.documentLabel}` : `Renewal due: your ${p.documentLabel}`,
+    text,
+    html,
   });
+}
+
+// The PT Manager's copy of the same reminder.
+export async function sendDocumentExpiryManager(managerEmail: string, p: ExpiryReminderParams & { trainerEmailed: boolean }) {
+  const client = getClient();
+  if (!client) return;
+  const intro = `${p.trainerName}'s ${p.documentLabel} ${expiryWhen(p)}.`;
+  const { text, html } = simpleEmail(
+    p.expired ? "Document expired" : "Renewal due",
+    intro,
+    [],
+    siteLink(`/admin/compliance/${p.trainerId}`),
+    "Open their documents",
+    p.trainerEmailed
+      ? "They've been sent the same reminder with a link to upload the new one themselves."
+      : "They have no email address on file, so they haven't been reminded.",
+  );
+  await client.emails.send({
+    from: FROM_ADDRESS,
+    to: managerEmail,
+    subject: p.expired ? `Expired: ${p.trainerName} (${p.documentLabel})` : `Renewal due: ${p.trainerName} (${p.documentLabel})`,
+    text,
+    html,
+  });
+}
+
+// A document was rejected. To the trainer, with the reason, who rejected it,
+// and a link to upload a replacement.
+export async function sendDocumentRejectedTrainer(
+  trainerEmail: string,
+  p: { trainerName: string; documentTypeId: string; documentLabel: string; reason: string | null; rejectedBy: string },
+) {
+  const client = getClient();
+  if (!client) return;
+  const rows: [string, string][] = [
+    ["Document", p.documentLabel],
+    ["Rejected by", p.rejectedBy],
+    ["Reason", p.reason ?? "No reason given"],
+  ];
+  const { text, html } = simpleEmail(
+    "A document needs replacing",
+    `Hi ${firstName(p.trainerName)}, the ${p.documentLabel} you uploaded couldn't be accepted.`,
+    rows,
+    siteLink(`/admin/documents?upload=${encodeURIComponent(p.documentTypeId)}`),
+    "Upload a replacement",
+  );
+  await client.emails.send({ from: FROM_ADDRESS, to: trainerEmail, subject: `Document not accepted: ${p.documentLabel}`, text, html });
+}
+
+// Weekly, while switched on: the required documents a trainer still hasn't
+// got on file, each with its own upload link.
+export async function sendMissingDocumentsTrainer(
+  trainerEmail: string,
+  p: { trainerName: string; items: { label: string; rejected: boolean; typeId: string }[] },
+) {
+  const client = getClient();
+  if (!client || p.items.length === 0) return;
+  const link = (typeId: string) => siteLink(`/admin/documents?upload=${encodeURIComponent(typeId)}`);
+  const intro = `Hi ${firstName(p.trainerName)}, the gym still needs ${p.items.length === 1 ? "this document" : "these documents"} from you. You can upload ${p.items.length === 1 ? "it" : "them"} yourself in the portal.`;
+  const text = [
+    intro,
+    "",
+    ...p.items.map((i) => `${i.label}${i.rejected ? " (your last upload wasn't accepted)" : ""}${link(i.typeId) ? `: ${link(i.typeId)}` : ""}`),
+    "",
+    "This reminder comes each Monday until everything's on file.",
+  ].join("\n");
+  const html = layout(`
+    <p style="margin:0 0 6px;font-size:20px;font-weight:600;line-height:1.3;">Documents still needed</p>
+    <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#444444;">${esc(intro)}</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${p.items
+      .map((i) => {
+        const url = link(i.typeId);
+        return `<tr><td style="padding:10px 0;border-top:1px solid #eeeeee;font-size:14px;color:#111111;">${esc(i.label)}${
+          i.rejected ? `<br><span style="font-size:12px;color:#b91c1c;">Your last upload wasn't accepted</span>` : ""
+        }</td><td align="right" style="padding:10px 0;border-top:1px solid #eeeeee;">${
+          url ? `<a href="${esc(url)}" style="font-size:14px;font-weight:600;color:#111111;">Upload</a>` : ""
+        }</td></tr>`;
+      })
+      .join("")}</table>
+    <p style="margin:16px 0 0;font-size:13px;line-height:1.5;color:#777777;">This reminder comes each Monday until everything's on file.</p>
+  `);
+  await client.emails.send({ from: FROM_ADDRESS, to: trainerEmail, subject: "Documents the gym still needs from you", text, html });
+}
+
+// An owner did something the PT Manager would otherwise have done. To the PT
+// Manager, so nothing happens behind their back.
+export async function sendOwnerActionNotice(
+  managerEmail: string,
+  p: { ownerName: string; what: string; rows: [string, string][]; path: string },
+) {
+  const client = getClient();
+  if (!client) return;
+  const { text, html } = simpleEmail(
+    `${p.ownerName} ${p.what}`,
+    `For your information: ${p.ownerName} (Owner) ${p.what} in the portal.`,
+    p.rows,
+    siteLink(p.path),
+    "See it in the portal",
+  );
+  await client.emails.send({ from: FROM_ADDRESS, to: managerEmail, subject: `Owner action: ${p.ownerName} ${p.what}`, text, html });
 }
 
 // ---------------------------------------------------------------------------
@@ -804,10 +967,18 @@ export async function sendRentFreeWithdrawnManager(managerEmail: string, p: Omit
   });
 }
 
-// The PT Manager has decided. To the trainer.
+// The PT Manager (or an owner) has decided. To the trainer, saying who.
 export async function sendRentFreeDecisionTrainer(
   trainerEmail: string,
-  p: { trainerName: string; week: string; approved: boolean; managerNote: string | null; balanceLine: string },
+  p: {
+    trainerName: string;
+    week: string;
+    approved: boolean;
+    managerNote: string | null;
+    balanceLine: string;
+    /** actorFor(...).signature: "the PT Manager", or an owner by name. */
+    decidedBy: string;
+  },
 ) {
   const client = getClient();
   if (!client) return;
@@ -817,8 +988,9 @@ export async function sendRentFreeDecisionTrainer(
     : `Hi ${first}, your rent-free week request wasn't approved this time. It hasn't come off your balance.`;
   const rows: [string, string][] = [
     ["Week", p.week],
+    [p.approved ? "Approved by" : "Decided by", p.decidedBy],
     ["Balance", p.balanceLine],
-    ...(p.managerNote ? ([["Note from the PT Manager", p.managerNote]] as [string, string][]) : []),
+    ...(p.managerNote ? ([[`Note from ${p.decidedBy}`, p.managerNote]] as [string, string][]) : []),
   ];
   await client.emails.send({
     from: FROM_ADDRESS,
