@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { getStaffTrainerIds } from "@/lib/staff";
 import type { Trainer } from "@/lib/types";
 import TrainerRoster from "./components/TrainerRoster";
@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function TrainersPage() {
   const user = await getCurrentUser();
-  if (user?.profile?.role !== "manager") {
+  if (!hasManagerAccess(user?.profile?.role)) {
     redirect("/admin");
   }
 

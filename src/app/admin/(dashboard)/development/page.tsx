@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getCurrentUser, seesOwnDevelopment } from "@/lib/auth";
+import { getCurrentUser, seesOwnDevelopment, hasManagerAccess } from "@/lib/auth";
 import {
   getAuthorNames,
   getDevelopmentProfile,
@@ -31,7 +31,7 @@ export default async function DevelopmentPage() {
   // Staff see their own development profile here. Trainers only do while
   // TRAINERS_SEE_OWN_DEVELOPMENT is on; the nav hides the tab, and this is what
   // enforces it for anyone who types the address.
-  if (user.profile.role !== "manager") {
+  if (!hasManagerAccess(user.profile.role)) {
     if (!user.profile.trainer_id || !seesOwnDevelopment(user.profile.role)) redirect("/admin");
     return <OwnDevelopment trainerId={user.profile.trainer_id} userId={user.id} />;
   }

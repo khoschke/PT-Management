@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { computeFunnelMetrics, rate, type FunnelLead, type StageCounts } from "@/lib/metrics";
 import {
   LEAD_SOURCE_LABELS,
   REFLECTION_CERTAINTY_LABELS,
   REFLECTION_STALL_LABELS,
+  REFLECTION_STALL_WORKBOOK_TERMS,
   foundViaLabel,
   type FoundVia,
   type PostChatReflection,
@@ -198,10 +199,10 @@ export default async function MetricsPage({ searchParams }: { searchParams: Prom
   // reflections to their own, so the same queries do the right thing. Staff
   // have no leads.
   const role = user?.profile?.role;
-  if (role !== "manager" && role !== "trainer") {
+  if (!hasManagerAccess(role) && role !== "trainer") {
     redirect(role === "staff" ? "/admin/development" : "/admin");
   }
-  const isManager = role === "manager";
+  const isManager = hasManagerAccess(role);
 
   const sp = await searchParams;
   const range = resolveRange(sp);
@@ -496,8 +497,9 @@ function ReflectionsSection({ summaries }: { summaries: ReflectionSummary[] }) {
       <div className="px-6 pt-5">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-secondary-label">Post-chat reflections</h2>
         <p className="mt-1 text-sm text-secondary-label">
-          What trainers noticed after their sales chats, by when the reflection was saved. Open a lead to read its
-          reflection in full.
+          What trainers noticed after their sales chats, by when the reflection was saved. The three &ldquo;unsure&rdquo;
+          columns are the workbook&rsquo;s emotional, logical and self-belief certainty; the workbook step is shown in
+          brackets beside where chats lost momentum. Open a lead to read its reflection in full.
         </p>
       </div>
       {summaries.length === 0 ? (
@@ -509,11 +511,11 @@ function ReflectionsSection({ summaries }: { summaries: ReflectionSummary[] }) {
               <tr className="text-left text-xs font-semibold uppercase tracking-wide text-secondary-label">
                 <th className="px-3 py-2 font-semibold">Trainer</th>
                 <th className="px-3 py-2 font-semibold">Saved</th>
-                <th className="px-3 py-2 font-semibold">Well / mixed / didn&rsquo;t land</th>
-                <th className="px-3 py-2 font-semibold">Missing: emotional</th>
-                <th className="px-3 py-2 font-semibold">Logical</th>
-                <th className="px-3 py-2 font-semibold">Self-belief</th>
-                <th className="px-3 py-2 font-semibold">Most common stall</th>
+                <th className="px-3 py-2 font-semibold">Well / so-so / didn&rsquo;t land</th>
+                <th className="px-3 py-2 font-semibold" title="Emotional certainty">Unsure it&rsquo;s right for them</th>
+                <th className="px-3 py-2 font-semibold" title="Logical certainty">Unsure it&rsquo;ll work</th>
+                <th className="px-3 py-2 font-semibold" title="Self-belief">Unsure they can stick with it</th>
+                <th className="px-3 py-2 font-semibold">Most often lost momentum</th>
               </tr>
             </thead>
             <tbody>
@@ -533,7 +535,7 @@ function ReflectionsSection({ summaries }: { summaries: ReflectionSummary[] }) {
                     <td className="px-3 py-2.5 text-foreground">{s.logical}</td>
                     <td className="px-3 py-2.5 text-foreground">{s.selfBelief}</td>
                     <td className="px-3 py-2.5 text-foreground">
-                      {top ? `${REFLECTION_STALL_LABELS[top[0] as keyof typeof REFLECTION_STALL_LABELS]} (${top[1]})` : "None"}
+                      {top ? stallWithTerm(top[0], top[1]) : "None"}
                     </td>
                   </tr>
                 );
@@ -545,6 +547,14 @@ function ReflectionsSection({ summaries }: { summaries: ReflectionSummary[] }) {
       <div className="h-5" />
     </section>
   );
+}
+
+// Where chats lost momentum, in the trainers' words, with the workbook step
+// alongside for the PT Manager's coaching ("Moving on to next steps (Frame)").
+function stallWithTerm(code: string, count: number): string {
+  const key = code as keyof typeof REFLECTION_STALL_LABELS;
+  const term = REFLECTION_STALL_WORKBOOK_TERMS[key];
+  return `${REFLECTION_STALL_LABELS[key]}${term ? ` (${term})` : ""}, ${count}`;
 }
 
 // A trainer's own reflection patterns, in words rather than a table: the line
@@ -559,15 +569,17 @@ function PersonalReflections({ summary }: { summary: ReflectionSummary | null })
     ];
     const topCert = certainties.sort((a, b) => b[1] - a[1])[0];
     if (topCert[1] > 0) {
-      lines.push(`${topCert[0]} was the missing certainty in ${topCert[1]} of your ${summary.saved} reflection${summary.saved === 1 ? "" : "s"}.`);
+      lines.push(
+        `The most common thing they were still unsure about: ${topCert[0].toLowerCase()} (${topCert[1]} of your ${summary.saved} reflection${summary.saved === 1 ? "" : "s"}).`,
+      );
     }
     const topStall = Object.entries(summary.stalls).sort((a, b) => b[1] - a[1])[0];
     if (topStall) {
       lines.push(
-        `Chats stalled most often at ${REFLECTION_STALL_LABELS[topStall[0] as keyof typeof REFLECTION_STALL_LABELS].toLowerCase()} (${topStall[1]} of ${summary.saved}).`,
+        `Chats lost momentum most often at: ${REFLECTION_STALL_LABELS[topStall[0] as keyof typeof REFLECTION_STALL_LABELS].toLowerCase()} (${topStall[1]} of ${summary.saved}).`,
       );
     }
-    lines.push(`How they went: ${summary.well} went well, ${summary.mixed} mixed, ${summary.tough} didn't land.`);
+    lines.push(`How they went: ${summary.well} went well, ${summary.mixed} so-so, ${summary.tough} didn't land.`);
   }
   return (
     <section className="mt-6 rounded-2xl border border-black/5 bg-surface p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_2px_8px_rgba(0,0,0,0.04)]">

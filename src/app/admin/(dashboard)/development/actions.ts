@@ -11,7 +11,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { MAX_ACTIVE_GOALS } from "@/lib/development";
 import type { DevelopmentGoalStatus } from "@/lib/types";
 import type { ActionResult } from "../state";
@@ -21,7 +21,7 @@ import type { GoalFormState } from "./state";
 // Managers get null here: they read and respond, they do not set goals.
 async function ownTrainerId(): Promise<string | null> {
   const user = await getCurrentUser();
-  if (!user?.profile || user.profile.role === "manager") return null;
+  if (!user?.profile || hasManagerAccess(user.profile.role)) return null;
   return user.profile.trainer_id;
 }
 
@@ -217,7 +217,7 @@ export async function addNote(
   const user = await getCurrentUser();
   if (!user?.profile) return { ok: false, message: "You need to be signed in." };
 
-  const isManager = user.profile.role === "manager";
+  const isManager = hasManagerAccess(user.profile.role);
   const isOwner = user.profile.trainer_id === trainerId;
   if (!isManager && !isOwner) {
     return { ok: false, message: "You can only write in your own development conversation." };

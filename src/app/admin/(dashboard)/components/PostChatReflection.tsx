@@ -141,9 +141,9 @@ export default function PostChatReflection({
         )}
         <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
           <Item label="How it went" value={reflection.feel ? REFLECTION_FEEL_LABELS[reflection.feel] : "Not recorded"} />
-          <Item label="Where it stalled" value={reflection.stalled_at ? REFLECTION_STALL_LABELS[reflection.stalled_at] : "Not recorded"} />
+          <Item label="Lost momentum" value={reflection.stalled_at ? REFLECTION_STALL_LABELS[reflection.stalled_at] : "Not recorded"} />
           <Item
-            label="Missing certainty"
+            label="Still unsure about"
             value={reflection.missing_certainty ? REFLECTION_CERTAINTY_LABELS[reflection.missing_certainty] : "Not recorded"}
           />
           <Item
@@ -173,7 +173,7 @@ export default function PostChatReflection({
         {editing ? "Edit your reflection" : `Quick reflection on the chat with ${leadName}?`}
       </h3>
       <p className="mt-0.5 text-xs text-secondary-label">
-        Thirty seconds while it&apos;s fresh. Optional, and only you and the PT Manager see it.
+        Thirty seconds while it&apos;s fresh. Tap what fits, skip what doesn&apos;t. Only you and the PT Manager see it.
       </p>
 
       <div className="mt-3">
@@ -181,16 +181,16 @@ export default function PostChatReflection({
         <Choice name={`feel-${leadId}`} options={REFLECTION_FEEL_LABELS} value={feel} onChange={setFeel} />
       </div>
       <div className="mt-3">
-        <span className="text-xs font-semibold text-foreground">Where did it stall, if it did?</span>
+        <span className="text-xs font-semibold text-foreground">Where did it lose momentum?</span>
         <Choice name={`stall-${leadId}`} options={REFLECTION_STALL_LABELS} value={stall} onChange={setStall} />
       </div>
       <div className="mt-3">
-        <span className="text-xs font-semibold text-foreground">Which certainty was missing?</span>
+        <span className="text-xs font-semibold text-foreground">What were they still unsure about?</span>
         <Choice name={`cert-${leadId}`} options={REFLECTION_CERTAINTY_LABELS} value={certainty} onChange={setCertainty} />
       </div>
       <div className="mt-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-foreground">What would you do differently next time?</span>
+          <span className="text-xs font-semibold text-foreground">One thing you&apos;d try next time?</span>
         </div>
         <textarea
           value={nextTime}

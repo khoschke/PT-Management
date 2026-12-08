@@ -81,7 +81,9 @@ export type TimePreference = "AM" | "PM" | "either";
 // They carry a `trainer_id` pointing at an inactive `trainers` row, which is
 // how they get onboarding progress and compliance documents for free, and is
 // what makes promotion to trainer two writes rather than a data migration.
-export type AppRole = "manager" | "trainer" | "staff";
+// "owner" (0027): the gym's owners. Same access as the PT Manager, none of the
+// PT Manager's automated emails (those go to PT_MANAGER_EMAIL only).
+export type AppRole = "manager" | "owner" | "trainer" | "staff";
 
 export interface Trainer {
   id: string;
@@ -160,11 +162,15 @@ export interface DocumentType {
   key: string | null;
   label: string;
   expiry_rule: DocumentExpiryRule;
+  /** Who must have a current one (0028): nobody, active PTs, or PTs and staff. */
+  required_for: DocumentRequiredFor;
   active: boolean;
   sort_order: number;
   is_custom: boolean;
   created_at: string;
 }
+
+export type DocumentRequiredFor = "nobody" | "pts" | "everyone";
 
 export interface TrainerDocument {
   id: string;
@@ -358,27 +364,47 @@ export interface PostChatReflection {
   updated_at: string | null;
 }
 
+// Trainer-facing labels, in plain words so the form can be filled in on the
+// spot without the workbook open (Karl, 7 Dec 2026). The stored codes are
+// unchanged, so saved reflections and the metrics carry straight across. The
+// workbook's own terms are kept below for the PT Manager's coaching view.
 export const REFLECTION_FEEL_LABELS: Record<ReflectionFeel, string> = {
   well: "Went well",
-  mixed: "Mixed",
+  mixed: "So-so",
   tough: "Didn't land",
 };
 
 export const REFLECTION_STALL_LABELS: Record<ReflectionStall, string> = {
   nowhere: "It didn't",
+  engage: "Getting the chat going",
+  frame: "Moving on to next steps",
+  summarise: "Recapping what they want",
+  plan: "Explaining the plan",
+  recommend: "Making the offer",
+  price: "When price came up",
+  frequency: "How often to train",
+  other: "Somewhere else",
+};
+
+export const REFLECTION_CERTAINTY_LABELS: Record<ReflectionCertainty, string> = {
+  none: "Nothing, they seemed sure",
+  emotional: "If it's right for them",
+  logical: "If it'll actually work",
+  self_belief: "If they can stick with it",
+};
+
+/** The workbook's name for each stall point (Part 7's five-step sales chat). Manager view only. */
+export const REFLECTION_STALL_WORKBOOK_TERMS: Partial<Record<ReflectionStall, string>> = {
   engage: "Engage",
   frame: "Frame",
   summarise: "Summarise",
   plan: "Plan",
   recommend: "Recommend",
-  price: "The price",
-  frequency: "Twice a week",
-  other: "Somewhere else",
 };
 
-export const REFLECTION_CERTAINTY_LABELS: Record<ReflectionCertainty, string> = {
-  none: "None, all three were there",
-  emotional: "Emotional",
-  logical: "Logical",
+/** The workbook's name for each certainty (Part 7). Manager view only. */
+export const REFLECTION_CERTAINTY_WORKBOOK_TERMS: Partial<Record<ReflectionCertainty, string>> = {
+  emotional: "Emotional certainty",
+  logical: "Logical certainty",
   self_belief: "Self-belief",
 };

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { getStaffTrainerIds } from "@/lib/staff";
 import {
   getSetupChecklistItems,
@@ -25,7 +25,7 @@ export default async function SetupPage() {
   const user = await getCurrentUser();
   // Manager-only, refused here rather than relying on the nav link being
   // hidden. Hiding a link is presentation, not access control.
-  if (user?.profile?.role !== "manager") redirect("/admin");
+  if (!hasManagerAccess(user?.profile?.role)) redirect("/admin");
 
   const supabase = await createClient();
 

@@ -446,5 +446,77 @@ from (
     exists (select 1 from pg_trigger
             where tgrelid = to_regclass('public.post_chat_reflections')
               and tgname = 'post_chat_reflections_stamp_updated' and not tgisinternal)
+
+  -- 0025_rent_free_weeks ----------------------------------------------------------
+  union all select '0025', 'relations rent_free_allowances, rent_free_requests (RLS on)',
+    (select count(*) from pg_class
+      where oid in (to_regclass('public.rent_free_allowances'), to_regclass('public.rent_free_requests'))
+        and relrowsecurity) = 2
+  union all select '0025', 'anon cannot read rent-free tables',
+    to_regclass('public.rent_free_requests') is not null
+    and not has_table_privilege('anon', 'public.rent_free_requests', 'select')
+    and not has_table_privilege('anon', 'public.rent_free_allowances', 'select')
+  union all select '0025', 'one live request per trainer per week',
+    to_regclass('public.rent_free_requests_one_live_per_week') is not null
+  union all select '0025', 'functions request_rent_free_week, cancel_rent_free_request, rent_free_period_start',
+    to_regprocedure('public.request_rent_free_week(date,text)') is not null
+    and to_regprocedure('public.cancel_rent_free_request(uuid)') is not null
+    and to_regprocedure('public.rent_free_period_start(date,date)') is not null
+
+  -- 0026_rent_free_standard_rule --------------------------------------------------
+  union all select '0026', 'relations rent_free_settings, rent_free_adjustments (RLS on)',
+    (select count(*) from pg_class
+      where oid in (to_regclass('public.rent_free_settings'), to_regclass('public.rent_free_adjustments'))
+        and relrowsecurity) = 2
+  union all select '0026', 'rent_free_allowances: weeks optional, on_hold added',
+    exists (select 1 from pg_attribute
+            where attrelid = to_regclass('public.rent_free_allowances')
+              and attname = 'weeks_per_period' and not attnotnull and not attisdropped)
+    and exists (select 1 from pg_attribute
+                where attrelid = to_regclass('public.rent_free_allowances')
+                  and attname = 'on_hold' and not attisdropped)
+  union all select '0026', 'function rent_free_weeks_for, used by request_rent_free_week',
+    to_regprocedure('public.rent_free_weeks_for(uuid,date)') is not null
+    and (select prosrc from pg_proc
+          where oid = to_regprocedure('public.request_rent_free_week(date,text)')) like '%rent_free_weeks_for%'
+  union all select '0026', 'anon cannot read rent_free_settings or adjustments',
+    to_regclass('public.rent_free_settings') is not null
+    and not has_table_privilege('anon', 'public.rent_free_settings', 'select')
+    and not has_table_privilege('anon', 'public.rent_free_adjustments', 'select')
+
+  -- 0027_owner_role ----------------------------------------------------------------
+  union all select '0027', 'app_role has value owner',
+    exists (select 1 from pg_enum e join pg_type t on t.oid = e.enumtypid
+            where t.typname = 'app_role' and e.enumlabel = 'owner')
+  union all select '0027', 'is_manager() accepts owner',
+    (select prosrc from pg_proc where oid = to_regprocedure('public.is_manager()')) like '%owner%'
+  union all select '0027', 'owners need no trainer link',
+    exists (select 1 from pg_constraint
+            where conrelid = to_regclass('public.profiles')
+              and conname = 'trainer_role_needs_trainer_id'
+              and pg_get_constraintdef(oid) like '%owner%')
+  union all select '0027', 'trainer-documents bucket enforces 10 MB and PDF/JPG/PNG',
+    exists (select 1 from storage.buckets
+            where id = 'trainer-documents' and file_size_limit = 10485760
+              and allowed_mime_types @> array['application/pdf', 'image/jpeg', 'image/png'])
+
+  -- 0028_compliance_checklist -------------------------------------------------------
+  union all select '0028', 'document_types.required_for, nobody/pts/everyone',
+    exists (select 1 from pg_constraint
+            where conrelid = to_regclass('public.document_types')
+              and conname = 'document_types_required_for_check')
+  union all select '0028', 'First Aid and CPR are separate types; CPR / First Aid is gone',
+    exists (select 1 from document_types where key = 'first_aid')
+    and exists (select 1 from document_types where key = 'cpr')
+    and not exists (select 1 from document_types where key = 'cpr_first_aid')
+  union all select '0028', 'trainers can edit their own pending uploads',
+    exists (select 1 from pg_policies
+            where tablename = 'trainer_documents' and policyname = 'trainer_documents_update_own_pending')
+  union all select '0028', 'compliance_settings row exists, missing reminders start off',
+    exists (select 1 from compliance_settings where id)
+  union all select '0028', 'anon cannot read compliance_settings or the reminder log',
+    to_regclass('public.compliance_missing_reminders') is not null
+    and not has_table_privilege('anon', 'public.compliance_settings', 'select')
+    and not has_table_privilege('anon', 'public.compliance_missing_reminders', 'select')
 ) checks
 order by migration, item;

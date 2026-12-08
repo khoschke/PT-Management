@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { AppRole, Profile } from "@/lib/types";
 import StaffManager from "./components/StaffManager";
@@ -14,11 +14,11 @@ export interface StaffMember {
   trainerName: string | null;
 }
 
-const ROLE_ORDER: Record<AppRole, number> = { manager: 0, trainer: 1, staff: 2 };
+const ROLE_ORDER: Record<AppRole, number> = { owner: 0, manager: 1, trainer: 2, staff: 3 };
 
 export default async function StaffPage() {
   const me = await getCurrentUser();
-  if (me?.profile?.role !== "manager") {
+  if (!me || !hasManagerAccess(me.profile?.role)) {
     redirect("/admin");
   }
 

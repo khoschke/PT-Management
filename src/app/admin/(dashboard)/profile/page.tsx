@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import type { Trainer } from "@/lib/types";
 import Avatar from "../components/Avatar";
 import MyProfileForm from "./components/MyProfileForm";
@@ -15,7 +15,7 @@ export default async function MyProfilePage() {
   // their own to edit; the roster is where they edit everyone else's.
   const trainerId = user.profile.trainer_id;
   if (!trainerId) {
-    redirect(user.profile.role === "manager" ? "/admin/trainers" : "/admin");
+    redirect(hasManagerAccess(user.profile.role) ? "/admin/trainers" : "/admin");
   }
 
   // Staff have a trainer row but no use for this screen: an inactive row is in

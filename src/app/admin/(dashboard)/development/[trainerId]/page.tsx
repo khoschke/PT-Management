@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { getAuthorNames, getDevelopmentProfile, listStaff, workbookPercent } from "@/lib/staff";
 import { promptsFor } from "@/lib/development";
 import DevelopmentProfile from "../components/DevelopmentProfile";
@@ -32,7 +32,7 @@ export default async function StaffDevelopmentDetailPage({
   params: Promise<{ trainerId: string }>;
 }) {
   const user = await getCurrentUser();
-  if (user?.profile?.role !== "manager") redirect("/admin");
+  if (!user || !hasManagerAccess(user.profile?.role)) redirect("/admin");
 
   const { trainerId } = await params;
   const supabase = await createClient();

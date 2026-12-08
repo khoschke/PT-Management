@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser, seesOwnDevelopment } from "@/lib/auth";
+import { getCurrentUser, seesOwnDevelopment, hasManagerAccess } from "@/lib/auth";
 import { signOut } from "../actions";
 import DashboardNav from "./components/DashboardNav";
 
@@ -33,7 +33,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     );
   }
 
-  const isManager = user.profile.role === "manager";
+  const isManager = hasManagerAccess(user.profile.role);
   const isTrainer = user.profile.role === "trainer";
   // Staff on the development pathway: the workbook, their own compliance
   // documents and their account. No lead board, no roster, no compliance
@@ -100,6 +100,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
                     { href: "/admin/staff", label: "Staff" },
                     { href: "/admin/development", label: "Development" },
                     { href: "/admin/compliance", label: "Compliance" },
+                    { href: "/admin/rent-free", label: "Rent-free" },
                   ]
                 : []),
               // A trainer's own numbers (Karl, 18 Nov 2026). Same page as the
@@ -109,6 +110,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
                 ? [{ href: "/admin/development", label: "My development" }]
                 : []),
               ...(isTrainer || isStaff ? [{ href: "/admin/documents", label: "My documents" }] : []),
+              // Rent-free weeks (0025; Karl, 7 Dec 2026). Trainers only: staff
+              // are on the development pathway and don't rent.
+              ...(isTrainer ? [{ href: "/admin/rent-free", label: "Rent-free weeks" }] : []),
               ...(hasOwnProfile ? [{ href: "/admin/profile", label: "My profile" }] : []),
               { href: "/onboarding", label: "PT Workbook" },
               { href: "/admin/account", label: "Account" },
