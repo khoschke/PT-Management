@@ -109,6 +109,7 @@ that said "applied" about a migration nobody had run.
 | `0026_rent_free_standard_rule.sql` | `rent_free_settings` (one row: weeks of service first, weeks' notice, weeks for year 1, 2, 3... with the last carrying on; **not seeded**, entered by the PT Manager from clause 5 of the contract), `rent_free_adjustments` (once-off plus/minus weeks for one period, with a reason), `rent_free_allowances.weeks_per_period` made nullable (null = follow the standard; a figure = ongoing override) plus `on_hold`/`on_hold_reason` (serving notice or in breach), `rent_free_weeks_for()`, and `request_rent_free_week()` rewritten to check the wait, notice and hold. | Applied 8 Dec 2026 via the Supabase MCP, before PR #82 merged, in two parts (tables, then functions). Verified: every 0025 and 0026 audit row PRESENT. Rules exercised against live as real trainers, the PT Manager and anon inside a rolled-back block (standard by year, notice, wait, once-off, ongoing, hold); all rent-free tables empty afterwards. The standard rule was entered on live at Karl's instruction from clause 5 of the signed contracts. Its figures are in the database only, deliberately not in this doc. No trainer has a commencement date yet. |
 | `0027_owner_role.sql` | `owner` added to `app_role`; `is_manager()` accepts manager or owner (compared as `role::text` so it runs in one transaction); `trainer_role_needs_trainer_id` lets an owner have no trainer link; `trainer-documents` bucket now enforces 10 MB and PDF/JPG/PNG itself, since files go straight from the browser. | Applied 8 Dec 2026 via the Supabase MCP. Verified: every 0027 audit row PRESENT. Daniel and Georgio moved from manager to owner the same day; checked as Daniel inside a rolled-back block that `is_manager()` is true and all trainers are visible. |
 | `0028_compliance_checklist.sql` | `document_types.required_for` (nobody / pts / everyone); `cpr_first_aid` renamed to `cpr` (keeping its id and documents) and a new `first_aid` type; contract required for PTs, qualification, First Aid, CPR and insurance for everyone; index on `trainer_documents.file_path` (one file can back several documents); `trainer_documents_update_own_pending` (a trainer fixes their own pending upload); `compliance_settings` (weekly missing-document emails, **off** by default) and `compliance_missing_reminders` (send log). | Applied 8 Dec 2026 via the Supabase MCP. Verified: every 0028 audit row PRESENT. Exercised as Dylan and as Daniel inside a rolled-back block: one file filed as two documents, trainer fixes own pending (1 row), self-verify refused, editing a verified doc 0 rows, owner verifies both halves. Henry's separate `First Aid.pdf` moved from CPR to First Aid on live; the two combined certificates (Dylan, Michael) stay as CPR, since their dates are the one-year ones, and need First Aid added with its own date. |
+| `0029_drive_copies.sql` | `trainer_documents.drive_file_id`, `drive_synced_at`, `drive_sync_error` (where a verified document's Google Drive copy went, or why it failed); partial index for the daily catch-up. | Applied 9 Dec 2026 via the Supabase MCP. Additive only. |
 
 **The drift is closed and the hardening is deployed.** `0006` had never been
 applied despite this doc claiming it was, which left `/admin/compliance` and
@@ -134,7 +135,7 @@ have failed on a fresh setup. GymMaster keeps `0007/0008` untouched. `0010`, `00
 and `0012` are the trainer self-profile work; `0013` and `0014` are the staff
 development pathway, and `0015` is `contract_document_type`, merged via
 PR #27. `0016` is `stamp_first_contacted` and `0017` is `setup_checklist`.
-Anything new starts at **0029**.
+Anything new starts at **0030**.
 
 **Work out the next number from disk and from every branch, not from this
 line.** It said "starts at 0016" for a month after `0016` was taken, and a
@@ -330,6 +331,21 @@ groups are optional.
   - Julie's allowance is set **ongoing** on live at Karl's instruction (8 Dec
     2026): long-standing trainer who returned on a new agreement, so the
     standard rule's year count doesn't reflect her tenure.
+
+- **Google Drive copies of verified documents (9 Dec 2026; migration 0029 applied to live).**
+  - Verifying a document copies it into the trainer's folder in the gym's
+    shared drive, `PT's / [Trainer] / Contract` or `Certifications /
+    Education | CPR First Aid | Insurance | Other`, named for what it is and
+    when it expires. Layout agreed with Karl; Blue Card goes in Other.
+    Code in `src/lib/drive/` (layout and client tested, no network).
+  - One-way and add-only: never moves, renames or deletes anything in the
+    Drive. Rows sharing a file share one copy. Missing folders are created.
+  - `/api/cron/drive-sync` (daily) catches up anything verified before the
+    Drive was connected and retries failures. Managers see "Open in Google
+    Drive" on each copied document.
+  - **Needs `GOOGLE_SERVICE_ACCOUNT_KEY` in Vercel** (a service account that
+    is a Content manager on the shared drive). Until then it does nothing.
+    `GOOGLE_DRIVE_PT_FOLDER_ID` overrides the PT's folder if it moves.
 
 - **Compliance checklist, First Aid and CPR split, owner emails (same branch, 8 Dec 2026; migration 0028 applied to live).**
   - *Required documents:* each type says who needs one (Manage document

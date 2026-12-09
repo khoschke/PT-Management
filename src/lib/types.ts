@@ -188,6 +188,9 @@ export interface TrainerDocument {
   verified_at: string | null;
   uploaded_by: string | null;
   uploaded_at: string;
+  /** The copy in the gym's Google Drive, once verified and copied (0029). */
+  drive_file_id?: string | null;
+  drive_sync_error?: string | null;
 }
 
 export const LEAD_STATUSES: LeadStatus[] = [

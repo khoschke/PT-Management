@@ -518,5 +518,12 @@ from (
     to_regclass('public.compliance_missing_reminders') is not null
     and not has_table_privilege('anon', 'public.compliance_settings', 'select')
     and not has_table_privilege('anon', 'public.compliance_missing_reminders', 'select')
+  -- 0029_drive_copies --------------------------------------------------------------
+  union all select '0029', 'trainer_documents records its Google Drive copy',
+    exists (select 1 from information_schema.columns
+            where table_name = 'trainer_documents' and column_name = 'drive_file_id')
+    and exists (select 1 from information_schema.columns
+                where table_name = 'trainer_documents' and column_name = 'drive_sync_error')
+    and to_regclass('public.trainer_documents_drive_pending_idx') is not null
 ) checks
 order by migration, item;

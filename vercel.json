@@ -17,6 +17,10 @@
       "schedule": "0 22 * * *"
     },
     {
+      "path": "/api/cron/drive-sync",
+      "schedule": "30 22 * * *"
+    },
+    {
       "path": "/api/cron/keepalive",
       "schedule": "0 12 * * 1,4"
     }

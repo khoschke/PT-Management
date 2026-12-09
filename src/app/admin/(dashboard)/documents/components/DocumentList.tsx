@@ -244,6 +244,14 @@ export function DocumentRow({
             {item.uploadedLabel}
             {item.alsoOnFile.length > 0 && ` · Also covers ${item.alsoOnFile.join(", ")}`}
           </p>
+          {item.driveUrl && (
+            <a href={item.driveUrl} target="_blank" rel="noreferrer" className="text-xs font-semibold text-secondary-label underline underline-offset-2 hover:text-foreground">
+              Open in Google Drive
+            </a>
+          )}
+          {item.driveError && (
+            <p className="text-xs text-red-600">Not copied to Google Drive yet. It will try again tonight.</p>
+          )}
           {item.status === "rejected" && item.rejectionReason && (
             <p className="mt-1 text-sm text-red-600">Reason: {item.rejectionReason}</p>
           )}
