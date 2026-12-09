@@ -3,9 +3,11 @@
 import { useState, useTransition } from "react";
 import {
   RENT_FREE_STATUS_LABELS,
+  EARLIEST_RENT_FREE_DATE,
   addDays,
   dayLabel,
   isMonday,
+  latestRentFreeDate,
   rentFreeBalance,
   weekLabel,
   type RentFreeAdjustment,
@@ -638,6 +640,8 @@ function TrainerRow({
             Commencement date
             <input
               type="date"
+              min={EARLIEST_RENT_FREE_DATE}
+              max={latestRentFreeDate()}
               value={anchor}
               onChange={(e) => setAnchor(e.target.value)}
               className={`${input} mt-1 block`}
@@ -867,6 +871,8 @@ function TrainerRow({
             Week starting (a Monday)
             <input
               type="date"
+              min={EARLIEST_RENT_FREE_DATE}
+              max={latestRentFreeDate()}
               value={logWeek}
               onChange={(e) => setLogWeek(e.target.value)}
               className={`${input} mt-1 block`}

@@ -6,6 +6,7 @@ import {
   isMonday,
   periodFor,
   rentFreeBalance,
+  rentFreeDateProblem,
   requestProblem,
   upcomingMondays,
   weekLabel,
@@ -298,5 +299,25 @@ describe("requestProblem", () => {
     expect(
       requestProblem(settings, allowance, [], used, "2027-06-28", today),
     ).toBeNull();
+  });
+});
+
+describe("rentFreeDateProblem", () => {
+  const today = "2026-12-09";
+  it("accepts a normal commencement date", () => {
+    expect(rentFreeDateProblem("2026-04-20", today)).toBeNull();
+    expect(rentFreeDateProblem("2019-12-06", today)).toBeNull();
+  });
+  it("refuses a mistyped year", () => {
+    expect(rentFreeDateProblem("0226-04-20", today)).toMatch(/before 2000/);
+    expect(rentFreeDateProblem("2206-04-20", today)).toMatch(/two years/);
+  });
+  it("accepts up to two years ahead and no further", () => {
+    expect(rentFreeDateProblem("2028-12-09", today)).toBeNull();
+    expect(rentFreeDateProblem("2028-12-10", today)).toMatch(/two years/);
+  });
+  it("refuses something that isn't a date", () => {
+    expect(rentFreeDateProblem("", today)).toBe("Enter a date.");
+    expect(rentFreeDateProblem("2026-02-31x", today)).toBe("Enter a date.");
   });
 });

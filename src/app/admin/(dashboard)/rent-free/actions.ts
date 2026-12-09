@@ -16,6 +16,7 @@ import {
   isMonday,
   periodFor,
   rentFreeBalance,
+  rentFreeDateProblem,
   weekLabel,
   type RentFreeAdjustment,
   type RentFreeAllowance,
@@ -386,6 +387,8 @@ export async function setRentFreeCommencement(
     return { ok: false, message: "Only the PT Manager can do that." };
   if (!isDate(anchor))
     return { ok: false, message: "Enter their commencement date." };
+  const anchorProblem = rentFreeDateProblem(anchor);
+  if (anchorProblem) return { ok: false, message: anchorProblem };
 
   const supabase = await createClient();
   const { data: existing } = await supabase
@@ -592,6 +595,8 @@ export async function logRentFreeWeek(
     };
   if (!isMonday(weekStart))
     return { ok: false, message: "Pick a week starting on a Monday." };
+  const weekProblem = rentFreeDateProblem(weekStart);
+  if (weekProblem) return { ok: false, message: weekProblem };
 
   const supabase = await createClient();
   const now = new Date().toISOString();
