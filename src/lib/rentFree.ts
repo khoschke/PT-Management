@@ -101,6 +101,32 @@ export function isMonday(day: string): boolean {
   );
 }
 
+/** Earliest date the rent-free dates accept. Nobody here started before it. */
+export const EARLIEST_RENT_FREE_DATE = "2000-01-01";
+
+/**
+ * Why a date typed by the PT Manager can't be right, or null when it's fine.
+ * Catches a mistyped year (0226 for 2026) and dates too far ahead: from
+ * 2000 up to two years after today.
+ */
+export function rentFreeDateProblem(
+  day: string,
+  today: string = brisbaneToday(),
+): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(toMs(day)))
+    return "Enter a date.";
+  if (day < EARLIEST_RENT_FREE_DATE)
+    return "That date is before 2000. Check the year.";
+  if (day > latestRentFreeDate(today))
+    return "That date is more than two years away. Check the year.";
+  return null;
+}
+
+/** The last date rentFreeDateProblem accepts: two years after today. */
+export function latestRentFreeDate(today: string = brisbaneToday()): string {
+  return addYears(today, 2);
+}
+
 /** The first Monday on or after a day. */
 export function mondayOnOrAfter(day: string): string {
   const dow = new Date(toMs(day)).getUTCDay();
