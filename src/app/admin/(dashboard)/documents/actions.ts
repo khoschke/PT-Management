@@ -1,5 +1,6 @@
 "use server";
 
+import { after } from "next/server";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
@@ -11,6 +12,7 @@ import {
   validateFile,
 } from "@/lib/documents";
 import { actorFor } from "@/lib/actor";
+import { syncVerifiedDocuments } from "@/lib/drive/sync";
 import {
   sendDocumentRejectedTrainer,
   sendDocumentUploadedManagerNotification,
@@ -351,6 +353,15 @@ export async function verifyDocument(documentId: string) {
     .eq("file_path", doc.file_path)
     .eq("status", "pending");
   revalidateDocumentViews(doc.trainer_id);
+  // Copy it into the trainer's Google Drive folder once the response has gone,
+  // so verifying never waits on Google. The daily cron retries any failure.
+  after(async () => {
+    try {
+      await syncVerifiedDocuments({ only: { trainerId: doc.trainer_id, filePath: doc.file_path } });
+    } catch (err) {
+      console.error("Drive copy after verify failed", err);
+    }
+  });
   return { ok: true };
 }
 

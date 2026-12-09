@@ -16,6 +16,9 @@ export interface ChecklistDoc extends DocumentListItem {
   /** Types already filed against this file, so "also covers" doesn't offer them. */
   fileTypeIds: string[];
   canEdit: boolean;
+  /** Managers only: the copy in the gym's Google Drive, or why it failed. */
+  driveUrl: string | null;
+  driveError: string | null;
 }
 
 export interface SlotView {
@@ -64,6 +67,8 @@ export function checklistView({
       alsoOnFile: sameFile.filter((o) => o.id !== d.id).map((o) => typeLabel.get(o.document_type_id) ?? "Document"),
       fileTypeIds: sameFile.map((o) => o.document_type_id),
       canEdit: isManager || d.status === "pending",
+      driveUrl: isManager && d.drive_file_id ? `https://drive.google.com/file/d/${d.drive_file_id}/view` : null,
+      driveError: isManager && d.status === "verified" && !d.drive_file_id ? (d.drive_sync_error ?? null) : null,
     };
   };
 
