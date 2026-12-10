@@ -1539,3 +1539,37 @@ Reminders only. Each gets scoped and built in its own session.
     the two fit together has never been discussed.
   **Next step:** find out roughly when the operation is, so the follow-up has
   something to anchor to rather than "down the track".
+- **Master PT contract amendments: parked by Karl, 10 Dec 2026.** All four
+  changes were agreed in principle and both documents were finalised. The only
+  outstanding step is a lawyer review, by Danny's dad or brother, who are both
+  lawyers, and then signing. Karl has stopped chasing it.
+  **The history, because dates hold up better than recollection:**
+  - 6 Aug 2026: four proposed amendments emailed to Georgio and Danny with two
+    attachments, the amendments schedule and Henry's pathway agreement. No
+    reply for 81 days.
+  - 26 Oct: Karl re-raised termination on its own, in plain English, one
+    decision attached. That change of method is what broke the deadlock.
+  - 27 Oct: Georgio agreed to everything except the term, keeping 12 months as
+    the standard with exceptions negotiated per person. Danny agreed the same
+    day.
+  - 4 and 5 Nov: client ownership, the contractor wording and rent reviews all
+    agreed, with Georgio keeping the trainer bio as a requirement. Karl sent
+    both finalised documents and three closing questions. Georgio answered all
+    three and added that Henry's bond and uniforms are waived to $0, shown with
+    the original figure struck through so the concession is acknowledged.
+  - 30 Nov: Karl noted the contract needed another pass. Danny was not at the
+    stand-up.
+  - 10 Dec: parked.
+  **Why parked, and this is a judgement not a grievance:** contract changes are
+  the owners' decision, not the PT Manager's. Karl raised it on four separate
+  occasions across four months, got agreement in principle each time, and it
+  has still not reached a lawyer. He is reading that as a priority signal and
+  has stopped pushing, which is the right call: continuing to chase spends
+  credibility he needs for the things he can actually move.
+  **What this does not change:** Henry's Staff Development Pathway agreement
+  was signed off separately and does not depend on the master contract. Henry
+  also sits in the stand-ups, so he is across the delay himself rather than
+  waiting in the dark.
+  **The trigger to pick it back up:** an owner raises it, or Henry's agreement
+  needs executing. Do not chase it before then, and do not treat the silence as
+  something to solve.
