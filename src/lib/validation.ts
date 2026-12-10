@@ -3,7 +3,8 @@
 // database.
 
 import { z } from "zod";
-import { GOAL_OPTIONS } from "./goals";
+import { GOAL_OPTIONS, isGoalTag } from "./goals";
+import { MANUAL_LEAD_SOURCES } from "./types";
 
 const GOAL_CODES = GOAL_OPTIONS.map((g) => g.code) as [string, ...string[]];
 
@@ -35,9 +36,11 @@ export const leadFormSchema = z.object({
     .string()
     .refine((val) => !Number.isNaN(Date.parse(val)), "Enter a valid date")
     .refine((val) => new Date(val) <= new Date(), "Date of birth can't be in the future"),
+  // One list carries goals and the who/how tags (see goals.ts), but the form
+  // still needs at least one actual goal.
   goals: z
     .array(z.enum(GOAL_CODES))
-    .min(1, "Choose at least one goal"),
+    .refine((codes) => codes.some(isGoalTag), "Choose at least one goal"),
   goal_other: z.string().trim().max(300).optional().nullable(),
   current_exercise: z.string().trim().max(500).optional().nullable(),
   gender_preference: z.enum(["male", "female", "no_preference"]).optional().nullable(),
@@ -48,13 +51,14 @@ export const leadFormSchema = z.object({
 
 export type LeadFormInput = z.infer<typeof leadFormSchema>;
 
-// Manual "add sweep lead" entry only requires name and phone.
+// Manual "Add lead" entry (Flagged or Unverified) only requires name and phone.
 export const sweepLeadSchema = leadFormSchema
   .partial()
   .extend({
     name: leadFormSchema.shape.name,
     phone: leadFormSchema.shape.phone,
     goals: z.array(z.enum(GOAL_CODES)).optional().default([]),
+    lead_source: z.enum(MANUAL_LEAD_SOURCES, { message: "Choose flagged or unverified" }),
     email: z
       .string()
       .trim()
@@ -68,3 +72,21 @@ export const sweepLeadSchema = leadFormSchema
   });
 
 export type SweepLeadInput = z.infer<typeof sweepLeadSchema>;
+
+// A trainer adding a lead they found themselves (item 8). The database
+// function add_own_lead() checks all of this again, plus duplicates.
+export const ownLeadSchema = z
+  .object({
+    name: leadFormSchema.shape.name,
+    phone: leadFormSchema.shape.phone,
+    email: sweepLeadSchema.shape.email,
+    goals: z.array(z.enum(GOAL_CODES)).optional().default([]),
+    found_via: z.enum(["gym_floor", "referral", "social_media", "unverified_list", "other"], {
+      message: "Choose where you found them",
+    }),
+    found_via_other: z.string().trim().max(200).optional(),
+  })
+  .refine((v) => v.found_via !== "other" || (v.found_via_other ?? "").length > 0, {
+    message: "Say where you found them",
+    path: ["found_via_other"],
+  });

@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { canSeeCoachingNotes, getCurrentUser } from "@/lib/auth";
+import { canSeeCoachingNotes, getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { onboardingParts } from "@/lib/onboarding/content";
 import { getTrainerOnboardingState, effectivePartStatus, partCompletionFraction } from "@/lib/onboarding/progress";
@@ -30,7 +31,7 @@ export default async function OnboardingLayout({ children }: { children: React.R
     );
   }
 
-  const isManager = user.profile.role === "manager";
+  const isManager = hasManagerAccess(user.profile.role);
   // Only the manager has anything to switch between. For everyone else the
   // coaching notes and worked examples are stripped server side in
   // [part]/page.tsx, so the toggle would flip between an identical pair of
@@ -55,28 +56,55 @@ export default async function OnboardingLayout({ children }: { children: React.R
           className="sticky top-0 z-40 backdrop-blur-xl"
           style={{ background: "var(--ob-header-bg)", borderBottom: "1px solid var(--ob-border)" }}
         >
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5">
-            <div className="flex items-center gap-3">
-              <Link href="/onboarding" className="flex items-center gap-2">
-                <span
-                  className="flex h-8 w-8 items-center justify-center rounded-xl text-sm font-bold text-white"
-                  style={{ background: "var(--ob-text)" }}
-                >
-                  F
-                </span>
-                <span className="text-[15px] font-semibold tracking-tight">PT Onboarding</span>
-              </Link>
-            </div>
-            <div className="flex items-center gap-3">
-              {showViewToggle && <ViewToggle />}
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 whitespace-nowrap px-4 py-3 sm:px-6 sm:py-3.5">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+              {/* The way back to the lead board. It used to be a text link
+                  hidden below sm, which left phones with only the browser's
+                  back button. */}
               <Link
                 href="/admin"
-                className="hidden text-[13px] font-medium sm:block"
+                aria-label="Back to dashboard"
+                className="-ml-1.5 flex h-9 shrink-0 items-center gap-1 rounded-full pl-1.5 pr-2 text-[13px] font-medium transition-colors hover:bg-[var(--ob-surface-raised)] sm:pr-3"
                 style={{ color: "var(--ob-text-secondary)" }}
               >
-                Back to dashboard
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden>
+                  <path
+                    d="M12.5 4.5L7 10l5.5 5.5"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span className="hidden sm:inline">Dashboard</span>
               </Link>
-              <span className="hidden text-[13px] sm:block" style={{ color: "var(--ob-text-secondary)" }}>
+              <span className="hidden h-4 w-px shrink-0 sm:block" style={{ background: "var(--ob-border)" }} aria-hidden />
+              <Link href="/onboarding" className="flex min-w-0 items-center gap-2.5" aria-label="PT Workbook home">
+                {/* The scope follows the phone's light or dark setting, so the
+                    logo swaps with it rather than vanishing on black. */}
+                <Image
+                  src="/brand/fitaz-gym-logo.svg"
+                  alt="Fitaz Gym"
+                  width={107}
+                  height={14}
+                  priority
+                  className="shrink-0 dark:hidden"
+                />
+                <Image
+                  src="/brand/fitaz-gym-logo-white.svg"
+                  alt="Fitaz Gym"
+                  width={107}
+                  height={14}
+                  priority
+                  className="hidden shrink-0 dark:block"
+                />
+                <span className="hidden h-3.5 w-px shrink-0 sm:block" style={{ background: "var(--ob-border)" }} aria-hidden />
+                <span className="hidden text-[14px] font-semibold tracking-tight sm:inline">PT Workbook</span>
+              </Link>
+            </div>
+            <div className="flex shrink-0 items-center gap-3">
+              {showViewToggle && <ViewToggle />}
+              <span className="hidden text-[13px] lg:block" style={{ color: "var(--ob-text-secondary)" }}>
                 {user.profile.full_name ?? user.email}
               </span>
               <form action={signOut}>

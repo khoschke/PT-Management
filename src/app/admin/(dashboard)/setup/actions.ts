@@ -11,7 +11,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { callerIsManager, getCurrentUser } from "@/lib/auth";
+import { callerIsManager, getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import { getSetupChecklistItems } from "@/lib/setup";
 import type { SetupItemState } from "@/lib/types";
 import type { ActionResult } from "../state";
@@ -87,7 +87,7 @@ export async function setSetupItemState(
   state: SetupItemState,
 ): Promise<ActionResult> {
   const user = await getCurrentUser();
-  if (user?.profile?.role !== "manager") {
+  if (!user || !hasManagerAccess(user.profile?.role)) {
     return { ok: false, message: "Only managers can tick off setup items." };
   }
 
@@ -132,7 +132,7 @@ export async function setSetupItemNote(
   note: string,
 ): Promise<ActionResult> {
   const user = await getCurrentUser();
-  if (user?.profile?.role !== "manager") {
+  if (!user || !hasManagerAccess(user.profile?.role)) {
     return { ok: false, message: "Only managers can edit setup notes." };
   }
 

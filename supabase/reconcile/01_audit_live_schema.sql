@@ -1,9 +1,9 @@
 -- ===========================================================================
--- Live schema audit — run this FIRST, in the Supabase SQL editor.
+-- Live schema audit. Run this FIRST, in the Supabase SQL editor.
 -- ===========================================================================
 --
 -- Read-only. Creates nothing, changes nothing. Safe to run any time, and it is
--- the only trustworthy answer to "which migrations are actually on live?" —
+-- the only trustworthy answer to "which migrations are actually on live?":
 -- `docs/PROJECT_STATUS.md` drifted out of step once (it listed 0006 as applied
 -- when it was not), so the doc is a claim and this query is the evidence.
 --
@@ -39,8 +39,8 @@
 -- `alter table ... enable row level security` and executes it against
 -- production.
 --
--- The warning is a false positive — a SELECT over catalog views cannot create
--- anything — but a read-only audit should not put anyone in the position of
+-- The warning is a false positive (a SELECT over catalog views cannot create
+-- anything), but a read-only audit should not put anyone in the position of
 -- declining a safety prompt on a live database. So this version reads
 -- pg_catalog directly (`pg_attribute`, `pg_policy`) and uses the privilege
 -- functions. The only remaining occurrence of the word "table" is inside the
@@ -48,7 +48,7 @@
 --
 -- Keep it that way. If you extend this file, use `pg_catalog`, not
 -- `information_schema`, and label items "relation X" rather than "table X".
--- And if the editor warns anyway: **Run without RLS** is the correct button —
+-- And if the editor warns anyway: **Run without RLS** is the correct button:
 -- it runs the query verbatim. Never "Run and enable RLS" from this file.
 --
 -- The privilege checks are also more honest this way: has_column_privilege()
@@ -138,7 +138,7 @@ from (
             where polrelid = to_regclass('storage.objects')
               and polname = 'trainer documents delete')
 
-  -- 0007 / 0008 GymMaster (unmerged branch — expected MISSING) -------------
+  -- 0007 / 0008 GymMaster (unmerged branch, expected MISSING) -------------
   union all select '0007', 'lead_source value gymmaster_api',
     exists (select 1 from pg_enum e join pg_type t on t.oid = e.enumtypid
             where t.typname = 'lead_source' and e.enumlabel = 'gymmaster_api')
@@ -342,5 +342,188 @@ from (
   union all select '0017', 'anon cannot read trainer_setup_checklists',
     not has_table_privilege('anon', 'public.trainer_setup_checklists', 'select')
 
+  -- 0018_lead_status_funnel --------------------------------------------------
+  -- The renames and the new value, then the trigger. The trigger row is the one
+  -- that matters most: renamed enum values with the old trigger body make every
+  -- status change fail, so "enum renamed" alone is not "migration applied".
+  union all select '0018', 'lead_status has Comp. Booked, Attended, Converted',
+    (select count(*) from pg_enum
+      where enumtypid = 'public.lead_status'::regtype
+        and enumlabel in ('Comp. Booked', 'Attended', 'Converted')) = 3
+  union all select '0018', 'lead_status no longer has Booked or Completed',
+    not exists (select 1 from pg_enum
+                 where enumtypid = 'public.lead_status'::regtype
+                   and enumlabel in ('Booked', 'Completed'))
+  union all select '0018', 'record_status_history uses the renamed statuses',
+    (select prosrc from pg_proc
+      where oid = to_regprocedure('public.record_status_history()')) like '%''Attended''%'
+    and (select prosrc from pg_proc
+          where oid = to_regprocedure('public.record_status_history()')) not like '%''Completed''%'
+
+  -- 0019_lead_contact_dates --------------------------------------------------
+  -- The columns are useless without the trigger that keeps them current, so
+  -- both are checked.
+  union all select '0019', 'column leads.allocated_at',
+    exists (select 1 from pg_attribute
+            where attrelid = to_regclass('public.leads')
+              and attname = 'allocated_at' and not attisdropped)
+  union all select '0019', 'column leads.last_contacted_at',
+    exists (select 1 from pg_attribute
+            where attrelid = to_regclass('public.leads')
+              and attname = 'last_contacted_at' and not attisdropped)
+  union all select '0019', 'trigger leads_stamp_contact_dates',
+    exists (select 1 from pg_trigger
+            where tgrelid = to_regclass('public.leads')
+              and tgname = 'leads_stamp_contact_dates'
+              and not tgisinternal)
+
+
+  -- 0020_unverified_lead_source ----------------------------------------------
+  -- The value alone isn't enough: with the old goals check still in place, an
+  -- unverified lead with no goals fails to insert. So both are checked.
+  union all select '0020', 'lead_source value unverified',
+    exists (select 1 from pg_enum e join pg_type t on t.oid = e.enumtypid
+            where t.typname = 'lead_source' and e.enumlabel = 'unverified')
+  union all select '0020', 'goals check keys off form only',
+    exists (select 1 from pg_constraint
+            where conrelid = to_regclass('public.leads')
+              and conname = 'goals_not_empty_for_form_leads'
+              and pg_get_constraintdef(oid) like '%<>%form%'
+              and pg_get_constraintdef(oid) not like '%gymmaster_sweep%')
+
+  -- 0021_own_leads -------------------------------------------------------------
+  -- The function is what trainers call, so it matters most, and anon must not
+  -- be able to run it.
+  union all select '0021', 'lead_source value own',
+    exists (select 1 from pg_enum e join pg_type t on t.oid = e.enumtypid
+            where t.typname = 'lead_source' and e.enumlabel = 'own')
+  union all select '0021', 'columns leads.found_via and found_via_other',
+    (select count(*) from pg_attribute
+      where attrelid = to_regclass('public.leads')
+        and attname in ('found_via', 'found_via_other') and not attisdropped) = 2
+  union all select '0021', 'function add_own_lead (authenticated only)',
+    to_regprocedure('public.add_own_lead(text,text,text,text[],lead_found_via,text)') is not null
+    and has_function_privilege('authenticated',
+          'public.add_own_lead(text,text,text,text[],lead_found_via,text)', 'execute')
+    and not has_function_privilege('anon',
+          'public.add_own_lead(text,text,text,text[],lead_found_via,text)', 'execute')
+
+  -- 0022_follow_ups -------------------------------------------------------------
+  -- The trigger is what enforces the rules, so its presence is checked, not just
+  -- the columns.
+  union all select '0022', 'lead_status has Said no, Agreed to check-in',
+    (select count(*) from pg_enum
+      where enumtypid = 'public.lead_status'::regtype
+        and enumlabel in ('Said no', 'Agreed to check-in')) = 2
+  union all select '0022', 'follow-up columns on leads',
+    (select count(*) from pg_attribute
+      where attrelid = to_regclass('public.leads') and not attisdropped
+        and attname in ('closed_reason', 'closed_at', 'said_no_at', 'permission_asked_at',
+                        'follow_up_step', 'next_follow_up_at')) = 6
+  union all select '0022', 'trigger leads_apply_follow_up_rules',
+    exists (select 1 from pg_trigger
+            where tgrelid = to_regclass('public.leads')
+              and tgname = 'leads_apply_follow_up_rules' and not tgisinternal)
+  union all select '0022', 'functions complete_follow_up, close_expired_leads, reopen_timer_close',
+    to_regprocedure('public.complete_follow_up(uuid)') is not null
+    and to_regprocedure('public.close_expired_leads()') is not null
+    and to_regprocedure('public.reopen_timer_close(uuid,lead_status,text)') is not null
+  union all select '0022', 'relation lead_reopens (RLS on)',
+    exists (select 1 from pg_class where oid = to_regclass('public.lead_reopens') and relrowsecurity)
+
+  -- 0023_post_chat_reflections ---------------------------------------------------
+  union all select '0023', 'relation post_chat_reflections (RLS on)',
+    exists (select 1 from pg_class where oid = to_regclass('public.post_chat_reflections') and relrowsecurity)
+  union all select '0023', 'anon cannot read post_chat_reflections',
+    not has_table_privilege('anon', 'public.post_chat_reflections', 'select')
+
+  -- 0024_reflection_edits ---------------------------------------------------------
+  union all select '0024', 'trainer update policy on post_chat_reflections',
+    exists (select 1 from pg_policy
+            where polrelid = to_regclass('public.post_chat_reflections')
+              and polname = 'post_chat_reflections_update_trainer')
+  union all select '0024', 'trigger post_chat_reflections_stamp_updated',
+    exists (select 1 from pg_trigger
+            where tgrelid = to_regclass('public.post_chat_reflections')
+              and tgname = 'post_chat_reflections_stamp_updated' and not tgisinternal)
+
+  -- 0025_rent_free_weeks ----------------------------------------------------------
+  union all select '0025', 'relations rent_free_allowances, rent_free_requests (RLS on)',
+    (select count(*) from pg_class
+      where oid in (to_regclass('public.rent_free_allowances'), to_regclass('public.rent_free_requests'))
+        and relrowsecurity) = 2
+  union all select '0025', 'anon cannot read rent-free tables',
+    to_regclass('public.rent_free_requests') is not null
+    and not has_table_privilege('anon', 'public.rent_free_requests', 'select')
+    and not has_table_privilege('anon', 'public.rent_free_allowances', 'select')
+  union all select '0025', 'one live request per trainer per week',
+    to_regclass('public.rent_free_requests_one_live_per_week') is not null
+  union all select '0025', 'functions request_rent_free_week, cancel_rent_free_request, rent_free_period_start',
+    to_regprocedure('public.request_rent_free_week(date,text)') is not null
+    and to_regprocedure('public.cancel_rent_free_request(uuid)') is not null
+    and to_regprocedure('public.rent_free_period_start(date,date)') is not null
+
+  -- 0026_rent_free_standard_rule --------------------------------------------------
+  union all select '0026', 'relations rent_free_settings, rent_free_adjustments (RLS on)',
+    (select count(*) from pg_class
+      where oid in (to_regclass('public.rent_free_settings'), to_regclass('public.rent_free_adjustments'))
+        and relrowsecurity) = 2
+  union all select '0026', 'rent_free_allowances: weeks optional, on_hold added',
+    exists (select 1 from pg_attribute
+            where attrelid = to_regclass('public.rent_free_allowances')
+              and attname = 'weeks_per_period' and not attnotnull and not attisdropped)
+    and exists (select 1 from pg_attribute
+                where attrelid = to_regclass('public.rent_free_allowances')
+                  and attname = 'on_hold' and not attisdropped)
+  union all select '0026', 'function rent_free_weeks_for, used by request_rent_free_week',
+    to_regprocedure('public.rent_free_weeks_for(uuid,date)') is not null
+    and (select prosrc from pg_proc
+          where oid = to_regprocedure('public.request_rent_free_week(date,text)')) like '%rent_free_weeks_for%'
+  union all select '0026', 'anon cannot read rent_free_settings or adjustments',
+    to_regclass('public.rent_free_settings') is not null
+    and not has_table_privilege('anon', 'public.rent_free_settings', 'select')
+    and not has_table_privilege('anon', 'public.rent_free_adjustments', 'select')
+
+  -- 0027_owner_role ----------------------------------------------------------------
+  union all select '0027', 'app_role has value owner',
+    exists (select 1 from pg_enum e join pg_type t on t.oid = e.enumtypid
+            where t.typname = 'app_role' and e.enumlabel = 'owner')
+  union all select '0027', 'is_manager() accepts owner',
+    (select prosrc from pg_proc where oid = to_regprocedure('public.is_manager()')) like '%owner%'
+  union all select '0027', 'owners need no trainer link',
+    exists (select 1 from pg_constraint
+            where conrelid = to_regclass('public.profiles')
+              and conname = 'trainer_role_needs_trainer_id'
+              and pg_get_constraintdef(oid) like '%owner%')
+  union all select '0027', 'trainer-documents bucket enforces 10 MB and PDF/JPG/PNG',
+    exists (select 1 from storage.buckets
+            where id = 'trainer-documents' and file_size_limit = 10485760
+              and allowed_mime_types @> array['application/pdf', 'image/jpeg', 'image/png'])
+
+  -- 0028_compliance_checklist -------------------------------------------------------
+  union all select '0028', 'document_types.required_for, nobody/pts/everyone',
+    exists (select 1 from pg_constraint
+            where conrelid = to_regclass('public.document_types')
+              and conname = 'document_types_required_for_check')
+  union all select '0028', 'First Aid and CPR are separate types; CPR / First Aid is gone',
+    exists (select 1 from document_types where key = 'first_aid')
+    and exists (select 1 from document_types where key = 'cpr')
+    and not exists (select 1 from document_types where key = 'cpr_first_aid')
+  union all select '0028', 'trainers can edit their own pending uploads',
+    exists (select 1 from pg_policies
+            where tablename = 'trainer_documents' and policyname = 'trainer_documents_update_own_pending')
+  union all select '0028', 'compliance_settings row exists, missing reminders start off',
+    exists (select 1 from compliance_settings where id)
+  union all select '0028', 'anon cannot read compliance_settings or the reminder log',
+    to_regclass('public.compliance_missing_reminders') is not null
+    and not has_table_privilege('anon', 'public.compliance_settings', 'select')
+    and not has_table_privilege('anon', 'public.compliance_missing_reminders', 'select')
+  -- 0029_drive_copies --------------------------------------------------------------
+  union all select '0029', 'trainer_documents records its Google Drive copy',
+    exists (select 1 from information_schema.columns
+            where table_name = 'trainer_documents' and column_name = 'drive_file_id')
+    and exists (select 1 from information_schema.columns
+                where table_name = 'trainer_documents' and column_name = 'drive_sync_error')
+    and to_regclass('public.trainer_documents_drive_pending_idx') is not null
 ) checks
 order by migration, item;

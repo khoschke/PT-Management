@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser, seesOwnDevelopment } from "@/lib/auth";
+import { getCurrentUser, seesOwnDevelopment, hasManagerAccess } from "@/lib/auth";
 import { signOut } from "../actions";
 import DashboardNav from "./components/DashboardNav";
 
@@ -33,7 +33,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     );
   }
 
-  const isManager = user.profile.role === "manager";
+  const isManager = hasManagerAccess(user.profile.role);
   const isTrainer = user.profile.role === "trainer";
   // Staff on the development pathway: the workbook, their own compliance
   // documents and their account. No lead board, no roster, no compliance
@@ -73,54 +73,53 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="glass-header sticky top-0 z-10 border-b border-black/5">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-6">
-          <div className="flex items-center gap-8">
-            <div className="flex items-center gap-2.5">
-              <Image src="/brand/fitaz-gym-logo.svg" alt="Fitaz Gym" width={138} height={18} priority />
-              <span className="h-3.5 w-px bg-black/15" aria-hidden />
-              <span className="text-[13px] font-medium text-secondary-label">PT leads</span>
-            </div>
-            <DashboardNav
-              items={[
-                ...(isStaff ? [] : [{ href: "/admin", label: "Lead board" }]),
-                ...(isManager
-                  ? [
-                      { href: "/admin/trainers", label: "Trainers" },
-                      // "Setup" rather than anything with "onboarding" in it.
-                      // The workbook already owns that word twice over, and a
-                      // second "Onboarding" tab is exactly the confusion the
-                      // scoping note warned about. This is the business setup
-                      // checklist; "PT onboarding" below is the workbook.
-                      { href: "/admin/setup", label: "Setup" },
-                      { href: "/admin/staff", label: "Staff" },
-                      { href: "/admin/development", label: "Development" },
-                      { href: "/admin/compliance", label: "Compliance" },
-                    ]
-                  : []),
-                ...(seesOwnDevelopment(user.profile.role)
-                  ? [{ href: "/admin/development", label: "My development" }]
-                  : []),
-                ...(isTrainer || isStaff ? [{ href: "/admin/documents", label: "My documents" }] : []),
-                ...(hasOwnProfile ? [{ href: "/admin/profile", label: "My profile" }] : []),
-                { href: "/onboarding", label: "PT onboarding" },
-                { href: "/admin/account", label: "Account" },
-              ]}
-            />
+      {/* Solid rather than glass, and one line at every width (Karl, 18 Nov
+          2026): content showed through when scrolling, and with the manager's
+          longer nav the items wrapped onto two lines and overlapped. The nav
+          now scrolls sideways if it runs out of room instead of wrapping. */}
+      <header className="sticky top-0 z-10 border-b border-black/5 bg-surface">
+        <div className="relative mx-auto flex max-w-7xl items-center gap-6 whitespace-nowrap px-5 py-3.5 sm:px-6">
+          <div className="flex shrink-0 items-center gap-2.5">
+            <Image src="/brand/fitaz-gym-logo.svg" alt="Fitaz Gym" width={138} height={18} priority />
+            <span className="hidden h-3.5 w-px bg-black/15 2xl:block" aria-hidden />
+            <span className="hidden text-[13px] font-medium text-secondary-label 2xl:inline">PT leads</span>
           </div>
-          <div className="flex items-center gap-4 text-sm text-secondary-label">
-            <span className="flex items-center gap-1.5">
-              {user.profile.full_name ?? user.email}
-              <span className="rounded-full bg-fill px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-secondary-label">
-                {user.profile.role}
-              </span>
-            </span>
-            <form action={signOut}>
-              <button type="submit" className="font-semibold text-foreground underline">
-                Sign out
-              </button>
-            </form>
-          </div>
+          <DashboardNav
+            items={[
+              ...(isStaff ? [] : [{ href: "/admin", label: "Lead board" }]),
+              ...(isManager
+                ? [
+                    { href: "/admin/metrics", label: "Metrics" },
+                    { href: "/admin/trainers", label: "Trainers" },
+                    // "Setup" rather than anything with "onboarding" in it.
+                    // The workbook already owns that word twice over, and a
+                    // second "Onboarding" tab is exactly the confusion the
+                    // scoping note warned about. This is the business setup
+                    // checklist; "PT Workbook" below is the workbook.
+                    { href: "/admin/setup", label: "Setup" },
+                    { href: "/admin/staff", label: "Staff" },
+                    { href: "/admin/development", label: "Development" },
+                    { href: "/admin/compliance", label: "Compliance" },
+                    { href: "/admin/rent-free", label: "Rent-free" },
+                  ]
+                : []),
+              // A trainer's own numbers (Karl, 18 Nov 2026). Same page as the
+              // manager's Metrics; RLS limits it to their own leads.
+              ...(isTrainer ? [{ href: "/admin/metrics", label: "My numbers" }] : []),
+              ...(seesOwnDevelopment(user.profile.role)
+                ? [{ href: "/admin/development", label: "My development" }]
+                : []),
+              ...(isTrainer || isStaff ? [{ href: "/admin/documents", label: "My documents" }] : []),
+              // Rent-free weeks (0025; Karl, 7 Dec 2026). Trainers only: staff
+              // are on the development pathway and don't rent.
+              ...(isTrainer ? [{ href: "/admin/rent-free", label: "Rent-free weeks" }] : []),
+              ...(hasOwnProfile ? [{ href: "/admin/profile", label: "My profile" }] : []),
+              { href: "/onboarding", label: "PT Workbook" },
+              { href: "/admin/account", label: "Account" },
+            ]}
+            displayName={user.profile.full_name ?? user.email ?? ""}
+            role={user.profile.role}
+          />
         </div>
       </header>
       {isPaused && (

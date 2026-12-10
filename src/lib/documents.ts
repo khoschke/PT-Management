@@ -32,13 +32,31 @@ export interface DocumentDisplayStatus {
   expiryLabel: string | null;
 }
 
-// Whole days from `now` until `expiry`, floored so "today" reads as 0 and a
-// past date is negative. Compared at date granularity, not to the minute.
+// Today's date in Brisbane, as YYYY-MM-DD. An expiry date is a calendar date
+// on a Queensland certificate, but the server runs in UTC, ten hours behind:
+// from midnight to 10am Brisbane the server's own date is still yesterday. The
+// expiry cron runs at 8am Brisbane, inside that window, so reading the
+// server's date sent every reminder a day late.
+const BRISBANE_DATE = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Australia/Brisbane",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+export function brisbaneToday(now: Date = new Date()): string {
+  return BRISBANE_DATE.format(now);
+}
+
+// Whole days from today in Brisbane until `expiry`, so the expiry date itself
+// reads as 0 and a past date is negative. Both dates are compared as UTC
+// midnights, which makes the difference an exact number of days whatever time
+// zone the server is in.
 export function daysUntilExpiry(expiry: string, now: Date = new Date()): number {
-  const expiryDate = new Date(`${expiry}T00:00:00`);
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const msPerDay = 1000 * 60 * 60 * 24;
-  return Math.floor((expiryDate.getTime() - today.getTime()) / msPerDay);
+  const expiryDay = Date.parse(`${expiry}T00:00:00Z`);
+  const today = Date.parse(`${brisbaneToday(now)}T00:00:00Z`);
+  return Math.round((expiryDay - today) / msPerDay);
 }
 
 export function getExpiryBand(expiry: string | null, now: Date = new Date()): ExpiryBand {
@@ -97,7 +115,7 @@ export function toDocumentListItem(
     id: doc.id,
     typeLabel,
     customLabel: doc.custom_label,
-    displayName: doc.custom_label ? `${typeLabel} — ${doc.custom_label}` : typeLabel,
+    displayName: doc.custom_label ? `${typeLabel}: ${doc.custom_label}` : typeLabel,
     fileName: doc.file_name,
     status: doc.status,
     rejectionReason: doc.rejection_reason,

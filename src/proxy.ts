@@ -1,6 +1,7 @@
 // Refreshes the Supabase session on every request and keeps signed-out
-// visitors out of /admin. The dashboard itself still checks role server
-// side, this just stops an anonymous visitor loading the page at all.
+// visitors out of /admin and the /onboarding workbook. The pages themselves
+// still check role server side, this just stops an anonymous visitor loading
+// them at all.
 
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
@@ -14,7 +15,7 @@ const SIGNED_OUT_ONLY_ADMIN_ROUTES = new Set(["/admin/login", "/admin/forgot-pas
 // handler is about to turn the result into a session. Building a second
 // Supabase client here and calling getUser() reads and writes the same cookie
 // jar the handshake depends on, and a getUser() that fails (which it always
-// does here, since there is no session yet — that is the entire point) can
+// does here, since there is no session yet; that is the entire point) can
 // clear the auth storage keys, including the PKCE code verifier the handler
 // needs a few milliseconds later.
 //
@@ -69,18 +70,22 @@ export async function proxy(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   const isAdminRoute = path.startsWith("/admin");
+  // The workbook needs the same session refresh as the dashboard. Without it a
+  // trainer who leaves the workbook open for over an hour comes back to an
+  // expired token that no server component is allowed to renew.
+  const isWorkbookRoute = path === "/onboarding" || path.startsWith("/onboarding/");
 
   // Signed-out staff have to be able to reach these: the sign-in screen and
   // the "email me a reset link" screen. The callback returned earlier, above.
-  // /admin/reset-password is deliberately NOT here — it needs the session the
+  // /admin/reset-password is deliberately NOT here: it needs the session the
   // callback creates, so a bounce to sign-in is the right answer.
   const isPublicRoute = PUBLIC_ADMIN_ROUTES.has(path);
 
-  // Already signed in? These two screens have nothing to offer — the Account
+  // Already signed in? These two screens have nothing to offer. The Account
   // screen is where a signed-in user changes their own password.
   const isSignedOutOnlyRoute = SIGNED_OUT_ONLY_ADMIN_ROUTES.has(path);
 
-  if (isAdminRoute && !isPublicRoute && !user) {
+  if ((isAdminRoute || isWorkbookRoute) && !isPublicRoute && !user) {
     const loginUrl = new URL("/admin/login", request.url);
     loginUrl.searchParams.set("redirectTo", path);
     return NextResponse.redirect(loginUrl);
@@ -94,5 +99,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/admin/:path*", "/onboarding", "/onboarding/:path*"],
 };

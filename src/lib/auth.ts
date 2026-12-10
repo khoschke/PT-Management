@@ -77,16 +77,25 @@ export function seesOwnDevelopment(role: AppRole | null | undefined): boolean {
 // somebody decides it should, which is the safe direction to fail in and the
 // opposite of the `not is_manager()` mistake this codebase already made once.
 export function canSeeCoachingNotes(role: AppRole | null | undefined): boolean {
-  return role === "manager";
+  return hasManagerAccess(role);
+}
+
+// Everything the PT Manager can see and do, the owners can too (0027; Karl,
+// 8 Dec 2026). What owners don't get is the PT Manager's automated emails,
+// which go to PT_MANAGER_EMAIL rather than to a role, so no check is needed
+// for that. Use this rather than comparing to "manager": it mirrors
+// is_manager() in the database.
+export function hasManagerAccess(role: AppRole | null | undefined): boolean {
+  return role === "manager" || role === "owner";
 }
 
 // Defence in depth for the manager-only server actions. RLS is still the real
-// gate — these actions run as the signed-in user, so the database refuses a
-// trainer's write regardless — but an explicit role check means a future change
+// gate (these actions run as the signed-in user, so the database refuses a
+// trainer's write regardless), but an explicit role check means a future change
 // to a policy can't quietly turn "allocate a lead" or "delete a lead" into
 // something any signed-in trainer can do. Status and note updates deliberately
 // don't use this: trainers use those on their own leads.
 export async function callerIsManager(): Promise<boolean> {
   const user = await getCurrentUser();
-  return user?.profile?.role === "manager";
+  return hasManagerAccess(user?.profile?.role);
 }

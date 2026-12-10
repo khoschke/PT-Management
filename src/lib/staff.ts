@@ -194,13 +194,13 @@ export async function getAuthorNames(
   return names;
 }
 
-// The auth user ids of everyone with the manager role, for working out which
+// The auth user ids of everyone with manager access (the PT Manager and the owners), for working out which
 // notes count as a manager having responded.
 export async function getManagerUserIds(client: SupabaseClient): Promise<Set<string>> {
   const { data } = await client
     .from("profiles")
     .select("id")
-    .eq("role", "manager")
+    .in("role", ["manager", "owner"])
     .returns<{ id: string }[]>();
   return new Set((data ?? []).map((row) => row.id));
 }

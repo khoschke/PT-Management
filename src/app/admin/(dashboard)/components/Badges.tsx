@@ -1,15 +1,20 @@
-import type { LeadSource, LeadStatus } from "@/lib/types";
+import { LEAD_SOURCE_LABELS, STATUS_DEFINITIONS, type LeadSource, type LeadStatus } from "@/lib/types";
 
 const badgeBase = "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold";
 
 export function SourceBadge({ source }: { source: LeadSource }) {
-  const isForm = source === "form";
+  const { label, hint } = LEAD_SOURCE_LABELS[source];
+  const style =
+    source === "form"
+      ? "bg-foreground text-white"
+      : source === "unverified"
+        ? "bg-fill text-secondary-label ring-1 ring-inset ring-black/10"
+        : source === "own"
+          ? "bg-surface text-foreground ring-1 ring-inset ring-foreground/40"
+          : "bg-fill text-foreground";
   return (
-    <span
-      className={`${badgeBase} ${isForm ? "bg-foreground text-white" : "bg-fill text-foreground"}`}
-      title={isForm ? "Warm lead: filled in the form themselves" : "Cold lead: found on the GymMaster sweep"}
-    >
-      {isForm ? "Form (warm)" : "Sweep (cold)"}
+    <span className={`${badgeBase} ${style}`} title={hint}>
+      {label}
     </span>
   );
 }
@@ -21,16 +26,21 @@ const STATUS_STYLES: Record<LeadStatus, { badge: string; dot?: string }> = {
   New: { badge: "bg-fill text-secondary-label" },
   Allocated: { badge: "bg-blue-100 text-blue-800", dot: "bg-blue-500" },
   Contacted: { badge: "bg-purple-100 text-purple-800", dot: "bg-purple-500" },
-  Booked: { badge: "bg-green-100 text-green-800", dot: "bg-green-600" },
-  Completed: { badge: "bg-foreground text-white" },
+  "Comp. Booked": { badge: "bg-green-100 text-green-800", dot: "bg-green-600" },
+  Attended: { badge: "bg-teal-100 text-teal-800", dot: "bg-teal-600" },
+  Converted: { badge: "bg-foreground text-white" },
+  "Said no": { badge: "bg-amber-100 text-amber-800", dot: "bg-amber-500" },
+  "Agreed to check-in": { badge: "bg-indigo-100 text-indigo-800", dot: "bg-indigo-500" },
   "Not interested": { badge: "bg-fill text-secondary-label" },
   Unreachable: { badge: "bg-orange-100 text-orange-800", dot: "bg-orange-500" },
 };
 
 export function StatusBadge({ status }: { status: LeadStatus }) {
-  const { badge, dot } = STATUS_STYLES[status];
+  // The fallback covers the minutes between a deploy and its status migration,
+  // when the database can still hand back a name this map no longer has.
+  const { badge, dot } = STATUS_STYLES[status] ?? STATUS_STYLES.New;
   return (
-    <span className={`${badgeBase} ${badge}`}>
+    <span className={`${badgeBase} ${badge}`} title={STATUS_DEFINITIONS[status]}>
       {dot && <span className={`h-1.5 w-1.5 rounded-full ${dot}`} aria-hidden />}
       {status}
     </span>

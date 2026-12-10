@@ -57,7 +57,7 @@ export function PartsNav({ items }: { items: PartNavItem[] }) {
   return (
     <nav
       className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto pb-2 md:sticky md:top-24 md:h-fit md:w-64 md:flex-col md:gap-1 md:overflow-visible md:pb-0"
-      aria-label="Onboarding parts"
+      aria-label="Workbook parts"
     >
       <Link
         href="/onboarding"

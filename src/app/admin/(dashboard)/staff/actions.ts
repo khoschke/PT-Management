@@ -7,7 +7,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { callerIsManager, getCurrentUser } from "@/lib/auth";
+import { callerIsManager, getCurrentUser, hasManagerAccess } from "@/lib/auth";
 import type { ActionResult } from "../state";
 import type { StaffFormState } from "./state";
 
@@ -320,7 +320,7 @@ export async function promoteStaffToTrainer(userId: string): Promise<ActionResul
 
 // Manager-assisted email change. Updates a staff member's sign-in email with
 // the service-role client and email_confirm: true, so the change takes effect
-// immediately without the usual confirmation email — handy while email sending
+// immediately without the usual confirmation email, handy while email sending
 // is still off. This changes the login (auth) email only, not a trainer's
 // roster contact email (that's edited on the Trainers screen).
 const changeEmailSchema = z.string().trim().email("Enter a valid email address").max(320);
@@ -380,7 +380,7 @@ export async function makeManager(userId: string): Promise<ActionResult> {
 // showing on /admin/development, which lists profiles rather than roster rows.
 export async function removeStaffAccess(userId: string): Promise<ActionResult> {
   const me = await getCurrentUser();
-  if (me?.profile?.role !== "manager") {
+  if (!me || !hasManagerAccess(me.profile?.role)) {
     return { ok: false, message: "Only managers can remove access." };
   }
   if (me.id === userId) {

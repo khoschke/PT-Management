@@ -5,15 +5,15 @@ import PTSessionForm from "./components/PTSessionForm";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Your Complimentary PT Session | Fitaz Gym",
-  description: "Book your complimentary PT consultation and starter session at Fitaz Gym.",
+  title: "Your Complimentary PT Consultation | Fitaz Gym",
+  description: "Book your complimentary PT consultation at Fitaz Gym.",
 };
 
 export default async function PtSessionPage() {
   const supabase = await createClient();
 
   // Paused trainers (neither AM nor PM) aren't taking new leads, so they're
-  // kept off the picker — a member can't request someone whose book is full.
+  // kept off the picker: a member can't request someone whose book is full.
   const { data: trainers } = await supabase
     .from("trainers")
     .select("id, name")
@@ -34,14 +34,13 @@ export default async function PtSessionPage() {
           <h1 className="display-heading text-[2.5rem] leading-[1.02] text-foreground sm:text-6xl">
             Your Complimentary
             <br />
-            PT Session
+            PT Consultation
           </h1>
           <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-secondary-label sm:text-lg">
-            Welcome to Fitaz Gym. As a new member, your first PT consultation and
-            starter session are on us. It&rsquo;s a chance to set your goals, learn
-            your way around, and train with someone who knows what they&rsquo;re
-            doing. Fill out this quick form so we can match you with the right
-            trainer and get you booked in.
+            Welcome to Fitaz Gym. As a new member, your first PT consultation is on
+            us. It&rsquo;s a chance to set your goals and learn your way around the
+            gym. Fill out this quick form so we can match you with the right trainer
+            and get you booked in.
           </p>
           <a
             href="https://fitazgym.com/pages/personal-trainers"
@@ -72,7 +71,7 @@ export default async function PtSessionPage() {
           </svg>
           <span>
             Fitaz Gym collects these details to match you with a trainer and arrange
-            your complimentary session. Only gym staff and the trainer you&rsquo;re
+            your complimentary consultation. Only gym staff and the trainer you&rsquo;re
             matched with can see them. We don&rsquo;t share your details with anyone
             outside the gym, and you can ask us to remove them at any time.
           </span>

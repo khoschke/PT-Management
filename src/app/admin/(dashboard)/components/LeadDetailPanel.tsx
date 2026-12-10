@@ -3,11 +3,25 @@
 import { useEffect, useState, useTransition } from "react";
 import { goalLabel } from "@/lib/goals";
 import { isAcceptingLeads, suggestTrainer, type TrainerWithLoad } from "@/lib/allocation";
-import { LEAD_STATUSES, type LeadStatus, type Trainer } from "@/lib/types";
+import {
+  CLOSED_LEAD_STATUSES,
+  LEAD_SOURCE_LABELS,
+  LEAD_STATUSES,
+  MANUAL_LEAD_SOURCES,
+  STATUS_DEFINITIONS,
+  foundViaLabel,
+  type LeadStatus,
+  type Trainer,
+} from "@/lib/types";
 import { SourceBadge, StatusBadge } from "./Badges";
 import ClockPill from "./ClockPill";
-import { allocateLead, updateLeadStatus, updateLeadNotes, softDeleteLead, hardDeleteLead } from "../actions";
+import FollowUpPill from "./FollowUpPill";
+import FollowUpSection from "./FollowUpSection";
+import PostChatReflection, { hadSalesChat } from "./PostChatReflection";
+import ConfirmCloseDialog, { type CloseReason } from "./ConfirmCloseDialog";
+import { allocateLead, closeLeadNotInterested, updateLeadSource, updateLeadStatus, updateLeadNotes, logLeadContact, softDeleteLead, hardDeleteLead } from "../actions";
 import type { LeadRow } from "../page";
+import { reflectionOf } from "@/lib/reflections";
 
 function formatDate(value: string | null) {
   if (!value) return "Not provided";
@@ -16,6 +30,14 @@ function formatDate(value: string | null) {
 
 function formatDateTime(value: string) {
   return new Date(value).toLocaleString("en-AU", { timeZone: "Australia/Brisbane" });
+}
+
+function formatShortDate(value: string) {
+  return new Date(value).toLocaleDateString("en-AU", {
+    timeZone: "Australia/Brisbane",
+    day: "numeric",
+    month: "short",
+  });
 }
 
 const PREFERENCE_LABELS: Record<string, string> = {
@@ -50,6 +72,22 @@ export default function LeadDetailPanel({
 }) {
   const [isPending, startTransition] = useTransition();
   const [notes, setNotes] = useState(lead.notes ?? "");
+  const [status, setStatus] = useState<LeadStatus>(lead.status);
+  // Follow-up buttons change the status on the server; keep the dropdown in
+  // step when the refreshed lead comes back.
+  const [syncedStatus, setSyncedStatus] = useState<LeadStatus>(lead.status);
+  if (lead.status !== syncedStatus) {
+    setSyncedStatus(lead.status);
+    setStatus(lead.status);
+  }
+  // Same for notes: closing a lead adds a note on the server.
+  const [syncedNotes, setSyncedNotes] = useState(lead.notes ?? "");
+  if ((lead.notes ?? "") !== syncedNotes) {
+    setSyncedNotes(lead.notes ?? "");
+    setNotes(lead.notes ?? "");
+  }
+  // Every close as Not interested is confirmed first (ConfirmCloseDialog).
+  const [closePrompt, setClosePrompt] = useState<{ preset: CloseReason | null } | null>(null);
   const [overrideTrainerId, setOverrideTrainerId] = useState(lead.allocated_trainer_id ?? "");
   const [error, setError] = useState<string | null>(null);
 
@@ -105,13 +143,16 @@ export default function LeadDetailPanel({
         className="flex h-full w-full max-w-lg translate-x-0 flex-col overflow-y-auto rounded-l-3xl bg-surface shadow-2xl animate-[slideIn_220ms_cubic-bezier(0.2,0.8,0.2,1)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="glass-header sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-black/5 px-6 py-5">
+        {/* Solid, not glass: the badges can wrap to two rows, and scrolled content
+            showing through behind them was hard to read. */}
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-black/5 bg-surface px-6 py-5">
           <div className="min-w-0">
             <h2 className="truncate text-xl font-semibold tracking-tight text-foreground">{lead.name}</h2>
             <div className="mt-2.5 flex flex-wrap gap-1.5">
               <SourceBadge source={lead.lead_source} />
               <StatusBadge status={lead.status} />
               <ClockPill dueAt={lead.first_contact_due_at} firstContactedAt={lead.first_contacted_at} status={lead.status} />
+              <FollowUpPill lead={lead} />
             </div>
           </div>
           <button
@@ -129,6 +170,18 @@ export default function LeadDetailPanel({
         <div className="flex flex-col gap-7 px-6 py-6">
           {error && <div className="rounded-xl bg-red-50 px-3.5 py-2.5 text-sm text-red-700">{error}</div>}
 
+          {/* Offered first, as soon as the lead has moved on from a sales chat. */}
+          {lead.status !== "Attended" && hadSalesChat(lead.status_history ?? []) && (
+            <PostChatReflection
+              leadId={lead.id}
+              leadName={lead.name}
+              reflection={reflectionOf(lead)}
+              canAnswer={!isManager && !!lead.allocated_trainer_id}
+              isPending={isPending}
+              runAction={runAction}
+            />
+          )}
+
           {/* Submitted details */}
           <section>
             <h3 className="text-xs font-semibold uppercase tracking-wide text-secondary-label">Submitted details</h3>
@@ -145,6 +198,7 @@ export default function LeadDetailPanel({
                 value={lead.time_preference ? PREFERENCE_LABELS[lead.time_preference] : "No preference stated"}
               />
               <Detail label="Trainer requested" value={lead.preferred_trainer?.name ?? "No preference stated"} />
+              {foundViaLabel(lead) && <Detail label="Found via" value={foundViaLabel(lead) as string} />}
             </dl>
 
             <div className="mt-4">
@@ -215,7 +269,7 @@ export default function LeadDetailPanel({
                   {activeTrainers.map((t) => (
                     <option key={t.id} value={t.id}>
                       {t.name} ({trainerLoads[t.id] ?? 0} active)
-                      {isAcceptingLeads(t) ? "" : " — paused"}
+                      {isAcceptingLeads(t) ? "" : " (paused)"}
                     </option>
                   ))}
                 </select>
@@ -231,22 +285,99 @@ export default function LeadDetailPanel({
             </section>
           )}
 
+          {/* Lead type: hand-added leads only. Set it before allocating, because the
+              allocation email tells the trainer what kind of lead it is. */}
+          {isManager && (MANUAL_LEAD_SOURCES as readonly string[]).includes(lead.lead_source) && (
+            <section className="border-t border-black/5 pt-6">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-secondary-label">Lead type</h3>
+              <select
+                value={lead.lead_source}
+                disabled={isPending}
+                onChange={(e) => runAction(() => updateLeadSource(lead.id, e.target.value))}
+                className={`mt-2 ${selectClass}`}
+              >
+                {MANUAL_LEAD_SOURCES.map((source) => (
+                  <option key={source} value={source}>
+                    {LEAD_SOURCE_LABELS[source].label}
+                  </option>
+                ))}
+              </select>
+              <p className="mt-1.5 text-xs text-secondary-label">
+                {LEAD_SOURCE_LABELS[lead.lead_source].hint}. Set this before allocating: the trainer&apos;s email says
+                which type it is.
+              </p>
+            </section>
+          )}
+
           {/* Status */}
           <section className="border-t border-black/5 pt-6">
             <h3 className="text-xs font-semibold uppercase tracking-wide text-secondary-label">Status</h3>
             <select
-              defaultValue={lead.status}
+              value={status}
               disabled={isPending}
-              onChange={(e) => runAction(() => updateLeadStatus(lead.id, e.target.value as LeadStatus))}
+              onChange={(e) => {
+                const next = e.target.value as LeadStatus;
+                if (next === "Not interested") {
+                  setClosePrompt({ preset: null });
+                  return;
+                }
+                setStatus(next);
+                runAction(() => updateLeadStatus(lead.id, next));
+              }}
+              aria-describedby="status-meaning"
               className={`mt-2.5 ${selectClass}`}
             >
               {LEAD_STATUSES.map((s) => (
-                <option key={s} value={s}>
+                <option key={s} value={s} title={STATUS_DEFINITIONS[s]}>
                   {s}
                 </option>
               ))}
             </select>
+            {/* Hover hints don't exist on a phone, which is where trainers
+                mostly update status, so the meaning is also spelled out here. */}
+            <p id="status-meaning" className="mt-2 text-xs text-secondary-label">
+              {STATUS_DEFINITIONS[status] ?? ""}
+            </p>
+
+            {lead.allocated_trainer_id && (
+              <p className="mt-3 text-xs text-secondary-label">
+                Assigned {lead.allocated_at ? formatShortDate(lead.allocated_at) : "date unknown"}
+                {" · "}
+                {lead.last_contacted_at
+                  ? `last contacted ${formatShortDate(lead.last_contacted_at)}`
+                  : "not yet contacted"}
+              </p>
+            )}
+
+            {/* For a follow-up that changes no status, so the last contacted
+                date (and the weekly email) stays honest. */}
+            {lead.allocated_trainer_id && !CLOSED_LEAD_STATUSES.includes(status) && (
+              <div className="mt-3">
+                <button
+                  type="button"
+                  disabled={isPending}
+                  onClick={() => {
+                    if (status === "Allocated") setStatus("Contacted");
+                    runAction(() => logLeadContact(lead.id));
+                  }}
+                  className={`press rounded-full bg-fill px-4 py-2 text-xs font-semibold text-foreground disabled:opacity-50 ${btnFocus}`}
+                >
+                  Log contact
+                </button>
+                <p className="mt-1.5 text-xs text-secondary-label">
+                  Followed up without changing the status? Log it so your last contacted date stays current.
+                </p>
+              </div>
+            )}
           </section>
+
+          <FollowUpSection
+            lead={lead}
+            isManager={isManager}
+            isPending={isPending}
+            runAction={runAction}
+            onRequestClose={(preset) => setClosePrompt({ preset })}
+          />
 
           {/* Notes */}
           <section className="border-t border-black/5 pt-6">
@@ -321,6 +452,18 @@ export default function LeadDetailPanel({
           )}
         </div>
       </div>
+      {closePrompt && (
+        <ConfirmCloseDialog
+          leadName={lead.name}
+          preset={closePrompt.preset}
+          isPending={isPending}
+          onCancel={() => setClosePrompt(null)}
+          onConfirm={(reason) => {
+            setClosePrompt(null);
+            runAction(() => closeLeadNotInterested(lead.id, reason));
+          }}
+        />
+      )}
     </div>
   );
 }

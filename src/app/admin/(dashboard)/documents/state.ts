@@ -9,3 +9,32 @@ export interface DocumentFormState {
 }
 
 export const initialDocumentFormState: DocumentFormState = { status: "idle" };
+
+// What the upload form sends the server: the form fields and the file's
+// details, never the file itself (it goes straight to storage).
+export interface UploadInput {
+  trainerId: string;
+  documentTypeId: string;
+  customLabel: string;
+  expiryDate: string;
+  fileName: string;
+  fileSize: number;
+  mimeType: string;
+  /**
+   * Other types the same file covers, each with its own expiry (0028). A
+   * First Aid and CPR certificate is one file, two documents.
+   */
+  alsoCovers?: CoverInput[];
+}
+
+export interface CoverInput {
+  documentTypeId: string;
+  expiryDate: string;
+}
+
+/** Fixing a document's details without uploading it again. */
+export interface DocumentDetailsInput {
+  documentTypeId: string;
+  customLabel: string;
+  expiryDate: string;
+}

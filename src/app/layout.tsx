@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Fitaz Gym | Complimentary PT Session",
-  description: "Book your complimentary PT consultation and starter session at Fitaz Gym.",
+  title: "Fitaz Gym | Complimentary PT Consultation",
+  description: "Book your complimentary PT consultation at Fitaz Gym.",
 };
 
 export default function RootLayout({

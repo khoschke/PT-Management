@@ -36,6 +36,7 @@ function SubmitButton({ label }: { label: string }) {
 
 const ROLE_BADGE_CLASS: Record<AppRole, string> = {
   manager: "bg-foreground text-white",
+  owner: "bg-foreground text-white",
   trainer: "bg-fill text-secondary-label",
   staff: "bg-fill text-secondary-label ring-1 ring-inset ring-black/10",
 };
@@ -78,7 +79,7 @@ function StaffRow({ member, isSelf }: { member: StaffMember; isSelf: boolean }) 
     <li className="rounded-2xl border border-black/5 bg-surface p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_2px_8px_rgba(0,0,0,0.04)]">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
-          <Avatar name={member.fullName ?? member.email ?? "?"} size="md" muted={member.role !== "manager"} />
+          <Avatar name={member.fullName ?? member.email ?? "?"} size="md" muted={member.role !== "manager" && member.role !== "owner"} />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold tracking-tight text-foreground">

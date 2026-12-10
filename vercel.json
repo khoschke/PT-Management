@@ -1,12 +1,24 @@
 {
   "crons": [
     {
+      "path": "/api/cron/follow-ups",
+      "schedule": "55 20 * * *"
+    },
+    {
       "path": "/api/cron/daily-digest",
       "schedule": "0 21 * * *"
     },
     {
+      "path": "/api/cron/weekly-trainer-summary",
+      "schedule": "0 21 * * 0"
+    },
+    {
       "path": "/api/cron/document-expiry",
       "schedule": "0 22 * * *"
+    },
+    {
+      "path": "/api/cron/drive-sync",
+      "schedule": "30 22 * * *"
     },
     {
       "path": "/api/cron/keepalive",

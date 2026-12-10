@@ -3,6 +3,7 @@
 // so there's no need for a separate export endpoint.
 
 import { goalLabel } from "./goals";
+import { LEAD_SOURCE_LABELS, foundViaLabel } from "./types";
 import type { LeadRow } from "@/app/admin/(dashboard)/page";
 
 const COLUMNS = [
@@ -18,6 +19,7 @@ const COLUMNS = [
   "Trainer requested",
   "Contact preference",
   "Source",
+  "Found via",
   "Allocated trainer",
   "Status",
   "Notes",
@@ -52,7 +54,8 @@ export function leadsToCsv(leads: LeadRow[]): string {
     lead.time_preference ?? "",
     lead.preferred_trainer?.name ?? "",
     lead.contact_preference ?? "",
-    lead.lead_source === "form" ? "Form" : "GymMaster sweep",
+    LEAD_SOURCE_LABELS[lead.lead_source].label,
+    foundViaLabel(lead) ?? "",
     lead.allocated_trainer?.name ?? "",
     lead.status,
     lead.notes ?? "",
@@ -61,7 +64,9 @@ export function leadsToCsv(leads: LeadRow[]): string {
     lead.first_contacted_at ?? "",
   ]);
 
-  const lines = [COLUMNS.join(","), ...rows.map((row) => row.map((cell) => escapeCell(String(cell))).join(","))];
+  // The header goes through escapeCell too: "Goal, other" has a comma in it,
+  // and unquoted it splits into two headings and shifts every one after it.
+  const lines = [COLUMNS.map(escapeCell).join(","), ...rows.map((row) => row.map((cell) => escapeCell(String(cell))).join(","))];
   return lines.join("\n");
 }
 

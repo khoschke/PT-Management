@@ -161,8 +161,43 @@ audits the result. Add an assertion for your migration to
 
 ## Checks before you push
 
+Run `npm install` first. Cloud sessions clone without `node_modules`, and
+without it `tsc` fails on every file in a way that reads like a code problem.
+
 ```
 npx tsc --noEmit
 npx eslint src
+npm test
 npm run build
 ```
+
+`.github/workflows/ci.yml` runs the same four on every pull request and push.
+A green Vercel status still only proves the app built.
+
+## Tests
+
+Vitest unit tests sit next to the code they cover, as `src/lib/**/*.test.ts`.
+They cover pure logic only: no Supabase, no network, no DOM, so they run
+anywhere with no credentials. `npm test` runs once; `npm run test:watch` stays
+open. The suite runs in UTC, as Vercel does (set in `vitest.config.ts`).
+
+Component tests for client components sit next to the component as
+`*.test.tsx` (currently `src/app/onboarding/components/`). They run under the
+same `npm test`, with React Testing Library in jsdom:
+
+- Put `// @vitest-environment jsdom` on the first line. Without it the file
+  runs in node, which is the default so the unit tests stay as they are.
+- Mock the server actions with `vi.mock("../actions", ...)`. Nothing in a
+  test may reach Supabase or the network.
+- Call `cleanup()` in `afterEach` (Vitest globals are off, so Testing Library
+  will not do it for you).
+- To prove a component does not take the page down, render it inside
+  `src/test/CrashCatcher.tsx`, which stands in for Next's error boundary, and
+  assert "The page crashed" is absent.
+
+- **Make a new test fail first.** Break the source, watch it go red, put it
+  back. A test that has never failed is not known to test anything.
+- **Renaming or removing a workbook activity key fails the build** via
+  `src/lib/onboarding/content.test.ts`. That is deliberate: it orphans saved
+  answers. Add new keys to `src/lib/onboarding/activity-keys.json`; only take
+  one out after checking `onboarding_responses` for it.
