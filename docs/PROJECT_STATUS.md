@@ -850,14 +850,14 @@ masters are rebuilt in Drive; the combined masters wait for Karl's full pass.
 - **Masters:** the two per-part Part 7 masters are rebuilt and uploaded beside
   the originals as "(updated 18 Nov 2026)" copies for Karl to check and swap
   in (tooling and method: `tools/workbook-masters/`).
-- **Combined masters, PDFs and `.md`: deliberately deferred (Karl, 18 Nov
-  2026).** Karl is working through the workbook part by part and amending each
-  as he goes. **Once every part has been through that pass**, he will replace
-  each part's section in both combined masters (`Fitaz Gym PT Onboarding
-  Workbook (Full).docx` and `... PT Manager Cheat Sheets (Full).docx`) and
-  regenerate the full PDFs and `.md` in one go. Until then the combined masters
-  are expected to lag the per-part sources: don't treat that as drift, and
-  don't regenerate them part by part.
+- **Combined masters, PDFs and `.md`: rebuilt 13 Dec 2026** (Karl asked once
+  the amendments list was settled). Every part's amended sections were rebuilt
+  in all 20 per-part sources, both combined masters, the full PT Workbook PDF
+  and both `.md`, "amended only": untouched sections keep the master's own
+  text. The new files sit beside the originals in Drive with "(rebuilt 13 Dec
+  2026)" in the name. **Karl swaps them in** and deletes the originals and the
+  Part 7 "(updated 18 Nov 2026)" copies. Item 26's masters wait for its portal
+  build. Method: `tools/workbook-masters/README.md`.
 - **Unverified lead import (change list Batch 2, 19 Nov 2026).** The PT
   Manager uploads GymMaster's weekly New Members report at `/admin/import`
   ("Import unverified" on the lead board) after email 2. It previews every

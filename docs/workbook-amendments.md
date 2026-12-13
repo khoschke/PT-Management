@@ -6,11 +6,17 @@ The single list of changes to the PT Workbook and the PT portal. Every workbook 
 
 **The portal is the source of truth for workbook text until the masters rebuild.** The per-part sources, both combined masters, the PDFs and the .md get rebuilt once, from the portal text, as soon as this list is settled (by January 2027 at the latest). So an amendment goes into the portal first. Don't apply it to the masters on its own: the rebuild overwrites it, and the item would look done while the change no longer exists anywhere. "PT portal and masters" under Where is the eventual scope, not an instruction to do both now.
 
-**Every item carries a Status line with two parts:** Portal (open, built, done, or **Check** when the state is unknown and needs checking against the code before anything is built) and Masters (open, rebuild, or n/a for portal-only builds). After the rebuild, items whose masters line says rebuild are fully done.
+**Every item carries a Status line with two parts:** Portal (open, built, done, or **Check** when the state is unknown and needs checking against the code before anything is built) and Masters (open, rebuild, rebuilt, or n/a for portal-only builds). After the rebuild, items whose masters line says rebuild are fully done.
 
 **Numbers are permanent.** An item keeps its number for life. Finished items move to Done with their number and date, never renumbered and never deleted, so references from other docs stay valid.
 
 **Open** holds anything with portal work still to do. **Done** holds items finished in the portal, with any rebuild notes on their Status line.
+
+## Masters rebuild (13 Dec 2026)
+
+**Every amended section rebuilt in the masters (Karl asked, "amended only" mode).** Sections an amendment touched take the portal wording in the master's own style; every other section keeps the master's fuller text. Rebuilt: all 20 per-part sources, both combined masters, the full PT Workbook PDF and both combined `.md`. There is no Cheat Sheet PDF, so none was made. Each file was uploaded beside its original with "(rebuilt 13 Dec 2026)" in the name: the Drive connector can't overwrite a file it didn't make, so **Karl swaps them in** and then deletes the originals and the Part 7 "(updated 18 Nov 2026)" copies, which the rebuild supersedes. Tooling and method: `tools/workbook-masters/README.md`.
+
+Covered: items 2, 3, 5 to 10, 12 to 19, 21 to 25, 27 to 31, plus the title rename (item 9). Items 1 and 4 needed nothing (the masters were already clean). Item 26's masters wait for its portal build.
 
 ## Progress notes (17 to 18 Nov 2026)
 
@@ -39,7 +45,7 @@ The single list of changes to the PT Workbook and the PT portal. Every workbook 
 
 Untouched sections keep the master's own wording; changed sections use the new portal wording in the master's style. The document title line ("Fitaz Gym Personal Trainer Onboarding") is left for the whole-workbook rename (item 9). Tooling: `tools/workbook-masters/`. **Combined masters, PDFs and `.md`: deferred (Karl, 18 Nov 2026).** Karl will replace each part's section in both combined masters and regenerate the full PDFs and `.md` once every part of the workbook has been through his amendment pass, not part by part.
 
-**Masters:** the Drive connector can open the .docx masters but can't edit them, so the per-part sources, combined masters, PDFs and .md still need these changes made by hand. The portal text in `part7.ts` is the version to copy from.
+**Masters:** superseded by the 13 Dec 2026 rebuild below.
 
 **Social Saturday (Karl, 17 Nov 2026), item 10.8:** the invite example uses Social Saturday, not First Friday. It's a free session for everyone, built to be inclusive, and the member can bring someone along so they feel more comfortable. Applied to the 2-week invite and the 2-2-2 bullet on 17 Nov, ahead of the rest of item 10.
 
@@ -101,7 +107,7 @@ Items 20 to 27 came in from the Kinetic Hustl project list on 13 Dec 2026 (PR #8
 
 ### 2. Avatar is a writing tool, not the whole business (logged 1 Nov 2026)
 
-**Status:** Portal: done 18 Nov 2026 (Part 6 portal pass, item 29). Masters: rebuild.
+**Status:** Portal: done 18 Nov 2026 (Part 6 portal pass, item 29). Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 6 Finding Clients, "Building your client avatar", intro text. PT portal and masters.
 
@@ -115,7 +121,7 @@ Adjust to fit the surrounding text.
 
 ### 3. Client Journey Tracker: copy link (logged 1 Nov 2026)
 
-**Status:** Portal: superseded 18 Nov 2026, the tracker link now points to My numbers (item 29). Masters: rebuild from the portal text, so the masters take the My numbers link too.
+**Status:** Portal: superseded 18 Nov 2026, the tracker link now points to My numbers (item 29). Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 6 Finding Clients, "Tracking marketing performance", the "Client Journey Tracker" link. PT portal, plus anywhere else the tracker is linked (masters, PDFs).
 
@@ -132,9 +138,9 @@ Adjust to fit the surrounding text.
 
 ### 4. "Fitaz" always reads "Fitaz Gym" (logged 15 Nov 2026)
 
-**Status:** Portal: done 2 Dec 2026. Masters: rebuild.
+**Status:** Portal: done 2 Dec 2026. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
-**Portal DONE 2 Dec 2026.** The last two bare mentions fixed: Part 5 ("the Fitaz Gym waiver's health questions") and Part 9 ("the Fitaz Gym Business Health Tracker"; the Drive file is "Part 9 - Business Health Tracker", so no file name is affected). "FitazFK" in Part 1 is left as is: it is the business's former name, not a short form. **Masters: still to check** at the January rebuild.
+**Portal DONE 2 Dec 2026.** The last two bare mentions fixed: Part 5 ("the Fitaz Gym waiver's health questions") and Part 9 ("the Fitaz Gym Business Health Tracker"; the Drive file is "Part 9 - Business Health Tracker", so no file name is affected). "FitazFK" in Part 1 is left as is: it is the business's former name, not a short form. **Masters: checked 13 Dec 2026**, no bare "Fitaz" in any master.
 
 **Where:** The whole workbook: PT portal, per-part sources, both combined masters, PDFs and .md.
 
@@ -144,7 +150,7 @@ Adjust to fit the surrounding text.
 
 ### 5. Cold call example: new cold-lead system (logged 15 Nov 2026)
 
-**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuild.
+**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 7 Making Sales, "Phone approach: first contact", the cold call example and its intro. PT portal and masters.
 
@@ -167,7 +173,7 @@ Adjust to fit the surrounding text.
 
 ### 6. Text approach: new cold-lead system and an opt-out line (logged 15 Nov 2026)
 
-**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuild.
+**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 7 Making Sales, "Text approach: first contact", the cold text example and intro. Check the warm and referral texts too. PT portal and masters.
 
@@ -186,7 +192,7 @@ Adjust to fit the surrounding text.
 
 ### 7. "The gym-provided lead process" is out of date (logged 15 Nov 2026, updated same day)
 
-**Status:** Portal: done 18 Nov 2026 (Batch 1b), allocation email wording fixed with the third lead source (migration `0020`). Masters: rebuild.
+**Status:** Portal: done 18 Nov 2026 (Batch 1b), allocation email wording fixed with the third lead source (migration `0020`). Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 7 Making Sales, "The gym-provided lead process": the intro, the bullet list, the allocation-tab sample table, and the activity "Where will you keep your own simple list of who you've contacted and where each one's at?". PT portal and masters.
 
@@ -213,7 +219,7 @@ The activity question no longer fits either. Each PT's own list already lives in
 
 ### 8. PT portal build: PTs can't add their own leads (logged 15 Nov 2026, updated same day)
 
-**Status:** Portal: built 18 Nov 2026, migration `0021` applied and live. Masters: rebuild.
+**Status:** Portal: built 18 Nov 2026, migration `0021` applied and live. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** The PT portal app itself (pt-management), not the workbook text.
 
@@ -239,9 +245,9 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 9. Rename "PT Onboarding" to "PT Workbook" (logged 15 Nov 2026, updated same day)
 
-**Status:** Portal: done 2 Dec 2026. Masters: rebuild, including the document title line ("Fitaz Gym Personal Trainer Onboarding") and item 27's wording.
+**Status:** Portal: done 2 Dec 2026. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
-**Portal DONE 2 Dec 2026** for everything visible: nav, workbook header and overview were renamed 18 Nov; the last label (the parts menu's screen-reader label, "Onboarding parts") now reads "Workbook parts". Browser tab titles are each part's own title, so nothing to rename there. Link paths stay `/onboarding/` (no redirect built, which the decision below allows). **Masters: the document title line** ("Fitaz Gym Personal Trainer Onboarding") **is still to do** at the January rebuild.
+**Portal DONE 2 Dec 2026** for everything visible: nav, workbook header and overview were renamed 18 Nov; the last label (the parts menu's screen-reader label, "Onboarding parts") now reads "Workbook parts". Browser tab titles are each part's own title, so nothing to rename there. Link paths stay `/onboarding/` (no redirect built, which the decision below allows). **Masters: the document title line now reads "Fitaz Gym Personal Trainer Workbook"** in every part (rebuilt 13 Dec 2026). The journey step called Onboarding keeps its name.
 
 **Where:** Every visible title and label: PT portal headings, buttons, navigation and page titles, plus the titles inside the workbook documents. PT portal and masters.
 
@@ -260,7 +266,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 10. The 2-2-2 rule: portal tracking, permission and opt-outs (logged 15 Nov 2026, updated same day)
 
-**Status:** Portal: done 18 Nov 2026 (Batch 1b, then updated once item 11 was built). Masters: rebuild.
+**Status:** Portal: done 18 Nov 2026 (Batch 1b, then updated once item 11 was built). Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 7 Making Sales, "The 2-2-2 rule for leads who don't convert": the intro, the three touches, the example messages, and the activity "Where will you track your 2-2-2 follow-ups so none slip through?". PT portal and masters.
 
@@ -325,7 +331,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 12. Part 7: one page showing how leads flow through the portal (logged 15 Nov 2026)
 
-**Status:** Portal: built 18 Nov 2026. Masters: rebuild.
+**Status:** Portal: built 18 Nov 2026. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 7 Making Sales, a new short page at the start of the part. PT portal and masters.
 
@@ -339,7 +345,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 13. "Creating certainty: emotional and logical" needs a rewrite (logged 15 Nov 2026)
 
-**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuild.
+**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 7 Making Sales, "Creating certainty: emotional and logical": the intro, the comparison table and the activity. PT portal and masters.
 
@@ -364,7 +370,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 14. "The sales chat: 5-step framework" fixes (logged 15 Nov 2026)
 
-**Status:** Portal: done 17 Nov 2026 (Batch 1), names per 14.1. Masters: rebuild.
+**Status:** Portal: done 17 Nov 2026 (Batch 1), names per 14.1. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 7 Making Sales, "The sales chat: 5-step framework": the intro and the Taylor and Mel worked example across all five steps. PT portal and masters. Keep the Engage, Frame, Summarise, Plan, Recommend structure.
 
@@ -418,7 +424,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 15. "Explaining pricing with confidence" fixes (logged 15 Nov 2026)
 
-**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuild.
+**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 7 Making Sales, "Explaining pricing with confidence": Taylor's example line and the bullet list. PT portal and masters. (The em dash in "flinch [em dash] don't" is covered by item 1.)
 
@@ -429,7 +435,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 16. "Body language in the sales chat": add voice and drop mirroring (logged 15 Nov 2026, updated same day)
 
-**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuild.
+**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 7 Making Sales, "Body language in the sales chat": the heading, intro and activity. PT portal and masters. (The em dash in "None of this is manipulation [em dash] it's..." is covered by item 1.)
 
@@ -446,7 +452,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 17. "Handling hesitations" fixes (logged 15 Nov 2026)
 
-**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuild.
+**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 7 Making Sales, "Handling hesitations": the heading and intro. PT portal and masters. (The em dash in "not a rule [em dash] consistency beats..." is covered by item 1.)
 
@@ -457,7 +463,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 18. "Closing the conversation and post-chat reflection" fixes (logged 15 Nov 2026)
 
-**Status:** Portal: done 17 Nov 2026; reflection form built 18 Nov 2026 (migration `0023`, applied). Masters: rebuild.
+**Status:** Portal: done 17 Nov 2026; reflection form built 18 Nov 2026 (migration `0023`, applied). Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 7 Making Sales, "Closing the conversation and post-chat reflection": the intro and the activity. PT portal and masters.
 
@@ -481,7 +487,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 19. Visual pricing option, contributed by Dylan Heycox (logged 16 Nov 2026, written 2 Dec 2026)
 
-**Status:** Portal: done 2 Dec 2026 (PR #69). Masters: rebuild, using the full text in the Claude project doc `claude/part7-visual-pricing-item-19.md`.
+**Status:** Portal: done 2 Dec 2026 (PR #69). Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** Part 7 Making Sales, a new section straight after "Explaining pricing with confidence". PT portal (`part7.ts`) and masters.
 
@@ -491,7 +497,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 **Template link (Karl, 2 Dec 2026):** view-only, `https://canva.link/0yvcb61fuys728i` (anyone with the link can view). The template is a guide for PTs to look at, not a file to copy and edit, so the section tells them to build their own version. Never swap in an edit link. Canva template reworded to match on 2 Dec 2026: page 1 read-me is now view-and-build-your-own, the credit reads "Dylan Heycox, INTNT Performance", and page 9 says "Think hard before discounting" rather than "Never discount the rate".
 
-**Masters:** deferred to the January rebuild with everything else (Karl, 2 Dec 2026). Full text for the masters is in the Claude project doc `claude/part7-visual-pricing-item-19.md`.
+**Masters:** rebuilt 13 Dec 2026 with everything else. Full text for the masters is in the Claude project doc `claude/part7-visual-pricing-item-19.md`.
 
 **Change log line, once shipped:** "November 2026. Added the visual pricing option to Part 7, contributed by Dylan Heycox."
 
@@ -505,7 +511,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 21. Part 8, "Communicate regularly": swap the push-harder line in the check-in example (logged 21 Nov 2026)
 
-**Status:** Portal: done 13 Dec 2026, after checking the Part 8 master (it has the same "hit harder" line, "one useful tip" formula and no win-back opt-out, so items 21 to 23 were real faults, not condensation). The Jane example now ends "Anything you'd like to change up next week?" No other push-harder wording in Part 8's trainer text (the remaining "push" hits are push-ups, acquisition pushes and a manager note). Masters: rebuild.
+**Status:** Portal: done 13 Dec 2026, after checking the Part 8 master (it has the same "hit harder" line, "one useful tip" formula and no win-back opt-out, so items 21 to 23 were real faults, not condensation). The Jane example now ends "Anything you'd like to change up next week?" No other push-harder wording in Part 8's trainer text (the remaining "push" hits are push-ups, acquisition pushes and a manager note). Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** `part8.ts`, the Jane check-in example (currently line 40). PT portal and masters.
 
@@ -515,7 +521,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 22. Part 8, "Communicate regularly": the client's own idea, plus a check-in menu (logged 21 Nov 2026)
 
-**Status:** Portal: done 13 Dec 2026, applied with item 21. Formula changed to "plays back their thing", where their thing comes from and the check-in menu added, activity prompt reworded (key `weekly-checkin-draft` kept). "A recurring reminder in Trainerize" became "in your coaching app", because PTs choose their own tools. Masters: rebuild.
+**Status:** Portal: done 13 Dec 2026, applied with item 21. Formula changed to "plays back their thing", where their thing comes from and the check-in menu added, activity prompt reworded (key `weekly-checkin-draft` kept). "A recurring reminder in Trainerize" became "in your coaching app", because PTs choose their own tools. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** `part8.ts`, "Communicate regularly": the formula line, the space under the Jane example, and the activity. PT portal and masters. Do this alongside item 21. If the activity prompt changes, keep its key.
 
@@ -533,7 +539,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 23. Part 8, "Win-back: re-engaging lapsed clients": add an opt-out to the Jane example (logged 22 Nov 2026)
 
-**Status:** Portal: done 13 Dec 2026. Soft opt-out added to the Jane example, plus the note on honouring opt-outs and opening with a personal detail. Masters: rebuild.
+**Status:** Portal: done 13 Dec 2026. Soft opt-out added to the Jane example, plus the note on honouring opt-outs and opening with a personal detail. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** `part8.ts`, the win-back example to Jane (currently line 160) and the section intro. PT portal and masters.
 
@@ -546,7 +552,7 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 24. Part 9, "The four types of work": define power hours, time-block and set-outcome (logged 12 Dec 2026)
 
-**Status:** Portal: done 13 Dec 2026. Two paragraphs before the activity define power hours (with the early-afternoon dip line), time-block and set-outcome. Key `power-hours` kept. Masters: rebuild.
+**Status:** Portal: done 13 Dec 2026. Two paragraphs before the activity define power hours (with the early-afternoon dip line), time-block and set-outcome. Key `power-hours` kept. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** `part9.ts`, the text above the `power-hours` activity (currently line 39). PT portal and masters. Keep the activity key.
 
@@ -562,7 +568,7 @@ Optional: a line noting that most people have a natural dip in alertness in the 
 
 ### 25. Part 9, "Outsourcing: when and what": add AI as an option (logged 12 Dec 2026)
 
-**Status:** Portal: done 13 Dec 2026, the suggested paragraph as written. Masters: rebuild.
+**Status:** Portal: done 13 Dec 2026, the suggested paragraph as written. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** `part9.ts`, "Outsourcing: when and what", after the list of usual first candidates. PT portal and masters.
 
@@ -576,7 +582,7 @@ Optional: a line noting that most people have a natural dip in alertness in the 
 
 ### 27. Part 10, "Review and ongoing development": works for new and existing PTs (logged 13 Dec 2026)
 
-**Status:** Portal: done 13 Dec 2026. Opening line, "long after the last page of this workbook" and the first activity prompt reworded (key `biggest-learning` kept). Point 4: the section's manager note now says "when they finish the workbook" rather than "at the end of the 12 weeks" and "the workbook ended" rather than "the onboarding ended". Then, at Karl's request the same day, the two new-starter references were reworded for existing PTs too: the shadowing goal is now "If you're new: aim for 4 hours... across your first 12 weeks", with a line suggesting existing PTs still book shadowing with a trainer whose style differs or who works with the clients they want more of, and its manager note says "new PTs" and adds a line for existing PTs. The development-plan manager note now says the four 1:1 hours for a new PT, or a fortnightly development session for an existing PT. Masters: rebuild.
+**Status:** Portal: done 13 Dec 2026. Opening line, "long after the last page of this workbook" and the first activity prompt reworded (key `biggest-learning` kept). Point 4: the section's manager note now says "when they finish the workbook" rather than "at the end of the 12 weeks" and "the workbook ended" rather than "the onboarding ended". Then, at Karl's request the same day, the two new-starter references were reworded for existing PTs too: the shadowing goal is now "If you're new: aim for 4 hours... across your first 12 weeks", with a line suggesting existing PTs still book shadowing with a trainer whose style differs or who works with the clients they want more of, and its manager note says "new PTs" and adds a line for existing PTs. The development-plan manager note now says the four 1:1 hours for a new PT, or a fortnightly development session for an existing PT. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** `part10.ts`, the opening paragraphs (currently lines 114 and 115) and the first activity (line 121). PT portal and masters. Do this alongside item 9's masters title change. Keep the activity key.
 
@@ -592,7 +598,7 @@ Optional: a line noting that most people have a natural dip in alertness in the 
 
 ### 28. PT metrics tab, "My numbers" (built 18 Nov 2026, Karl asked)
 
-**Status:** Portal: done 18 Nov 2026. Masters: rebuild (picks up the Part 6 My numbers line).
+**Status:** Portal: done 18 Nov 2026. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** the PT portal, plus Part 6 "Tracking marketing performance".
 
@@ -603,7 +609,7 @@ Optional: a line noting that most people have a natural dip in alertness in the 
 
 ### 29. Part 6 portal pass (18 Nov 2026, Karl asked once My numbers was confirmed)
 
-**Status:** Portal: done 18 Nov 2026. Masters: rebuild.
+**Status:** Portal: done 18 Nov 2026. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** `src/lib/onboarding/parts/part6.ts`. Portal only; the Part 6 masters pick these up in Karl's Part 6 pass.
 
@@ -616,7 +622,7 @@ Optional: a line noting that most people have a natural dip in alertness in the 
 
 ### 30. Part 10, "Review and ongoing development": revisit Part 1's seven expectations (logged 13 Dec 2026)
 
-**Status:** Portal: done 13 Dec 2026. Part 10's "Review and ongoing development" now lists Part 1's seven expectations and asks for a one-to-five self-rating and the lowest two, with a new activity `expectations-self-rating` (added to `activity-keys.json`, placed first). The manager note opens the wrap-up conversation on it, and Part 1's manager note now names the section. Masters: rebuild.
+**Status:** Portal: done 13 Dec 2026. Part 10's "Review and ongoing development" now lists Part 1's seven expectations and asks for a one-to-five self-rating and the lowest two, with a new activity `expectations-self-rating` (added to `activity-keys.json`, placed first). The manager note opens the wrap-up conversation on it, and Part 1's manager note now names the section. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** `part1.ts` "Expectations over the next 12 weeks" and its manager note, plus `part10.ts` "Review and ongoing development". PT portal and masters.
 
@@ -628,7 +634,7 @@ Optional: a line noting that most people have a natural dip in alertness in the 
 
 ### 31. Two one-off sweeps across all 10 parts (logged 13 Dec 2026)
 
-**Status:** Portal: done 13 Dec 2026. Masters: rebuild.
+**Status:** Portal: done 13 Dec 2026. Masters: rebuilt 13 Dec 2026; the new files sit beside the originals on Drive for Karl to swap in.
 
 **Result, sweep 2 (cross-references):** every "Part N" reference in all 10 parts checked against its target; all hold once item 30 was built. **Result, sweep 1 (rules that aren't):** three fixes. Part 7's booking checklist said "your 24-hour cancellation policy" in body prose, which reads as the gym's policy; now "your cancellation policy" (Taylor's own scripts keep 24 hours, attributed). Part 8's review manager note called a freebie-for-review "off-brand"; now it just cites Google's review policy, which is the real rule. Part 8's referral manager note said value-add keeps the reward "on brand"; now "about the coaching". Checked and left: insurance and ABN as non-negotiable (gym conditions, and ABN is on the pre-start checklist), CPR and First Aid renewal (contract requirement, not a commercial term), consent before hands-on cueing (a genuine professional rule), "twice a week" (already framed as a recommended default).
 
