@@ -110,6 +110,7 @@ that said "applied" about a migration nobody had run.
 | `0027_owner_role.sql` | `owner` added to `app_role`; `is_manager()` accepts manager or owner (compared as `role::text` so it runs in one transaction); `trainer_role_needs_trainer_id` lets an owner have no trainer link; `trainer-documents` bucket now enforces 10 MB and PDF/JPG/PNG itself, since files go straight from the browser. | Applied 8 Dec 2026 via the Supabase MCP. Verified: every 0027 audit row PRESENT. Daniel and Georgio moved from manager to owner the same day; checked as Daniel inside a rolled-back block that `is_manager()` is true and all trainers are visible. |
 | `0028_compliance_checklist.sql` | `document_types.required_for` (nobody / pts / everyone); `cpr_first_aid` renamed to `cpr` (keeping its id and documents) and a new `first_aid` type; contract required for PTs, qualification, First Aid, CPR and insurance for everyone; index on `trainer_documents.file_path` (one file can back several documents); `trainer_documents_update_own_pending` (a trainer fixes their own pending upload); `compliance_settings` (weekly missing-document emails, **off** by default) and `compliance_missing_reminders` (send log). | Applied 8 Dec 2026 via the Supabase MCP. Verified: every 0028 audit row PRESENT. Exercised as Dylan and as Daniel inside a rolled-back block: one file filed as two documents, trainer fixes own pending (1 row), self-verify refused, editing a verified doc 0 rows, owner verifies both halves. Henry's separate `First Aid.pdf` moved from CPR to First Aid on live; the two combined certificates (Dylan, Michael) stay as CPR, since their dates are the one-year ones, and need First Aid added with its own date. |
 | `0029_drive_copies.sql` | `trainer_documents.drive_file_id`, `drive_synced_at`, `drive_sync_error` (where a verified document's Google Drive copy went, or why it failed); partial index for the daily catch-up. | Applied 9 Dec 2026 via the Supabase MCP. Additive only. |
+| `0030_business_health.sql` | `business_health_weeks`, `business_health_months`, `business_health_targets` (item 26): each PT's private Business health log. Keyed on `auth.uid()`, one policy per table requiring the row to be yours **and** `my_role() = 'trainer'`; no `is_manager()` policy, so the PT Manager and owners read nothing. | **Not applied yet.** Apply before the item 26 PR merges. Run on a throwaway database first: owner reads and writes, another trainer, the manager (even after relinking their profile to the PT's trainer row), the owner and anon all see 0 rows; delete-all leaves 0. |
 
 **The drift is closed and the hardening is deployed.** `0006` had never been
 applied despite this doc claiming it was, which left `/admin/compliance` and
@@ -135,7 +136,7 @@ have failed on a fresh setup. GymMaster keeps `0007/0008` untouched. `0010`, `00
 and `0012` are the trainer self-profile work; `0013` and `0014` are the staff
 development pathway, and `0015` is `contract_document_type`, merged via
 PR #27. `0016` is `stamp_first_contacted` and `0017` is `setup_checklist`.
-Anything new starts at **0030**.
+Anything new starts at **0031**.
 
 **Work out the next number from disk and from every branch, not from this
 line.** It said "starts at 0016" for a month after `0016` was taken, and a
@@ -830,6 +831,14 @@ masters are rebuilt in Drive; the combined masters wait for Karl's full pass.
   reflections, with no team comparisons. The PT Manager's Metrics page has a
   Trainer filter showing exactly what each trainer sees. Part 6's tracking
   section points to it (its masters still need the line).
+- **Business health (item 26, Dec 2026):** trainers have a **Business health**
+  tab (`/admin/business-health`): Part 9's Business Health Tracker sheet as a
+  weekly log, monthly log and dashboard against their own targets. Leads
+  contacted, consults booked and sign-ons come from their leads; the rest they
+  enter. **Private to each PT, enforced by RLS (`0030`):** no manager view, no
+  Trainer filter, no admin screen. Never read these tables with the service
+  role. CSV export and delete-everything for PTs who leave. Part 9's "Tracking
+  your business health" links to it.
 - **Part 6 portal pass (PR #55):** "Tracking marketing performance" links to
   each trainer's My numbers instead of the Client Journey Tracker, and says it
   covers steps 1 to 7 of the journey map. All 27 em dashes rewritten (item 1),
