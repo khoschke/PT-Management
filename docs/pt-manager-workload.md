@@ -269,13 +269,131 @@ The hours and the output belong side by side.
 - **Three member lifecycle emails**, live in GymMaster since 1 September 2026
 - **Staff Development Pathway** policy and scope
 
+## Measured: the first logged week, 7 to 13 December 2026
+
+The first week in which every component was captured as it happened. Twenty
+entries, logged through conversation and written to the capture calendar.
+
+| Day | Logged | Entries |
+|---|---|---|
+| Mon 7 Dec | 2 h 29 m | FGT 50, standup 30, Georgio call 9, portal 60 |
+| Tue 8 Dec | 3 h 05 m | FGT 50, uploads 30, portal 90, leads block 15 |
+| Wed 9 Dec | 2 h 30 m | uploads 25, Julie 5, filing system 120 |
+| Thu 10 Dec | 1 h 36 m | emails 60, Georgio call 6, desk 15, desk 5, lead form 10 |
+| Fri 11 Dec | 0 | confirmed zero, not a gap |
+| Sat 12 Dec | 1 h 24 m | Part 9 audit 84 |
+| Sun 13 Dec | 3 h 00 m | session prep 30, Part 10 60, amendment threads 90 |
+| **Total** | **14 h 04 m** | |
+
+By component:
+
+| Component | Total | Share |
+|---|---|---|
+| Fixed | 2 h 55 m | 21% |
+| Variable | 2 h 45 m | 20% |
+| Capital | 6 h 24 m | 45% |
+| Mixed, unsplit | 2 h 00 m | 14% |
+
+**14 h 04 m against five contracted hours. A ratio of 2.8, in a week with no
+crisis in it and one day of nothing.**
+
+### What this week is, and is not
+
+**It is one week, measured.** It is not a sample, an average, or a basis for
+annualising. Karl's own note, and it belongs here rather than in a footnote:
+previous weeks would have varied considerably and cannot now be reconstructed.
+Anyone multiplying 14 hours by 52 is doing something this document does not
+support.
+
+**What it does establish** is that the variable components exist, are
+substantial, and were impossible to estimate from memory. That was the open
+question in September and it is now closed.
+
+### Findings that only a logged week could produce
+
+**Five of the eight variable categories appeared in seven days.** V1 lead work
+outside the scheduled block, V2 trainer support, V4 compliance records, V6 owner
+liaison, V8 counter cover. V3 recruitment, V5 member support and V7 rent
+oversight did not appear, which does not mean they are not real.
+
+**Six entries were 15 minutes or shorter, totalling 50 minutes.** A nine-minute
+call, two five-minute items, a six-minute call, a ten-minute check, a
+fifteen-minute desk cover. That is 6% of the week arriving in pieces too small
+to recall at the end of it, and it is the single clearest argument for logging
+over estimating.
+
+**Four owner-initiated contacts from Georgio in four days**, all short, none
+inside the contracted hours: a 9-minute call, a reply to the Michael thread, a
+6-minute call, and a message about the lead form that Karl then tested.
+
+**Counter cover is conditional, not random.** V8 requires two conditions: the
+desk unstaffed AND Karl on site. Friday 11 December was a stated unstaffed day
+and produced nothing, because Karl was not in. Thursday produced two incidents
+in twenty minutes. A forecast of a Friday spike was made and was wrong, and the
+reason is why.
+
+**Three hours fell on a Sunday.** Clause 4.2 of the letter of engagement sets
+working hours as Monday to Saturday, so that work sat outside the contracted
+days entirely. Karl's own description of starting it: "I couldn't help myself."
+
+### The development session costs double its invite
+
+First logged prep: 30 minutes, on Sunday 13 December, for a 30-minute session.
+This corroborates the September recollection of about 30 minutes against a
+45-minute calendar block.
+
+**So each development session costs about 60 minutes, not 30.** Any F3 figure
+read off the calendar invite understates it by half. Against a contracted KPI of
+one technical session per quarter, the block ran fortnightly at roughly double
+the visible cost.
+
+### Lead-in data point 1
+
+Monday 7 December, portal session 19:30 to 20:30, containing exactly one commit
+at 20:02.
+
+| | |
+|---|---|
+| Session start to first commit | 32 min |
+| First to last commit, the span method's measure | 0 min |
+| Actual | 60 min |
+
+One observation, not a median. But it is direct evidence of how far the 60.7
+hour floor undercounts: that session scored zero under the span method and took
+an hour. Fourteen of the 53 historical sessions were single-commit sessions
+scored the same way.
+
+### The mixed bucket
+
+One block of 2 hours on 9 December could not be split. Karl: "It is too
+difficult to determine how much time I spent on the back-end system itself."
+Portal changes, file uploads, drafting emails and chasing missing documents, all
+interleaved.
+
+It is counted as its own line rather than forced into C or V, because either
+default biases a headline figure: into C it understates the steady state and
+Karl is underpaid, into V it overstates the ongoing ask and costs credibility.
+
+**The unsplittability is itself a finding.** Karl operates a system he is
+simultaneously building, and in practice those are one task. It also explains
+why the role has no natural ceiling: using the filing system is how he finds the
+next thing it should do.
+
+Rules settled during the week:
+
+- Building the portal is C1. Using it is whichever V duty it serves.
+- Mix freely within a bucket. Flag it only when a block crosses between build
+  and operate.
+- Decide which a session is before starting it. Reconstructing afterwards does
+  not work.
+
 ## Gaps, named as gaps
 
 | Gap | Status | What would close it |
 |---|---|---|
-| All variable components (V1 to V8) | **Unmeasured** | The capture method below |
-| Session lead-in before the first commit | **Unknown** | Prospective measurement, below |
-| Time inside Claude Project threads | **Unreachable** | Log it on the capital calendar |
+| Variable components | **One week measured**, 7 to 13 Dec 2026. V3, V5 and V7 not yet observed | More logged weeks |
+| Session lead-in before the first commit | **One observation**, 32 min on 7 Dec 2026 | Four more, then take the median |
+| Time inside Claude Project threads | **Unreachable retrospectively.** Workbook parts 1 to 8 were built there | Ask that thread for MESSAGE TIMESTAMPS, never for its estimate of hours, then apply the span method |
 | Gym floor, phone and in-person work | **Unreachable** | Log it as it happens |
 | Displaced client revenue | **One confirmed instance** | Below |
 
@@ -365,8 +483,12 @@ recurrence, because the January block has not been agreed. Its prep is not
 pre-blocked, deliberately: prep gets logged after it happens, with its real
 duration, which is the rule the 45-minute planning block broke.
 
-Variable components start accruing from this date. Nothing before 6 December
-2026 is captured for V1 to V8.
+Variable components accrue from this date. Nothing before 6 December 2026 is
+captured for V1 to V8.
+
+**First full week logged: 7 to 13 December 2026, 14 h 04 m.** See the measured
+week section above. Logging is done by conversation rather than by Karl writing
+to the calendar directly, which is what made it stick.
 
 ### Why it took ten weeks to start
 
