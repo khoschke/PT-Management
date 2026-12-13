@@ -425,6 +425,113 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 **Change log line, once shipped:** "November 2026. Added the visual pricing option to Part 7, contributed by Dylan Heycox."
 
+## Merged in from the Claude project list (13 Dec 2026)
+
+Karl's Parts 8 to 10 pass was logged in a second list, the Claude project doc `claude/workbook-amendments.md`, which drifted from this one. On 13 Dec 2026 Karl made **this file the single source of truth**. Items 1 to 18 were the same in both lists, so they're not repeated. The project list's items 19 to 26 come in below as items 20 to 27 (this file's item 19 is already Dylan's visual pricing). The project doc now just points here.
+
+These items were raised from the portal text and screenshots, not the masters. Before applying any of them, read the matching passage in the Part 8, 9 or 10 master, per CLAUDE.md, "Check the document before flagging a fault in it".
+
+### 20. PT portal build: top menu unusable on phones in portrait (logged 21 Nov 2026)
+
+**Built.** `src/app/admin/(dashboard)/components/DashboardNav.tsx` now moves the links, name and sign out behind a menu button on narrow screens. **Still to do:** Karl to check it on his phone in portrait across the dashboard, leads and workbook pages, then tick it off.
+
+**What it was:** on a phone held upright, the top bar didn't fit. The logo took most of the width, so "Account" showed as "ccou" beside the "TRAINER" badge and "Sign out", and Karl had to turn his phone sideways to use the menu.
+
+### 21. Part 8, "Communicate regularly": swap the push-harder line in the check-in example (logged 21 Nov 2026)
+
+**Where:** `part8.ts`, the Jane check-in example (currently line 40). PT portal and masters.
+
+**What:** the example ends with "Anything you want to hit harder next week?" That's push-harder framing, which clashes with the workbook's focus on making healthy behaviours easier to sustain, and PTs will copy the example word for word.
+
+**Fix:** replace the last line with an open question that invites input without implying more effort, e.g. "Anything you'd like to change up next week?" Check the rest of Part 8 for similar "harder" or "push" wording while in there.
+
+### 22. Part 8, "Communicate regularly": the client's own idea, plus a check-in menu (logged 21 Nov 2026)
+
+**Where:** `part8.ts`, "Communicate regularly": the formula line, the space under the Jane example, and the activity. PT portal and masters. Do this alongside item 21. If the activity prompt changes, keep its key.
+
+**What:** the formula says a good check-in "celebrates a win, gives one useful tip, and opens the door". "One useful tip" is the PT's idea, handed to the client as homework. A plan the client came up with themselves is far more likely to stick. New PTs also have nothing to draw on beyond the one example, so check-ins become "How's your week going?" or get skipped.
+
+**Fix:**
+1. **Change the formula** to: celebrate a win, play back their thing, open the door. "Their thing" is an idea or plan the client came up with in session, or something personal they mentioned.
+2. **Say where "their thing" comes from:** near the end of a session, ask something like "What's one thing that would make [their tricky habit] easier this week?" and let them answer. If they're stuck, offer two options and let them choose. The check-in then plays it back, e.g. "Keen to hear how the shoes-by-the-door idea goes for Sunday's walk."
+3. **Add the check-in menu** under the Jane example. Pick one or two from each line, not all of them, so it never reads like a form:
+   - **A win you noticed:** a technique improvement, consistency, something they did outside sessions, or how they handled a tough week.
+   - **Their thing:** play back their idea or plan from the session, or follow up on something personal they mentioned (a work deadline, a kid's footy final).
+   - **An open door:** "Anything I should know before Tuesday?", "How's the body feeling?", "What's coming up this week that might get in the way?" or "Anything you'd like to change up?"
+4. **Two practical notes:** keep it to three or four lines, and send it on the same day each week so clients come to expect it (a recurring reminder in Trainerize helps).
+5. **Activity wording:** "Draft a check-in for one of your current clients using the menu."
+
+### 23. Part 8, "Win-back: re-engaging lapsed clients": add an opt-out to the Jane example (logged 22 Nov 2026)
+
+**Where:** `part8.ts`, the win-back example to Jane (currently line 160) and the section intro. PT portal and masters.
+
+**What:** the example offers a free catch-up ("the first catch-up's on me"), which promotes a service, so it's a commercial message under the Spam Act 2003 and needs a way to opt out. A win-back months later is effectively a fresh first contact, the same as the 2-month reconnect in item 10. The example has no opt-out, and the section doesn't mention one.
+
+**Fix:**
+1. Add a soft opt-out to the end of the example, e.g. "And if you'd rather I didn't check in, just let me know. No hard feelings at all." In a personal message to a former client this reads warmer than "Reply STOP to opt out" while still giving a clear way out.
+2. Add a short note: a win-back offer promotes your service, so include a way to opt out, and honour any opt-out straight away. Never contact that person again about training unless they reach out first.
+3. Optional: suggest opening with a specific personal detail so the message doesn't read like a mass text.
+
+### 24. Part 9, "The four types of work": define power hours, time-block and set-outcome (logged 12 Dec 2026)
+
+**Where:** `part9.ts`, the text above the `power-hours` activity (currently line 39). PT portal and masters. Keep the activity key.
+
+**What:** the activity uses three terms the section never defines: "power hours", "time-block worker" and "set-outcome worker".
+
+**Fix:** add a short paragraph before the activity. Suggested wording:
+
+> "Your power hours are the times of day when you think most clearly and get your best work done. Save them for work that needs your full attention, such as programming, content and anything on the business, and use your lower-energy times for simpler tasks.
+>
+> People also tend to work in one of two ways. A time-block worker gives a task a set amount of time, then moves on when the time's up, finished or not. A set-outcome worker picks a result and keeps going until it's done. Neither is better. Knowing which suits you helps you plan a week you'll actually stick to."
+
+Optional: a line noting that most people have a natural dip in alertness in the early afternoon, so it's worth planning lighter tasks for that window.
+
+### 25. Part 9, "Outsourcing: when and what": add AI as an option (logged 12 Dec 2026)
+
+**Where:** `part9.ts`, "Outsourcing: when and what", after the list of usual first candidates. PT portal and masters.
+
+**What:** the section only lists people to hand tasks to (a VA, someone for social media, a bookkeeper or BAS agent). Setting up AI tools to suit the business is often a cheaper first step.
+
+**Decision (Karl, 12 Dec 2026):** keep it very basic. AI for a PT's business could easily become a part of its own, so this is a short mention only.
+
+**Fix:** add a short paragraph. Suggested wording:
+
+> "Not every hand-off needs a person. AI tools can take a share of the load too, such as drafting captions in your voice, planning a month of content, turning session notes into tidy check-in messages, or writing first drafts of emails and admin. Set them up with your business details and the way you write, and treat what they produce as a first draft to check. Keep clients' personal and health information out of any AI tool unless you're sure it's stored securely."
+
+### 26. PT portal build: a private Business Health dashboard for each PT (logged 12 Dec 2026)
+
+**Where:** the PT portal, plus `part9.ts`, "Tracking your business health" (the paragraph at line 96 and the Business Health Tracker link). PT portal and masters.
+
+**What:** the Business Health Tracker is a Google Sheet with weekly and monthly logs and a dashboard. Karl wants it rebuilt as an interactive dashboard in the portal, the way the metrics sheet became **My numbers**, optional for each PT. Unlike My numbers and My Development, which the PT Manager can see (the Trainer filter on Metrics), this covers a PT's own business and finances, so it stays separate from them.
+
+**Decisions (Karl, 12 Dec 2026):**
+- Build it as a portal dashboard, optional for each PT.
+- **Fully private, with no sharing switch.** Only the PT can ever see their own dashboard. The PT Manager has no access, not even by request through the portal. If a PT wants to share something, they show it from their own login on their own device. Safer for both parties.
+
+**Fix:**
+1. **Rebuild the sheet as a dashboard:** weekly (leads contacted, booked consults, consults reaching a sales chat, sign-ons, paid sessions delivered, active paying clients, recurring revenue, sessions per client), monthly (churn, average length of stay, referrals) and a view against the section's targets.
+2. **Fill in what the portal already knows:** leads contacted, consults booked and sign-ons come straight from the PT's own leads, including own leads (item 8). Sessions, clients and revenue are entered by the PT.
+3. **Private to the PT only:** no manager view, no sharing setting, no admin screen that shows it, and not included in the Metrics Trainer filter. Say it plainly and honestly on the page, e.g. "Only you can see this in the portal. The PT Manager can't. Like any app, the system administrator has technical access to the database, but your dashboard is never viewed."
+4. **Enforce it in the database, not just the screen:** RLS so only the owning PT can read or write the rows. Manager and admin accounts are blocked at the database level. Add the assertion to `supabase/reconcile/01_audit_live_schema.sql`.
+5. **When a PT leaves:** let them export their data, then delete it.
+6. **Update Part 9:** point the link at the dashboard, describe it accurately, and say it's private to each PT. The figure rule applies to any example targets shown.
+
+**Note:** Karl's own Kinetic Hustl dashboard (calendar, portal and Xero) could start from this rather than being built separately.
+
+### 27. Part 10, "Review and ongoing development": works for new and existing PTs (logged 13 Dec 2026)
+
+**Where:** `part10.ts`, the opening paragraphs (currently lines 114 and 115) and the first activity (line 121). PT portal and masters. Do this alongside item 9's masters title change. Keep the activity key.
+
+**What:** the section assumes a new starter: "Twelve weeks ago you walked in with a qualification and a lot of questions", "long after the onboarding is done", and "over these 12 weeks". Existing PTs work through the workbook too (it's optional for them, and used in the fortnightly development sessions).
+
+**Decision (Karl, 13 Dec 2026):** reword so it works for a new PT and an existing one. Keep the depth and the rest of the section.
+
+**Fix:**
+1. Opening line, suggested: "Whether you started this workbook with a brand new qualification or years on the floor, you've covered serious ground: who you are as a coach, how to set up and run the business, how to find clients and keep them, how to sell without feeling like a salesperson, and how to look after yourself while you do it."
+2. Replace "long after the onboarding is done" with "long after the last page of this workbook".
+3. First activity: "What's the biggest thing you've learned about yourself as a coach while working through this workbook?"
+4. Check the rest of Part 10 for other "12 weeks" or "onboarding" references.
+
 ## Done
 
 (nothing yet)
