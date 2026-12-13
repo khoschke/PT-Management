@@ -282,19 +282,19 @@ entries, logged through conversation and written to the capture calendar.
 | Thu 10 Dec | 1 h 36 m | emails 60, Georgio call 6, desk 15, desk 5, lead form 10 |
 | Fri 11 Dec | 0 | confirmed zero, not a gap |
 | Sat 12 Dec | 1 h 24 m | Part 9 audit 84 |
-| Sun 13 Dec | 3 h 00 m | session prep 30, Part 10 60, amendment threads 90 |
-| **Total** | **14 h 04 m** | |
+| Sun 13 Dec | 3 h 49 m | session prep 30, Part 10 60, amendment threads 90, apply amendments 49 |
+| **Total** | **14 h 53 m** | |
 
 By component:
 
 | Component | Total | Share |
 |---|---|---|
-| Fixed | 2 h 55 m | 21% |
-| Variable | 2 h 45 m | 20% |
-| Capital | 6 h 24 m | 45% |
-| Mixed, unsplit | 2 h 00 m | 14% |
+| Fixed | 2 h 55 m | 20% |
+| Variable | 2 h 45 m | 18% |
+| Capital | 7 h 13 m | 49% |
+| Mixed, unsplit | 2 h 00 m | 13% |
 
-**14 h 04 m against five contracted hours. A ratio of 2.8, in a week with no
+**14 h 53 m against five contracted hours. A ratio of 3.0, in a week with no
 crisis in it and one day of nothing.**
 
 ### What this week is, and is not
@@ -302,7 +302,7 @@ crisis in it and one day of nothing.**
 **It is one week, measured.** It is not a sample, an average, or a basis for
 annualising. Karl's own note, and it belongs here rather than in a footnote:
 previous weeks would have varied considerably and cannot now be reconstructed.
-Anyone multiplying 14 hours by 52 is doing something this document does not
+Anyone multiplying this by 52 is doing something this document does not
 support.
 
 **What it does establish** is that the variable components exist, are
@@ -332,7 +332,7 @@ and produced nothing, because Karl was not in. Thursday produced two incidents
 in twenty minutes. A forecast of a Friday spike was made and was wrong, and the
 reason is why.
 
-**Three hours fell on a Sunday.** Clause 4.2 of the letter of engagement sets
+**Three hours and 49 minutes fell on a Sunday.** Clause 4.2 of the letter of engagement sets
 working hours as Monday to Saturday, so that work sat outside the contracted
 days entirely. Karl's own description of starting it: "I couldn't help myself."
 
@@ -346,6 +346,23 @@ This corroborates the September recollection of about 30 minutes against a
 read off the calendar invite understates it by half. Against a contracted KPI of
 one technical session per quarter, the block ran fortnightly at roughly double
 the visible cost.
+
+### The evidence sets the figure, in both directions
+
+Two reported durations were overridden by evidence in the same week, in
+opposite directions, which is worth recording because it is what makes the
+total defensible.
+
+- **Saturday 12 December.** Reported 90 minutes for the Part 9 audit. Karl's own
+  live timestamps bracket the session at 84. Logged at 84, because 90 cannot fit
+  inside 84.
+- **Sunday 13 December.** Reported "about 30 minutes" for applying the
+  amendments. His commits span 49 minutes, and span excludes everything before
+  the first commit. Logged at 49, itself a floor.
+
+Neither correction was a judgement about Karl's honesty. The method has no
+preference for a larger or smaller number, which is precisely why the number it
+produces can be taken into a negotiation.
 
 ### Lead-in data point 1
 
@@ -486,7 +503,7 @@ duration, which is the rule the 45-minute planning block broke.
 Variable components accrue from this date. Nothing before 6 December 2026 is
 captured for V1 to V8.
 
-**First full week logged: 7 to 13 December 2026, 14 h 04 m.** See the measured
+**First full week logged: 7 to 13 December 2026, 14 h 53 m.** See the measured
 week section above. Logging is done by conversation rather than by Karl writing
 to the calendar directly, which is what made it stick.
 
