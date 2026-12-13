@@ -57,7 +57,7 @@ Items 20 to 27 came in from the Kinetic Hustl project list on 13 Dec 2026 (PR #8
 
 ### 26. PT portal build: a private Business Health dashboard for each PT (logged 12 Dec 2026)
 
-**Status:** Portal: open, not built. Masters: rebuild once Part 9's copy is updated.
+**Status:** Portal: built 13 Dec 2026, waiting on migration `0030` and the PR merge (move to Done once both are live). Masters: rebuild (Part 9's copy is updated in the portal).
 
 **Where:** the PT portal, plus `part9.ts`, "Tracking your business health" (the paragraph at line 96 and the Business Health Tracker link). PT portal and masters.
 
@@ -76,6 +76,16 @@ Items 20 to 27 came in from the Kinetic Hustl project list on 13 Dec 2026 (PR #8
 6. **Update Part 9:** point the link at the dashboard, describe it accurately, and say it's private to each PT. The figure rule applies to any example targets shown.
 
 **Note:** Karl's own Kinetic Hustl dashboard (calendar, portal and Xero) could start from this rather than being built separately.
+
+**Built (13 Dec 2026):**
+- `/admin/business-health`, nav **Business health**, trainers only. Weekly log (sales chats, paid sessions, active paying clients, recurring revenue, notes), monthly log (clients at start, new, lost, referrals, why people left), and a dashboard of the latest week and month against targets, plus contacted-to-booked and booked-to-signed-on over the last 4 weeks.
+- **Auto-filled from the PT's leads:** leads contacted (first contact), consults booked (first Comp. Booked), sign-ons (first Converted), each in the Brisbane week it first happened, own leads included. Consults reaching a sales chat stays PT-entered, with the portal's Attended count shown beside it as a prompt.
+- **Churn** is lost over clients at start, as the sheet had it. **Average stay** is now worked out from churn (1 over the pooled churn of the last 12 logged months) rather than typed in. **Revenue** is entered, not estimated: the sheet's estimate needed a session rate and app fee, and the portal doesn't hold a PT's prices.
+- **Targets (settled from the sheet's own Targets & Settings tab):** each PT's own, editable, starting from the sheet's ballparks (25 clients, 25 sessions a week, 2 sign-ons a week, 2 sessions per client, 50% booking and sign-on rates, churn under 5%, 12-month stay, 2 referrals a month) plus Part 9's 5 leads a week. Revenue target starts blank, since it depends on what the PT charges. Framed on the page as starting points, not rules.
+- **Privacy:** migration `0030_business_health.sql`. Rows keyed on `auth.uid()`, not `trainer_id` (a manager can edit a profile's trainer link; they can't change their own uid). One policy per table, own rows and trainer role only, no `is_manager()`. Audit rows added. Checked on a throwaway database: another trainer, the manager (even relinked to the PT's trainer row), the owner and anon all see nothing. The page says so in Karl's words.
+- **Leaving:** CSV download of each log, then type DELETE to remove all three tables' rows. Deleting the auth account cascades too.
+- **Part 9 portal copy:** "Tracking your business health" now points at the tab, describes it, and says it's private. The Manager-view note no longer implies the PT Manager can see the numbers: it says to ask the PT to walk them through from their own login. Activity key unchanged.
+- **To go live:** apply `0030` in the Supabase SQL editor, then merge.
 
 
 ## Done
