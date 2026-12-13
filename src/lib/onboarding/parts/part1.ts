@@ -80,7 +80,7 @@ export const part1: OnboardingPart = {
         "7. **Self-reflection and growth:** once a week, take ten minutes to review what worked and what didn't. Once a month, go deeper: ask senior trainers and clients for feedback, and check your development goals are still the right ones and still moving. The gap between good and great is almost always a feedback loop.",
       ],
       managerNote:
-        "These seven expectations get revisited in the Part 10 wrap-up. Refer back to them in 1:1s if a PT seems off track on one. They're also handy as a self-rating exercise midway through the 12 weeks.",
+        "These seven expectations get revisited in Part 10, ‘Review and ongoing development’, where the PT rates themselves one to five on each. Refer back to them in 1:1s if a PT seems off track on one. They're also handy as a self-rating exercise midway through the 12 weeks.",
     },
     {
       heading: "How you'll be assessed",

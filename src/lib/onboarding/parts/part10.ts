@@ -111,21 +111,27 @@ export const part10: OnboardingPart = {
     {
       heading: "Review and ongoing development",
       body: [
-        "Twelve weeks ago you walked in with a qualification and a lot of questions. You've covered serious ground since: who you are as a coach, how to set up and run the business, how to find clients and keep them, how to sell without feeling like a salesperson, and how to look after yourself while you do it.",
-        "None of it is finished, and that's the point. A workbook has a last page. Coaching doesn't. The trainers who go the distance are the ones who keep treating the job as something to get better at, long after the onboarding is done.",
+        "Whether you started this workbook with a brand new qualification or years on the floor, you've covered serious ground: who you are as a coach, how to set up and run the business, how to find clients and keep them, how to sell without feeling like a salesperson, and how to look after yourself while you do it.",
+        "None of it is finished, and that's the point. A workbook has a last page. Coaching doesn't. The trainers who go the distance are the ones who keep treating the job as something to get better at, long after the last page of this workbook.",
+        "Start with the seven expectations from Part 1: engagement and active participation, client consultations, client relationships, professional communication, time and schedule management, revenue and business development, and self-reflection and growth. Rate yourself one to five on each, honestly, and note your lowest two. Those two are a good place to start your development plan.",
         "So take stock. Look at how far you've come, be honest about where the gaps still are, and pick your next thing to work on. Then go again.",
       ],
       activities: [
         {
+          key: "expectations-self-rating",
+          prompt: "Rate yourself one to five on each of Part 1's seven expectations. Which are your lowest two, and what's one thing you'll do about each?",
+          multiline: true,
+        },
+        {
           key: "biggest-learning",
-          prompt: "What's the biggest thing you've learned about yourself as a coach over these 12 weeks?",
+          prompt: "What's the biggest thing you've learned about yourself as a coach while working through this workbook?",
           multiline: true,
         },
         { key: "shaky-business-part", prompt: "What part of the business still feels shaky, and what's your plan for it?", multiline: true },
         { key: "coach-in-a-year", prompt: "What kind of coach do you want to be a year from now?", multiline: true },
       ],
       managerNote:
-        "Sit down with each PT at the end of the 12 weeks and run through these questions together. It's your best read on where they're at and what they need next. Open and close on what they've done well. They'll remember that the onboarding ended on a vote of confidence, and it carries them into the next stretch.",
+        "Sit down with each PT when they finish the workbook and run through these questions together, starting with their self-rating against Part 1's seven expectations. For a new PT that's the end of their first 12 weeks; for an existing PT it's whenever they get here. It's your best read on where they're at and what they need next. Open and close on what they've done well. They'll remember that the workbook ended on a vote of confidence, and it carries them into the next stretch.",
     },
   ],
 };

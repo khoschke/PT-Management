@@ -34,6 +34,8 @@ export const part9: OnboardingPart = {
         "**Time for you**: your own training, rest, family and friends, anything that recharges you.",
         "**Garbage tasks**: inefficient travel, busywork, anything you could delegate.",
         "New PTs spend nearly all their time in the business and almost none on it. The on-the-business work is what stops you being fully booked one month and scrambling the next.",
+        "Your **power hours** are the times of day when you think most clearly and get your best work done. Save them for work that needs your full attention, such as programming, content and anything on the business, and use your lower-energy times for simpler tasks. Most people have a natural dip in alertness in the early afternoon, so that's a good window for lighter jobs.",
+        "People also tend to work in one of two ways. A **time-block worker** gives a task a set amount of time, then moves on when the time's up, finished or not. A **set-outcome worker** picks a result and keeps going until it's done. Neither is better. Knowing which suits you helps you plan a week you'll actually stick to.",
       ],
       activities: [
         { key: "power-hours", prompt: "Work out your power hours. Are you a morning or evening person? Time-block or set-outcome worker? When are you sharpest?", multiline: true },
@@ -76,6 +78,7 @@ export const part9: OnboardingPart = {
       heading: "Outsourcing: when and what",
       body: [
         "Ask: what could I drop entirely, what could I outsource, what do I genuinely need help with? Usual first candidates: admin (a VA for scheduling/invoicing), social media (someone to edit and schedule), bookkeeping (a bookkeeper or BAS agent).",
+        "Not every hand-off needs a person. AI tools can take a share of the load too, such as drafting captions in your voice, planning a month of content, turning session notes into tidy check-in messages, or writing first drafts of emails and admin. Set them up with your business details and the way you write, and treat what they produce as a first draft to check. Keep clients' personal and health information out of any AI tool unless you're sure it's stored securely.",
         "The test: work out what an hour of your coaching time is worth. If a task sits well below that and drains you, paying someone to do it usually pays for itself.",
       ],
       activities: [
