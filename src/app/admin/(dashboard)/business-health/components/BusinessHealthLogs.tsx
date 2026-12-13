@@ -512,6 +512,11 @@ function YourData() {
     <section className={card}>
       <h2 className={h2}>Your data</h2>
       <p className="mt-1 text-sm text-secondary-label">
+        Only you can see your business health in the portal. The PT Manager can&rsquo;t, and there&rsquo;s no setting
+        that changes that. Like any app, the system administrator has technical access to the database, but your
+        dashboard is never viewed. If you want to share something, show it from your own login.
+      </p>
+      <p className="mt-2 text-sm text-secondary-label">
         It&rsquo;s yours. Download it any time as a spreadsheet. If you&rsquo;re leaving, download it first, then delete
         it. Deleting removes your weekly log, monthly log and targets for good. Your leads aren&rsquo;t affected.
       </p>
