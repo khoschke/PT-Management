@@ -55,14 +55,6 @@ Untouched sections keep the master's own wording; changed sections use the new p
 
 Items 20 to 27 came in from the Kinetic Hustl project list on 13 Dec 2026 (PR #85); that project doc now points here.
 
-### 20. PT portal build: top menu unusable on phones in portrait (logged 21 Nov 2026)
-
-**Status:** Portal: built. **Check:** Karl to test on his phone in portrait, then move to Done.
-
-**Built.** `src/app/admin/(dashboard)/components/DashboardNav.tsx` now moves the links, name and sign out behind a menu button on narrow screens. **Still to do:** Karl to check it on his phone in portrait across the dashboard, leads and workbook pages, then tick it off.
-
-**What it was:** on a phone held upright, the top bar didn't fit. The logo took most of the width, so "Account" showed as "ccou" beside the "TRAINER" badge and "Sign out", and Karl had to turn his phone sideways to use the menu.
-
 ### 26. PT portal build: a private Business Health dashboard for each PT (logged 12 Dec 2026)
 
 **Status:** Portal: open, not built. Masters: rebuild once Part 9's copy is updated.
@@ -502,6 +494,14 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 **Masters:** deferred to the January rebuild with everything else (Karl, 2 Dec 2026). Full text for the masters is in the Claude project doc `claude/part7-visual-pricing-item-19.md`.
 
 **Change log line, once shipped:** "November 2026. Added the visual pricing option to Part 7, contributed by Dylan Heycox."
+
+### 20. PT portal build: top menu unusable on phones in portrait (logged 21 Nov 2026)
+
+**Status:** Portal: done 13 Dec 2026, Karl tested it on his phone in portrait on the live site and the menu works. Masters: n/a (portal build).
+
+**Built.** `src/app/admin/(dashboard)/components/DashboardNav.tsx` now moves the links, name and sign out behind a menu button on narrow screens. **Tested:** Karl checked it on his phone in portrait, 13 Dec 2026.
+
+**What it was:** on a phone held upright, the top bar didn't fit. The logo took most of the width, so "Account" showed as "ccou" beside the "TRAINER" badge and "Sign out", and Karl had to turn his phone sideways to use the menu.
 
 ### 21. Part 8, "Communicate regularly": swap the push-harder line in the check-in example (logged 21 Nov 2026)
 
