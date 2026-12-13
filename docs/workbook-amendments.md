@@ -86,6 +86,7 @@ Items 20 to 27 came in from the Kinetic Hustl project list on 13 Dec 2026 (PR #8
 - **Leaving:** CSV download of each log, then type DELETE to remove all three tables' rows. Deleting the auth account cascades too.
 - **Part 9 portal copy:** "Tracking your business health" now points at the tab, describes it, and says it's private. The Manager-view note no longer implies the PT Manager can see the numbers: it says to ask the PT to walk them through from their own login. Activity key unchanged.
 - **To go live:** apply `0030` in the Supabase SQL editor, then merge.
+- **Page copy (Karl, 13 Dec 2026):** the page stands alone for PTs who use the portal without the workbook, so its intro no longer mentions Part 9. The privacy box is now one line under the intro ("Only you can see this. The PT Manager can't."), with the full wording, including the system administrator line, moved to "Your data" at the bottom.
 
 
 ## Done

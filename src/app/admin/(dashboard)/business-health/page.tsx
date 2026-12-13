@@ -124,20 +124,16 @@ export default async function BusinessHealthPage() {
     <div>
       <h1 className="display-heading text-[28px] text-foreground">Business health</h1>
       <p className="mt-1 max-w-2xl text-[15px] text-secondary-label">
-        Part 9&rsquo;s three sets of numbers in one place: your sales funnel and business each week, and your client
-        experience each month. Leads contacted, consults booked and sign-ons fill in from your leads in the portal. The
-        rest you enter. It&rsquo;s optional, and five minutes a week beats a perfect system you never open.
+        Your sales, business and client numbers, week by week and month by month. Leads contacted, consults booked and
+        sign-ons fill in from your leads. You add the rest.
       </p>
-
-      <section className="mt-5 rounded-2xl bg-fill px-5 py-4 text-sm text-foreground">
-        <p className="font-semibold">Private to you</p>
-        <p className="mt-1 text-secondary-label">
-          Only you can see this in the portal. The PT Manager can&rsquo;t, and there&rsquo;s no setting that changes
-          that. Like any app, the system administrator has technical access to the database, but your dashboard is never
-          viewed. If you want to share something, show it from your own login. When you leave, you can export it and
-          then delete it (bottom of the page).
-        </p>
-      </section>
+      <p className="mt-2 flex items-center gap-1.5 text-sm text-secondary-label">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden className="shrink-0">
+          <rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+        Only you can see this. The PT Manager can&rsquo;t.
+      </p>
 
       <section className="mt-8">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-secondary-label">
