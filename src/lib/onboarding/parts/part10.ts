@@ -72,17 +72,17 @@ export const part10: OnboardingPart = {
       workedExample:
         "Taylor's plan: the area to improve is behaviour change with shift workers who turn up to train exhausted. It sits under Behaviour Change and Psychology. The resource is a short motivational interviewing course plus shadowing a senior trainer who coaches FIFO clients. First step: book the course by the end of the month.",
       managerNote:
-        "This is a good use of one of the four 1:1 hours near the end of onboarding. Help them make the development plan concrete and time-bound rather than a vague ‘get better at nutrition’. A named course, mentor or date is what turns intention into follow-through.",
+        "For a new PT, this is a good use of one of the four 1:1 hours near the end of their first 12 weeks. For an existing PT, give it one of the fortnightly development sessions. Help them make the development plan concrete and time-bound rather than a vague ‘get better at nutrition’. A named course, mentor or date is what turns intention into follow-through.",
     },
     {
       heading: "Shadowing senior trainers",
       body: [
         "Watching good trainers work is one of the fastest ways to learn. You'll pick up things no course teaches: how they read a room, time a session, and handle the curveballs. Beyond programming and technique, shadowing shows you client communication, session structure and timing, motivation styles, reading energy, handling progress and setbacks, the admin side, and professional boundaries.",
-        "**Goal: 4 hours of shadowing per week across your 12 weeks.** Don't just stand there. Ask questions, take notes, and watch how trainers adapt on the fly to keep clients safe and engaged.",
+        "**If you're new: aim for 4 hours of shadowing per week across your first 12 weeks.** If you've been on the floor a while, it's still worth booking in: an hour with a trainer whose style is different from yours, or who works with the kind of client you want more of. Either way, don't just stand there. Ask questions, take notes, and watch how trainers adapt on the fly to keep clients safe and engaged.",
         "Mentoring beyond shadowing isn't a formal program here, and it doesn't need to be. Your PT Manager is always around for a debrief, a second opinion, or a hand when you're stuck. Use them.",
       ],
       managerNote:
-        "Hold PTs to the 4 hours a week. It's the first thing to slip once they get busy with their own clients. Pair new PTs with different senior trainers so they see a range of styles, not just one. And make yourself genuinely available for debriefs. An open door beats a formal mentoring program every time.",
+        "Hold new PTs to the 4 hours a week. It's the first thing to slip once they get busy with their own clients. Pair new PTs with different senior trainers so they see a range of styles, not just one. For existing PTs, point them at whoever does the thing they're trying to get better at. And make yourself genuinely available for debriefs. An open door beats a formal mentoring program every time.",
     },
     {
       heading: "The Fitaz Gym session delivery culture",
