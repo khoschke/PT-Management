@@ -143,6 +143,25 @@ right thing.
 Quoting the master's actual words costs one grep and turns a wrong flag into a
 correct one.
 
+## The amendments list
+
+`docs/workbook-amendments.md` is the one list of workbook and portal changes.
+
+- **Capture rule.** Any workbook or portal change, found anywhere, goes into
+  that list in the same session it was found. No interim lists, no "I'll
+  migrate it later". A thread that can't reach this repo says so and hands the
+  item to Karl rather than starting a list of its own. By December 2026 there
+  were six places changes were being logged, with duplicates between them.
+- **The portal is the source of truth for workbook text until the masters
+  rebuild.** The per-part sources, combined masters, PDFs and .md are rebuilt
+  once from the portal text. Apply amendments to the portal only; a change
+  made to the masters alone is overwritten by the rebuild.
+- **Numbers are permanent.** An item keeps its number for life. Finished items
+  move to Done with their number and date, never renumbered or deleted.
+- **One status vocabulary.** Each item has a Status line with a Portal part
+  (open, built, done, or Check when the state is unknown) and a Masters part
+  (open, rebuild, or n/a). Check means read the code before building anything.
+
 ## Database migrations
 
 `supabase/migrations/` is applied by hand in the Supabase SQL editor, so

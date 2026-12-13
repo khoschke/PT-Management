@@ -1,10 +1,18 @@
 # Workbook amendments
 
-Running list of changes to make at the next workbook update, so they can all be done in one sitting. Tick off and date each item once it's done.
+The single list of changes to the PT Workbook and the PT portal. Every workbook or portal change goes here, in the same session it's found. Don't start a list anywhere else.
 
-Standing reminder: a change goes to the per-part sources and both combined masters, then the PDFs and .md are regenerated. Portal copy should match the masters, so every item below also needs actioning in the PT portal unless it says otherwise.
+## How this list works
 
-## Progress (17 Nov 2026)
+**The portal is the source of truth for workbook text until the masters rebuild.** The per-part sources, both combined masters, the PDFs and the .md get rebuilt once, from the portal text, as soon as this list is settled (by January 2027 at the latest). So an amendment goes into the portal first. Don't apply it to the masters on its own: the rebuild overwrites it, and the item would look done while the change no longer exists anywhere. "PT portal and masters" under Where is the eventual scope, not an instruction to do both now.
+
+**Every item carries a Status line with two parts:** Portal (open, built, done, or **Check** when the state is unknown and needs checking against the code before anything is built) and Masters (open, rebuild, or n/a for portal-only builds). After the rebuild, items whose masters line says rebuild are fully done.
+
+**Numbers are permanent.** An item keeps its number for life. Finished items move to Done with their number and date, never renumbered and never deleted, so references from other docs stay valid.
+
+**Open** holds anything with portal work still to do. **Done** holds items finished in the portal, with any rebuild notes on their Status line.
+
+## Progress notes (17 to 18 Nov 2026)
 
 **Batch 1, Part 7 portal copy: done in the portal, masters still to do.** Branch `claude/tender-gauss-hfm632`, `src/lib/onboarding/parts/part6.ts`, `part7.ts`, `part8.ts`. Activity keys unchanged, so saved answers are kept.
 - Items 5, 6, 13, 14, 15, 16, 17 and 18 applied in full.
@@ -45,7 +53,153 @@ Untouched sections keep the master's own wording; changed sections use the new p
 
 ## Open
 
+Items 21 to 27 were raised from the portal text and screenshots, not the masters. Before applying any of them, read the matching passage in the Part 8, 9 or 10 master, per `CLAUDE.md`, "Check the document before flagging a fault in it". Items 20 to 27 came in from the Kinetic Hustl project list on 13 Dec 2026 (PR #85); that project doc now points here.
+
+### 20. PT portal build: top menu unusable on phones in portrait (logged 21 Nov 2026)
+
+**Status:** Portal: built. **Check:** Karl to test on his phone in portrait, then move to Done.
+
+**Built.** `src/app/admin/(dashboard)/components/DashboardNav.tsx` now moves the links, name and sign out behind a menu button on narrow screens. **Still to do:** Karl to check it on his phone in portrait across the dashboard, leads and workbook pages, then tick it off.
+
+**What it was:** on a phone held upright, the top bar didn't fit. The logo took most of the width, so "Account" showed as "ccou" beside the "TRAINER" badge and "Sign out", and Karl had to turn his phone sideways to use the menu.
+
+### 21. Part 8, "Communicate regularly": swap the push-harder line in the check-in example (logged 21 Nov 2026)
+
+**Status:** Portal: open (checked 13 Dec 2026, line 40 still reads "hit harder"). Masters: rebuild.
+
+**Where:** `part8.ts`, the Jane check-in example (currently line 40). PT portal and masters.
+
+**What:** the example ends with "Anything you want to hit harder next week?" That's push-harder framing, which clashes with the workbook's focus on making healthy behaviours easier to sustain, and PTs will copy the example word for word.
+
+**Fix:** replace the last line with an open question that invites input without implying more effort, e.g. "Anything you'd like to change up next week?" Check the rest of Part 8 for similar "harder" or "push" wording while in there.
+
+### 22. Part 8, "Communicate regularly": the client's own idea, plus a check-in menu (logged 21 Nov 2026)
+
+**Status:** Portal: open (checked 13 Dec 2026, formula still "one useful tip"). Masters: rebuild.
+
+**Where:** `part8.ts`, "Communicate regularly": the formula line, the space under the Jane example, and the activity. PT portal and masters. Do this alongside item 21. If the activity prompt changes, keep its key.
+
+**What:** the formula says a good check-in "celebrates a win, gives one useful tip, and opens the door". "One useful tip" is the PT's idea, handed to the client as homework. A plan the client came up with themselves is far more likely to stick. New PTs also have nothing to draw on beyond the one example, so check-ins become "How's your week going?" or get skipped.
+
+**Fix:**
+1. **Change the formula** to: celebrate a win, play back their thing, open the door. "Their thing" is an idea or plan the client came up with in session, or something personal they mentioned.
+2. **Say where "their thing" comes from:** near the end of a session, ask something like "What's one thing that would make [their tricky habit] easier this week?" and let them answer. If they're stuck, offer two options and let them choose. The check-in then plays it back, e.g. "Keen to hear how the shoes-by-the-door idea goes for Sunday's walk."
+3. **Add the check-in menu** under the Jane example. Pick one or two from each line, not all of them, so it never reads like a form:
+   - **A win you noticed:** a technique improvement, consistency, something they did outside sessions, or how they handled a tough week.
+   - **Their thing:** play back their idea or plan from the session, or follow up on something personal they mentioned (a work deadline, a kid's footy final).
+   - **An open door:** "Anything I should know before Tuesday?", "How's the body feeling?", "What's coming up this week that might get in the way?" or "Anything you'd like to change up?"
+4. **Two practical notes:** keep it to three or four lines, and send it on the same day each week so clients come to expect it (a recurring reminder in Trainerize helps).
+5. **Activity wording:** "Draft a check-in for one of your current clients using the menu."
+
+### 23. Part 8, "Win-back: re-engaging lapsed clients": add an opt-out to the Jane example (logged 22 Nov 2026)
+
+**Status:** Portal: open (checked 13 Dec 2026, no opt-out in the example). Masters: rebuild.
+
+**Where:** `part8.ts`, the win-back example to Jane (currently line 160) and the section intro. PT portal and masters.
+
+**What:** the example offers a free catch-up ("the first catch-up's on me"), which promotes a service, so it's a commercial message under the Spam Act 2003 and needs a way to opt out. A win-back months later is effectively a fresh first contact, the same as the 2-month reconnect in item 10. The example has no opt-out, and the section doesn't mention one.
+
+**Fix:**
+1. Add a soft opt-out to the end of the example, e.g. "And if you'd rather I didn't check in, just let me know. No hard feelings at all." In a personal message to a former client this reads warmer than "Reply STOP to opt out" while still giving a clear way out.
+2. Add a short note: a win-back offer promotes your service, so include a way to opt out, and honour any opt-out straight away. Never contact that person again about training unless they reach out first.
+3. Optional: suggest opening with a specific personal detail so the message doesn't read like a mass text.
+
+### 24. Part 9, "The four types of work": define power hours, time-block and set-outcome (logged 12 Dec 2026)
+
+**Status:** Portal: open (checked 13 Dec 2026, terms still undefined). Masters: rebuild.
+
+**Where:** `part9.ts`, the text above the `power-hours` activity (currently line 39). PT portal and masters. Keep the activity key.
+
+**What:** the activity uses three terms the section never defines: "power hours", "time-block worker" and "set-outcome worker".
+
+**Fix:** add a short paragraph before the activity. Suggested wording:
+
+> "Your power hours are the times of day when you think most clearly and get your best work done. Save them for work that needs your full attention, such as programming, content and anything on the business, and use your lower-energy times for simpler tasks.
+>
+> People also tend to work in one of two ways. A time-block worker gives a task a set amount of time, then moves on when the time's up, finished or not. A set-outcome worker picks a result and keeps going until it's done. Neither is better. Knowing which suits you helps you plan a week you'll actually stick to."
+
+Optional: a line noting that most people have a natural dip in alertness in the early afternoon, so it's worth planning lighter tasks for that window.
+
+### 25. Part 9, "Outsourcing: when and what": add AI as an option (logged 12 Dec 2026)
+
+**Status:** Portal: open (checked 13 Dec 2026, no AI mention). Masters: rebuild.
+
+**Where:** `part9.ts`, "Outsourcing: when and what", after the list of usual first candidates. PT portal and masters.
+
+**What:** the section only lists people to hand tasks to (a VA, someone for social media, a bookkeeper or BAS agent). Setting up AI tools to suit the business is often a cheaper first step.
+
+**Decision (Karl, 12 Dec 2026):** keep it very basic. AI for a PT's business could easily become a part of its own, so this is a short mention only.
+
+**Fix:** add a short paragraph. Suggested wording:
+
+> "Not every hand-off needs a person. AI tools can take a share of the load too, such as drafting captions in your voice, planning a month of content, turning session notes into tidy check-in messages, or writing first drafts of emails and admin. Set them up with your business details and the way you write, and treat what they produce as a first draft to check. Keep clients' personal and health information out of any AI tool unless you're sure it's stored securely."
+
+### 26. PT portal build: a private Business Health dashboard for each PT (logged 12 Dec 2026)
+
+**Status:** Portal: open, not built. Masters: rebuild once Part 9's copy is updated.
+
+**Where:** the PT portal, plus `part9.ts`, "Tracking your business health" (the paragraph at line 96 and the Business Health Tracker link). PT portal and masters.
+
+**What:** the Business Health Tracker is a Google Sheet with weekly and monthly logs and a dashboard. Karl wants it rebuilt as an interactive dashboard in the portal, the way the metrics sheet became **My numbers**, optional for each PT. Unlike My numbers and My Development, which the PT Manager can see (the Trainer filter on Metrics), this covers a PT's own business and finances, so it stays separate from them.
+
+**Decisions (Karl, 12 Dec 2026):**
+- Build it as a portal dashboard, optional for each PT.
+- **Fully private, with no sharing switch.** Only the PT can ever see their own dashboard. The PT Manager has no access, not even by request through the portal. If a PT wants to share something, they show it from their own login on their own device. Safer for both parties.
+
+**Fix:**
+1. **Rebuild the sheet as a dashboard:** weekly (leads contacted, booked consults, consults reaching a sales chat, sign-ons, paid sessions delivered, active paying clients, recurring revenue, sessions per client), monthly (churn, average length of stay, referrals) and a view against the section's targets.
+2. **Fill in what the portal already knows:** leads contacted, consults booked and sign-ons come straight from the PT's own leads, including own leads (item 8). Sessions, clients and revenue are entered by the PT.
+3. **Private to the PT only:** no manager view, no sharing setting, no admin screen that shows it, and not included in the Metrics Trainer filter. Say it plainly and honestly on the page, e.g. "Only you can see this in the portal. The PT Manager can't. Like any app, the system administrator has technical access to the database, but your dashboard is never viewed."
+4. **Enforce it in the database, not just the screen:** RLS so only the owning PT can read or write the rows. Manager and admin accounts are blocked at the database level. Add the assertion to `supabase/reconcile/01_audit_live_schema.sql`.
+5. **When a PT leaves:** let them export their data, then delete it.
+6. **Update Part 9:** point the link at the dashboard, describe it accurately, and say it's private to each PT. The figure rule applies to any example targets shown.
+
+**Note:** Karl's own Kinetic Hustl dashboard (calendar, portal and Xero) could start from this rather than being built separately.
+
+### 27. Part 10, "Review and ongoing development": works for new and existing PTs (logged 13 Dec 2026)
+
+**Status:** Portal: open (checked 13 Dec 2026, "Twelve weeks ago" still in place). Masters: rebuild.
+
+**Where:** `part10.ts`, the opening paragraphs (currently lines 114 and 115) and the first activity (line 121). PT portal and masters. Do this alongside item 9's masters title change. Keep the activity key.
+
+**What:** the section assumes a new starter: "Twelve weeks ago you walked in with a qualification and a lot of questions", "long after the onboarding is done", and "over these 12 weeks". Existing PTs work through the workbook too (it's optional for them, and used in the fortnightly development sessions).
+
+**Decision (Karl, 13 Dec 2026):** reword so it works for a new PT and an existing one. Keep the depth and the rest of the section.
+
+**Fix:**
+1. Opening line, suggested: "Whether you started this workbook with a brand new qualification or years on the floor, you've covered serious ground: who you are as a coach, how to set up and run the business, how to find clients and keep them, how to sell without feeling like a salesperson, and how to look after yourself while you do it."
+2. Replace "long after the onboarding is done" with "long after the last page of this workbook".
+3. First activity: "What's the biggest thing you've learned about yourself as a coach while working through this workbook?"
+4. Check the rest of Part 10 for other "12 weeks" or "onboarding" references.
+
+### 30. Part 10, "Review and ongoing development": revisit Part 1's seven expectations (logged 13 Dec 2026)
+
+**Status:** Portal: open. Masters: open (the Full master, checked 13 Dec 2026, has no self-rating either). Do this alongside item 27. Any new activity needs a new key in `activity-keys.json`.
+
+**Where:** `part1.ts` "Expectations over the next 12 weeks" and its manager note, plus `part10.ts` "Review and ongoing development". PT portal and masters.
+
+**What:** Part 1's manager note says "These seven expectations get revisited in the Part 10 wrap-up." They aren't. Part 10 introduces a different list (the six focus areas), and only two map loosely. Part 1's list is about conduct, Part 10's about knowledge, so a PT reaching Part 10's development plan has been told to expect seven and meets six.
+
+**Fix:** add a short self-rating against Part 1's seven expectations to Part 10's "Review and ongoing development", before the reflection questions. Rate one to five on each, note the lowest two. That makes the Part 1 manager note accurate, keeps both lists (they do different jobs), and gives the wrap-up conversation a concrete input. Part 1's manager note already calls the seven a handy self-rating exercise, so the mechanism is implied, just never built.
+
+**Origin:** PT development sessions, logged 13 Dec 2026 (migrated from the Fitaz project doc `claude/workbook-amendments-to-migrate.md`).
+
+### 31. Two one-off sweeps across all 10 parts (logged 13 Dec 2026)
+
+**Status:** Portal: open. Masters: rebuild. Run before the rebuild so the masters inherit the result.
+
+**What:** several fixed items were instances of the same two faults, so check for the rest in one pass each rather than one at a time.
+
+1. **Anywhere the workbook asserts a rule, check it actually is one.** Instances found so far: the option lists that read as requirements (items 33 and 37) and the Part 6 discounting manager note calling it "a brand rule" (item 36). A PT who reads "rule" where there isn't one either complies unnecessarily or learns the document overstates, which devalues every genuine rule. Check every list of options in all 10 parts against the figure rule framing in `CLAUDE.md`, and the manager notes too.
+2. **Anywhere one part refers to another, check the reference still holds.** Instance found so far: Part 1's note that the seven expectations are revisited in Part 10 (item 30). Cross-references rot quietly because nobody reads two parts side by side.
+
+**Origin:** PT development sessions, logged 13 Dec 2026 (migrated from `claude/workbook-amendments-to-migrate.md`).
+
+## Done
+
 ### 1. Remove all em dashes (logged 1 Nov 2026, widened 15 Nov 2026)
+
+**Status:** Portal: done 19 Nov 2026 (change list Batch 0), with a build guard. Masters: checked clean; the rebuild keeps them that way.
 
 **DONE 19 Nov 2026** (change list Batch 0). Portal and repo swept clean, with a build guard against regressions. Every per-part source and both combined `.md` masters in Drive were checked and already had none. Details in `docs/PROJECT_STATUS.md`, "Em dash sweep".
 
@@ -64,6 +218,8 @@ Untouched sections keep the master's own wording; changed sections use the new p
 
 ### 2. Avatar is a writing tool, not the whole business (logged 1 Nov 2026)
 
+**Status:** Portal: done 18 Nov 2026 (Part 6 portal pass, item 29). Masters: rebuild.
+
 **Where:** Part 6 Finding Clients, "Building your client avatar", intro text. PT portal and masters.
 
 **What:** New PTs may treat the avatar as a box every client has to fit, or stall because no single person reflects everyone they could help. People vary too much in experience and goals for one avatar to describe a whole business.
@@ -75,6 +231,8 @@ Untouched sections keep the master's own wording; changed sections use the new p
 Adjust to fit the surrounding text.
 
 ### 3. Client Journey Tracker: copy link (logged 1 Nov 2026)
+
+**Status:** Portal: superseded 18 Nov 2026, the tracker link now points to My numbers (item 29). Masters: rebuild from the portal text, so the masters take the My numbers link too.
 
 **Where:** Part 6 Finding Clients, "Tracking marketing performance", the "Client Journey Tracker" link. PT portal, plus anywhere else the tracker is linked (masters, PDFs).
 
@@ -91,6 +249,8 @@ Adjust to fit the surrounding text.
 
 ### 4. "Fitaz" always reads "Fitaz Gym" (logged 15 Nov 2026)
 
+**Status:** Portal: done 2 Dec 2026. Masters: rebuild.
+
 **Portal DONE 2 Dec 2026.** The last two bare mentions fixed: Part 5 ("the Fitaz Gym waiver's health questions") and Part 9 ("the Fitaz Gym Business Health Tracker"; the Drive file is "Part 9 - Business Health Tracker", so no file name is affected). "FitazFK" in Part 1 is left as is: it is the business's former name, not a short form. **Masters: still to check** at the January rebuild.
 
 **Where:** The whole workbook: PT portal, per-part sources, both combined masters, PDFs and .md.
@@ -100,6 +260,8 @@ Adjust to fit the surrounding text.
 **Fix:** Find and replace "Fitaz" with "Fitaz Gym", then search for "Fitaz Gym Gym" and fix any doubles where "Fitaz Gym" was already written in full. Leave URLs, email addresses and file names alone.
 
 ### 5. Cold call example: new cold-lead system (logged 15 Nov 2026)
+
+**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuild.
 
 **Where:** Part 7 Making Sales, "Phone approach: first contact", the cold call example and its intro. PT portal and masters.
 
@@ -122,6 +284,8 @@ Adjust to fit the surrounding text.
 
 ### 6. Text approach: new cold-lead system and an opt-out line (logged 15 Nov 2026)
 
+**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuild.
+
 **Where:** Part 7 Making Sales, "Text approach: first contact", the cold text example and intro. Check the warm and referral texts too. PT portal and masters.
 
 **What, part 1:** Same as item 5. The cold text example ("You signed up recently so your details came through to me") predates the new cold-lead system, where unverified leads are contacted on day 10 to 17 after receiving 2 of the 3 nurture emails. Rewrite to match, using the same wording approach as the new cold call.
@@ -138,6 +302,8 @@ Adjust to fit the surrounding text.
 2. Add a short note to the section explaining why: these texts promote a service, so the Spam Act applies. Include the line in every first-contact text, and honour and record any opt-out in the PT portal.
 
 ### 7. "The gym-provided lead process" is out of date (logged 15 Nov 2026, updated same day)
+
+**Status:** Portal: done 18 Nov 2026 (Batch 1b), allocation email wording fixed with the third lead source (migration `0020`). Masters: rebuild.
 
 **Where:** Part 7 Making Sales, "The gym-provided lead process": the intro, the bullet list, the allocation-tab sample table, and the activity "Where will you keep your own simple list of who you've contacted and where each one's at?". PT portal and masters.
 
@@ -164,6 +330,8 @@ The activity question no longer fits either. Each PT's own list already lives in
 
 ### 8. PT portal build: PTs can't add their own leads (logged 15 Nov 2026, updated same day)
 
+**Status:** Portal: built 18 Nov 2026, migration `0021` applied and live. Masters: rebuild.
+
 **Where:** The PT portal app itself (pt-management), not the workbook text.
 
 **What:** PTs can only see leads allocated to them. They can't add leads they've found themselves (floor conversations, referrals, social), so those sit outside the portal and the workbook's tracking advice doesn't fully hold.
@@ -188,6 +356,8 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 9. Rename "PT Onboarding" to "PT Workbook" (logged 15 Nov 2026, updated same day)
 
+**Status:** Portal: done 2 Dec 2026. Masters: rebuild, including the document title line ("Fitaz Gym Personal Trainer Onboarding") and item 27's wording.
+
 **Portal DONE 2 Dec 2026** for everything visible: nav, workbook header and overview were renamed 18 Nov; the last label (the parts menu's screen-reader label, "Onboarding parts") now reads "Workbook parts". Browser tab titles are each part's own title, so nothing to rename there. Link paths stay `/onboarding/` (no redirect built, which the decision below allows). **Masters: the document title line** ("Fitaz Gym Personal Trainer Onboarding") **is still to do** at the January rebuild.
 
 **Where:** Every visible title and label: PT portal headings, buttons, navigation and page titles, plus the titles inside the workbook documents. PT portal and masters.
@@ -206,6 +376,8 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 **Started 18 Nov 2026 (Karl asked, during the item 12 check):** the dashboard nav item "PT onboarding" now reads "PT Workbook", and so does the title in the workbook's own header. The workbook overview now reads "Fitaz Gym · Personal Trainer Workbook" with the heading "The PT Workbook, at a glance" (manager view) or "Your PT Workbook" (trainer view, was "Your 12-week onboarding journey"). Everything else in this item (page titles, buttons, the masters, link paths and redirects) is still to do in the whole-workbook pass.
 
 ### 10. The 2-2-2 rule: portal tracking, permission and opt-outs (logged 15 Nov 2026, updated same day)
+
+**Status:** Portal: done 18 Nov 2026 (Batch 1b, then updated once item 11 was built). Masters: rebuild.
 
 **Where:** Part 7 Making Sales, "The 2-2-2 rule for leads who don't convert": the intro, the three touches, the example messages, and the activity "Where will you track your 2-2-2 follow-ups so none slip through?". PT portal and masters.
 
@@ -241,6 +413,8 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 11. PT portal build: automated 2-2-2 follow-up reminders (logged 15 Nov 2026, updated same day)
 
+**Status:** Portal: built 18 Nov 2026, migration `0022` applied and live. Masters: n/a (portal build).
+
 **Where:** The PT portal app itself (pt-management), not the workbook text.
 
 **What:** PTs currently have to remember their own 2-2-2 follow-ups. Karl wants the portal to remind them automatically, in line with the 2-2-2 rule, the permission decision and the 48-hour limit on nos in item 10.
@@ -268,6 +442,8 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 12. Part 7: one page showing how leads flow through the portal (logged 15 Nov 2026)
 
+**Status:** Portal: built 18 Nov 2026. Masters: rebuild.
+
 **Where:** Part 7 Making Sales, a new short page at the start of the part. PT portal and masters.
 
 **What:** Several Part 7 sections each describe parts of the lead process, and the process keeps changing as it moves into the portal (items 5, 6, 7, 10 and 11 all come from the same shift). Each change means updating several sections.
@@ -279,6 +455,8 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 **Built 18 Nov 2026.** New first section in Part 7, "How a lead moves through the portal": the four lead types (warm, flagged, unverified, own), first contact within 48 hours, the three paths (book, go quiet and the 2-2-2, say no and the permission question with its 48-hour window), opt-outs, and reminders. "The gym-provided lead process" and the 2-2-2 section's portal paragraph now point to it instead of re-describing the flow. No activity, so no new activity key.
 
 ### 13. "Creating certainty: emotional and logical" needs a rewrite (logged 15 Nov 2026)
+
+**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuild.
 
 **Where:** Part 7 Making Sales, "Creating certainty: emotional and logical": the intro, the comparison table and the activity. PT portal and masters.
 
@@ -302,6 +480,8 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 7. While rewriting, check the rest of Part 7 for other "why" questions and blame-shaped wording.
 
 ### 14. "The sales chat: 5-step framework" fixes (logged 15 Nov 2026)
+
+**Status:** Portal: done 17 Nov 2026 (Batch 1), names per 14.1. Masters: rebuild.
 
 **Where:** Part 7 Making Sales, "The sales chat: 5-step framework": the intro and the Taylor and Mel worked example across all five steps. PT portal and masters. Keep the Engage, Frame, Summarise, Plan, Recommend structure.
 
@@ -344,7 +524,6 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
    No "Mel" is left anywhere in the workbook (portal, per-part sources, masters, PDFs and .md). Hannah was ruled out because a former PT at the gym has that name. Mel was dropped so no example looks like it's based on a real person.
 
-   **Superseded:** the "Jess avatar plus one Mel throughout" fix below, and the earlier idea of keeping Mel in Part 8. **Proposed fix:** keep the avatar as a type, not a client. Rename the Part 6 avatar to a different name (e.g. "Taylor's avatar: Jess, 34, ICU nurse...") and keep **Mel** as the real client who fits that avatar, running through Parts 6 to 8 and the tracker. Add one line in Part 6 making the link: "Mel, one of Taylor's real clients, fits Jess almost exactly. That's the avatar doing its job." Then fix Mel's lead source so it's the same everywhere (unverified lead, matching the new cold call in item 5). The tracker row stays as is, see item 3.
 2. **"Cold-called" no longer fits.** The intro says Taylor "cold-called" Mel. Update to the new terms (item 7): an unverified lead, or warm, depending on how she came in.
 3. **Engage praises pushing through.** "You pushed through that last set when it got hard. That tells me you're serious about this" rewards grit and effort, which is the push-harder message the workbook avoids. Praise what they learned or noticed instead, e.g. "You picked up the hinge really fast."
 4. **Summarise strays out of scope.** "I noticed a bit of instability through your mid-back on the carries, which could be feeding that soreness" links a movement pattern to the cause of pain, which is a diagnosis. Reword to what a PT can say, e.g. "That's something we can strengthen", plus a nudge to see their physio or GP if the soreness hangs around.
@@ -356,6 +535,8 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 15. "Explaining pricing with confidence" fixes (logged 15 Nov 2026)
 
+**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuild.
+
 **Where:** Part 7 Making Sales, "Explaining pricing with confidence": Taylor's example line and the bullet list. PT portal and masters. (The em dash in "flinch [em dash] don't" is covered by item 1.)
 
 **Fix:**
@@ -364,6 +545,8 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 3. **Swap Taylor's ending.** "So you're never paying for nothing and never left without a plan" sounds defensive. Use Karl's version, which lands on progress: "...so you keep making progress towards your goals." Add Taylor's weekly total after it, to model point 2.
 
 ### 16. "Body language in the sales chat": add voice and drop mirroring (logged 15 Nov 2026, updated same day)
+
+**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuild.
 
 **Where:** Part 7 Making Sales, "Body language in the sales chat": the heading, intro and activity. PT portal and masters. (The em dash in "None of this is manipulation [em dash] it's..." is covered by item 1.)
 
@@ -380,6 +563,8 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 ### 17. "Handling hesitations" fixes (logged 15 Nov 2026)
 
+**Status:** Portal: done 17 Nov 2026 (Batch 1). Masters: rebuild.
+
 **Where:** Part 7 Making Sales, "Handling hesitations": the heading and intro. PT portal and masters. (The em dash in "not a rule [em dash] consistency beats..." is covered by item 1.)
 
 **Fix:**
@@ -388,6 +573,8 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 3. **Soften the opening claim.** "The most common hesitation isn't price, it's frequency" is stated as fact. Reword, e.g. "Often the hesitation isn't price, it's frequency."
 
 ### 18. "Closing the conversation and post-chat reflection" fixes (logged 15 Nov 2026)
+
+**Status:** Portal: done 17 Nov 2026; reflection form built 18 Nov 2026 (migration `0023`, applied). Masters: rebuild.
 
 **Where:** Part 7 Making Sales, "Closing the conversation and post-chat reflection": the intro and the activity. PT portal and masters.
 
@@ -409,9 +596,9 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 **Built 18 Nov 2026 (Karl asked, with voice): migration `0023_post_chat_reflections.sql`.** An optional prompt at the top of the lead panel as soon as a lead moves on from Attended: three quick picks plus "what would you do differently", typed or dictated with the keyboard microphone (a browser Speak button was tried and dropped as too inaccurate; text only, no audio stored). Skip stops it asking again. Saved on the lead; the trainer sees their own, the PT Manager sees all, plus per-trainer patterns on `/admin/metrics`. Part 7's closing section and the masters' Post-Chat Reflection page now point to it; the printable sheet stays for anyone who prefers paper.
 
-**Portal idea (optional, for Karl to decide):** a short post-chat reflection form attached to each lead in the portal (what went well, where it stalled, which certainty was missing, what to do differently). Useful for the PT's own learning and for PT Manager coaching in the fortnightly development sessions.
-
 ### 19. Visual pricing option, contributed by Dylan Heycox (logged 16 Nov 2026, written 2 Dec 2026)
+
+**Status:** Portal: done 2 Dec 2026 (PR #69). Masters: rebuild, using the full text in the Claude project doc `claude/part7-visual-pricing-item-19.md`.
 
 **Where:** Part 7 Making Sales, a new section straight after "Explaining pricing with confidence". PT portal (`part7.ts`) and masters.
 
@@ -425,120 +612,9 @@ Once built, update item 7's rewrite and the Part 6 "Tracking marketing performan
 
 **Change log line, once shipped:** "November 2026. Added the visual pricing option to Part 7, contributed by Dylan Heycox."
 
-## Merged in from the Claude project list (13 Dec 2026)
+### 28. PT metrics tab, "My numbers" (built 18 Nov 2026, Karl asked)
 
-Karl's Parts 8 to 10 pass was logged in a second list, the Claude project doc `claude/workbook-amendments.md`, which drifted from this one. On 13 Dec 2026 Karl made **this file the single source of truth**. Items 1 to 18 were the same in both lists, so they're not repeated. The project list's items 19 to 26 come in below as items 20 to 27 (this file's item 19 is already Dylan's visual pricing). The project doc now just points here.
-
-These items were raised from the portal text and screenshots, not the masters. Before applying any of them, read the matching passage in the Part 8, 9 or 10 master, per CLAUDE.md, "Check the document before flagging a fault in it".
-
-### 20. PT portal build: top menu unusable on phones in portrait (logged 21 Nov 2026)
-
-**Built.** `src/app/admin/(dashboard)/components/DashboardNav.tsx` now moves the links, name and sign out behind a menu button on narrow screens. **Still to do:** Karl to check it on his phone in portrait across the dashboard, leads and workbook pages, then tick it off.
-
-**What it was:** on a phone held upright, the top bar didn't fit. The logo took most of the width, so "Account" showed as "ccou" beside the "TRAINER" badge and "Sign out", and Karl had to turn his phone sideways to use the menu.
-
-### 21. Part 8, "Communicate regularly": swap the push-harder line in the check-in example (logged 21 Nov 2026)
-
-**Where:** `part8.ts`, the Jane check-in example (currently line 40). PT portal and masters.
-
-**What:** the example ends with "Anything you want to hit harder next week?" That's push-harder framing, which clashes with the workbook's focus on making healthy behaviours easier to sustain, and PTs will copy the example word for word.
-
-**Fix:** replace the last line with an open question that invites input without implying more effort, e.g. "Anything you'd like to change up next week?" Check the rest of Part 8 for similar "harder" or "push" wording while in there.
-
-### 22. Part 8, "Communicate regularly": the client's own idea, plus a check-in menu (logged 21 Nov 2026)
-
-**Where:** `part8.ts`, "Communicate regularly": the formula line, the space under the Jane example, and the activity. PT portal and masters. Do this alongside item 21. If the activity prompt changes, keep its key.
-
-**What:** the formula says a good check-in "celebrates a win, gives one useful tip, and opens the door". "One useful tip" is the PT's idea, handed to the client as homework. A plan the client came up with themselves is far more likely to stick. New PTs also have nothing to draw on beyond the one example, so check-ins become "How's your week going?" or get skipped.
-
-**Fix:**
-1. **Change the formula** to: celebrate a win, play back their thing, open the door. "Their thing" is an idea or plan the client came up with in session, or something personal they mentioned.
-2. **Say where "their thing" comes from:** near the end of a session, ask something like "What's one thing that would make [their tricky habit] easier this week?" and let them answer. If they're stuck, offer two options and let them choose. The check-in then plays it back, e.g. "Keen to hear how the shoes-by-the-door idea goes for Sunday's walk."
-3. **Add the check-in menu** under the Jane example. Pick one or two from each line, not all of them, so it never reads like a form:
-   - **A win you noticed:** a technique improvement, consistency, something they did outside sessions, or how they handled a tough week.
-   - **Their thing:** play back their idea or plan from the session, or follow up on something personal they mentioned (a work deadline, a kid's footy final).
-   - **An open door:** "Anything I should know before Tuesday?", "How's the body feeling?", "What's coming up this week that might get in the way?" or "Anything you'd like to change up?"
-4. **Two practical notes:** keep it to three or four lines, and send it on the same day each week so clients come to expect it (a recurring reminder in Trainerize helps).
-5. **Activity wording:** "Draft a check-in for one of your current clients using the menu."
-
-### 23. Part 8, "Win-back: re-engaging lapsed clients": add an opt-out to the Jane example (logged 22 Nov 2026)
-
-**Where:** `part8.ts`, the win-back example to Jane (currently line 160) and the section intro. PT portal and masters.
-
-**What:** the example offers a free catch-up ("the first catch-up's on me"), which promotes a service, so it's a commercial message under the Spam Act 2003 and needs a way to opt out. A win-back months later is effectively a fresh first contact, the same as the 2-month reconnect in item 10. The example has no opt-out, and the section doesn't mention one.
-
-**Fix:**
-1. Add a soft opt-out to the end of the example, e.g. "And if you'd rather I didn't check in, just let me know. No hard feelings at all." In a personal message to a former client this reads warmer than "Reply STOP to opt out" while still giving a clear way out.
-2. Add a short note: a win-back offer promotes your service, so include a way to opt out, and honour any opt-out straight away. Never contact that person again about training unless they reach out first.
-3. Optional: suggest opening with a specific personal detail so the message doesn't read like a mass text.
-
-### 24. Part 9, "The four types of work": define power hours, time-block and set-outcome (logged 12 Dec 2026)
-
-**Where:** `part9.ts`, the text above the `power-hours` activity (currently line 39). PT portal and masters. Keep the activity key.
-
-**What:** the activity uses three terms the section never defines: "power hours", "time-block worker" and "set-outcome worker".
-
-**Fix:** add a short paragraph before the activity. Suggested wording:
-
-> "Your power hours are the times of day when you think most clearly and get your best work done. Save them for work that needs your full attention, such as programming, content and anything on the business, and use your lower-energy times for simpler tasks.
->
-> People also tend to work in one of two ways. A time-block worker gives a task a set amount of time, then moves on when the time's up, finished or not. A set-outcome worker picks a result and keeps going until it's done. Neither is better. Knowing which suits you helps you plan a week you'll actually stick to."
-
-Optional: a line noting that most people have a natural dip in alertness in the early afternoon, so it's worth planning lighter tasks for that window.
-
-### 25. Part 9, "Outsourcing: when and what": add AI as an option (logged 12 Dec 2026)
-
-**Where:** `part9.ts`, "Outsourcing: when and what", after the list of usual first candidates. PT portal and masters.
-
-**What:** the section only lists people to hand tasks to (a VA, someone for social media, a bookkeeper or BAS agent). Setting up AI tools to suit the business is often a cheaper first step.
-
-**Decision (Karl, 12 Dec 2026):** keep it very basic. AI for a PT's business could easily become a part of its own, so this is a short mention only.
-
-**Fix:** add a short paragraph. Suggested wording:
-
-> "Not every hand-off needs a person. AI tools can take a share of the load too, such as drafting captions in your voice, planning a month of content, turning session notes into tidy check-in messages, or writing first drafts of emails and admin. Set them up with your business details and the way you write, and treat what they produce as a first draft to check. Keep clients' personal and health information out of any AI tool unless you're sure it's stored securely."
-
-### 26. PT portal build: a private Business Health dashboard for each PT (logged 12 Dec 2026)
-
-**Where:** the PT portal, plus `part9.ts`, "Tracking your business health" (the paragraph at line 96 and the Business Health Tracker link). PT portal and masters.
-
-**What:** the Business Health Tracker is a Google Sheet with weekly and monthly logs and a dashboard. Karl wants it rebuilt as an interactive dashboard in the portal, the way the metrics sheet became **My numbers**, optional for each PT. Unlike My numbers and My Development, which the PT Manager can see (the Trainer filter on Metrics), this covers a PT's own business and finances, so it stays separate from them.
-
-**Decisions (Karl, 12 Dec 2026):**
-- Build it as a portal dashboard, optional for each PT.
-- **Fully private, with no sharing switch.** Only the PT can ever see their own dashboard. The PT Manager has no access, not even by request through the portal. If a PT wants to share something, they show it from their own login on their own device. Safer for both parties.
-
-**Fix:**
-1. **Rebuild the sheet as a dashboard:** weekly (leads contacted, booked consults, consults reaching a sales chat, sign-ons, paid sessions delivered, active paying clients, recurring revenue, sessions per client), monthly (churn, average length of stay, referrals) and a view against the section's targets.
-2. **Fill in what the portal already knows:** leads contacted, consults booked and sign-ons come straight from the PT's own leads, including own leads (item 8). Sessions, clients and revenue are entered by the PT.
-3. **Private to the PT only:** no manager view, no sharing setting, no admin screen that shows it, and not included in the Metrics Trainer filter. Say it plainly and honestly on the page, e.g. "Only you can see this in the portal. The PT Manager can't. Like any app, the system administrator has technical access to the database, but your dashboard is never viewed."
-4. **Enforce it in the database, not just the screen:** RLS so only the owning PT can read or write the rows. Manager and admin accounts are blocked at the database level. Add the assertion to `supabase/reconcile/01_audit_live_schema.sql`.
-5. **When a PT leaves:** let them export their data, then delete it.
-6. **Update Part 9:** point the link at the dashboard, describe it accurately, and say it's private to each PT. The figure rule applies to any example targets shown.
-
-**Note:** Karl's own Kinetic Hustl dashboard (calendar, portal and Xero) could start from this rather than being built separately.
-
-### 27. Part 10, "Review and ongoing development": works for new and existing PTs (logged 13 Dec 2026)
-
-**Where:** `part10.ts`, the opening paragraphs (currently lines 114 and 115) and the first activity (line 121). PT portal and masters. Do this alongside item 9's masters title change. Keep the activity key.
-
-**What:** the section assumes a new starter: "Twelve weeks ago you walked in with a qualification and a lot of questions", "long after the onboarding is done", and "over these 12 weeks". Existing PTs work through the workbook too (it's optional for them, and used in the fortnightly development sessions).
-
-**Decision (Karl, 13 Dec 2026):** reword so it works for a new PT and an existing one. Keep the depth and the rest of the section.
-
-**Fix:**
-1. Opening line, suggested: "Whether you started this workbook with a brand new qualification or years on the floor, you've covered serious ground: who you are as a coach, how to set up and run the business, how to find clients and keep them, how to sell without feeling like a salesperson, and how to look after yourself while you do it."
-2. Replace "long after the onboarding is done" with "long after the last page of this workbook".
-3. First activity: "What's the biggest thing you've learned about yourself as a coach while working through this workbook?"
-4. Check the rest of Part 10 for other "12 weeks" or "onboarding" references.
-
-## Done
-
-(nothing yet)
-
-## Added after the Part 7 pass
-
-### PT metrics tab, "My numbers" (built 18 Nov 2026, Karl asked)
+**Status:** Portal: done 18 Nov 2026. Masters: rebuild (picks up the Part 6 My numbers line).
 
 **Where:** the PT portal, plus Part 6 "Tracking marketing performance".
 
@@ -547,7 +623,9 @@ Optional: a line noting that most people have a natural dip in alertness in the 
 - Fix found while building it: the funnel now counts Said no and Agreed to check-in as contacted.
 - **Part 6 portal copy changed:** "Tracking marketing performance" points PTs to My numbers. **The Part 6 masters still need this line** when Karl reaches Part 6 in his part-by-part pass.
 
-### Part 6 portal pass (18 Nov 2026, Karl asked once My numbers was confirmed)
+### 29. Part 6 portal pass (18 Nov 2026, Karl asked once My numbers was confirmed)
+
+**Status:** Portal: done 18 Nov 2026. Masters: rebuild.
 
 **Where:** `src/lib/onboarding/parts/part6.ts`. Portal only; the Part 6 masters pick these up in Karl's Part 6 pass.
 
@@ -557,3 +635,27 @@ Optional: a line noting that most people have a natural dip in alertness in the 
 - **Manager notes:** the tracking note and the journey map note point the PT Manager to the Trainer filter on Metrics instead of the tracker's dashboard.
 - **Item 4:** no bare "Fitaz" in Part 6.
 - Worth deciding later: whether the Client Journey Tracker stays as an optional tool for steps 8 to 12, or is retired. The example sheet still exists in Drive, view-only.
+
+### 32. Part 1, Expectations point 7: split weekly and monthly review (logged Sept 2026)
+
+**Status:** Portal and Full master: done (checked 13 Dec 2026). Weekly ten-minute review, monthly feedback and development goals. Migrated from `claude/workbook-amendments-to-migrate.md` for the record.
+
+### 33. Part 1, How to Use This Workbook: options are examples, not requirements (logged Sept 2026)
+
+**Status:** Portal and Full master: done (checked 13 Dec 2026). The standing statement is in Part 1, and Part 3's payment options and pricing foundation carry their own reminder. The sweep of every other option list is item 31. Raised from Dylan Heycox's Newie catch (item 37).
+
+### 34. Part 1, Safety and Emergency Protocols: remove the reference to a separate protocols document (logged Sept 2026)
+
+**Status:** Portal and Full master: done (checked 13 Dec 2026). The section now reads as the protocol itself.
+
+### 35. Part 1, Fire and Evacuation: remove "set off the nearest fire alarm" (logged Sept 2026)
+
+**Status:** Portal and Full master: done (checked 13 Dec 2026). The discover-a-fire steps start with calling 000.
+
+### 36. Part 6, Promotions and Lead Magnets: no-discounting is a recommendation, not a brand rule (logged 2 Nov 2026)
+
+**Status:** Portal: done (the manager note now says "make the case rather than the ruling"; checked 13 Dec 2026). Trainer master: never had the rule wording. Manager cheat sheet: not checked, the rebuild from the portal text covers it.
+
+### 37. Part 2 Ikigai visual and Part 3 Newie payment option (logged Sept 2026)
+
+**Status:** Portal and Full master: done (checked 13 Dec 2026). Part 2 has the four-circle diagram and Taylor's worked example; Part 3 lists Newie with the same treatment as the other options (raised by Dylan Heycox).
