@@ -36,12 +36,18 @@ export const part8: OnboardingPart = {
     {
       heading: "Communicate regularly",
       body: [
-        "A quick weekly check-in keeps motivation up and catches problems before they harden into reasons to quit. A good check-in celebrates a win, gives one useful tip, and opens the door for them to tell you what's actually going on.",
-        "“Hi Jane, solid week. Your deadlift set-up looked sharp on Thursday. How are the legs pulling up? Anything you want to hit harder next week?”",
+        "A quick weekly check-in keeps motivation up and catches problems before they harden into reasons to quit. A good check-in celebrates a win, plays back their thing, and opens the door for them to tell you what's actually going on.",
+        "**Their thing** is an idea or plan the client came up with in session, or something personal they mentioned. A plan they came up with themselves is far more likely to stick than a tip you hand them. Near the end of a session, ask something like “What's one thing that would make [their tricky habit] easier this week?” and let them answer. If they're stuck, offer two options and let them choose. The check-in then plays it back: “Keen to hear how the shoes-by-the-door idea goes for Sunday's walk.”",
+        "“Hi Jane, solid week. Your deadlift set-up looked sharp on Thursday. How are the legs pulling up? Anything you'd like to change up next week?”",
+        "**The check-in menu.** Pick one or two from each line, not all of them, so it never reads like a form:",
+        "- **A win you noticed:** a technique improvement, consistency, something they did outside sessions, or how they handled a tough week.",
+        "- **Their thing:** play back their idea or plan from the session, or follow up on something personal they mentioned (a work deadline, a kid's footy final).",
+        "- **An open door:** “Anything I should know before Tuesday?”, “How's the body feeling?”, “What's coming up this week that might get in the way?” or “Anything you'd like to change up?”",
+        "Keep it to three or four lines, and send it on the same day each week so clients come to expect it. A recurring reminder in your coaching app helps.",
         "A check-in isn't being on call around the clock. Set the boundary early (Part 4 covers channels and boundaries in full).",
       ],
       activities: [
-        { key: "weekly-checkin-draft", prompt: "Draft a weekly check-in message you'd actually send.", multiline: true },
+        { key: "weekly-checkin-draft", prompt: "Draft a check-in for one of your current clients using the menu.", multiline: true },
       ],
       managerNote:
         "Watch for PTs who treat check-ins as admin to batch on a Sunday night. The value is in the specificity. If they can't reference something real about the client, they haven't been paying attention in sessions, which is the deeper problem to fix.",
@@ -109,7 +115,7 @@ export const part8: OnboardingPart = {
       workedExample:
         "Jane's quarterly check-in with Taylor: her stamina on shift is noticeably better and she says so, she gives honest feedback that the early sessions ran a touch long, and she mentions her roster's about to get heavier. Taylor spots the wobble, messages her that week, and they quietly shift her training schedule to fit the new roster before it ever becomes a reason to stop. No hard sell, just a problem solved early.",
       managerNote:
-        "The value here is catching drift early, so push PTs to actually read the answers and act on them, not file them away. A ‘the frequency's felt like a lot lately’ on a form is a client quietly telling you they're wobbling, and the PT who follows up that week tends to keep them. Reviews are the highest-leverage, lowest-cost marketing a PT has, and most never ask: coach them to ask once when the client's buzzing, then set a yearly reminder for long-termers. Flag anyone tempted to offer a freebie for a review: that breaches Google's policy and it's off-brand.",
+        "The value here is catching drift early, so push PTs to actually read the answers and act on them, not file them away. A ‘the frequency's felt like a lot lately’ on a form is a client quietly telling you they're wobbling, and the PT who follows up that week tends to keep them. Reviews are the highest-leverage, lowest-cost marketing a PT has, and most never ask: coach them to ask once when the client's buzzing, then set a yearly reminder for long-termers. Flag anyone tempted to offer a freebie for a review: that breaches Google's review policy.",
     },
     {
       heading: "Common reasons clients leave, and what to do",
@@ -137,7 +143,7 @@ export const part8: OnboardingPart = {
         { key: "referral-ask-draft", prompt: "Draft a referral ask you'd send a happy client. Keep the thank-you value-add.", multiline: true },
       ],
       managerNote:
-        "Referral thank-yous are where PTs reach for a discount on reflex. Keep it value-add: a bonus session or a workshop keeps the reward on brand and inside the relationship. Same thinking as loyalty: value-add beats dollars off.",
+        "Referral thank-yous are where PTs reach for a discount on reflex. Keep it value-add: a bonus session or a workshop keeps the reward about the coaching and inside the relationship. Same thinking as loyalty: value-add beats dollars off.",
     },
     {
       heading: "Ending a client relationship cleanly",
@@ -157,7 +163,8 @@ export const part8: OnboardingPart = {
       heading: "Win-back: re-engaging lapsed clients",
       body: [
         "A lapsed client is warmer than a cold lead: they already know and trust you. Be clear who you're chasing (drifted off, not the ones you ended for cause). Lead with care, not a pitch. A couple of times a year, go back through your lapsed list and reconnect, treating re-entry as value-add (a complimentary catch-up), never a price cut.",
-        "“Hi Jane, you popped into my head this week, it's been a while. No agenda, just wondering how your training's been going. If you ever feel like getting back into it, the door's always open and the first catch-up's on me.”",
+        "“Hi Jane, you popped into my head this week, it's been a while. No agenda, just wondering how your training's been going. If you ever feel like getting back into it, the door's always open and the first catch-up's on me. And if you'd rather I didn't check in, just let me know. No hard feelings at all.”",
+        "A win-back offer promotes your service, so it needs a way to opt out, the same as the 2-month reconnect in Part 7. Honour any opt-out straight away, and don't contact that person about training again unless they reach out first. Open with something specific you remember about them, so it never reads like a mass text.",
       ],
       activities: [
         { key: "winback-message-draft", prompt: "Draft a win-back message for a client who drifted off months ago.", multiline: true },
