@@ -780,7 +780,7 @@ whole migration chain against a local Postgres 16.
 
 ### Part 7 workbook amendments (15 to 18 Nov 2026, branch `claude/tender-gauss-hfm632`)
 
-Karl's running list is `docs/workbook-amendments-part7.md`, with every decision
+Karl's running list is `docs/workbook-amendments.md`, with every decision
 recorded against its item. **Everything below is merged and live** (PRs #49,
 #51, #52, #53, #54, #55; migrations `0020` to `0024`, all applied to live and
 verified). Karl tested each PR on its Vercel preview before merging.
