@@ -145,6 +145,13 @@ SPECS[9] = [
     ("AFTER", "Bookkeeping: a bookkeeper or BAS agent", "The test is simple.", [
         "Not every hand-off needs a person. AI tools can take a share of the load too, such as drafting captions in your voice, planning a month of content, turning session notes into tidy check-in messages, or writing first drafts of emails and admin. Set them up with your business details and the way you write, and treat what they produce as a first draft to check. Keep clients' personal and health information out of any AI tool unless you're sure it's stored securely.",
     ]),
+    # item 26 (added 14 Dec 2026, applied on top of the 13 Dec rebuild)
+    ("AFTER", "Expect these benchmarks to shift as the gym builds its own data.", "Expect these benchmarks to shift as the gym builds its own data.", [
+        "**Business health** in the PT portal (the Business health tab) keeps all three sets for you: a weekly log, a monthly log, and a dashboard showing your latest numbers against your targets. Leads contacted, consults booked and sign-ons fill in from your own leads in the portal, including leads you add yourself. You enter sessions, clients, revenue and the monthly numbers. The targets start as rough starting points, the same ballparks as above, and you change them to suit you. It's optional.",
+        "**It's private to you.** Only you can see your business health in the portal. The PT Manager can't, and there's no setting that changes that. Like any app, the system administrator has technical access to the database, but your dashboard is never viewed. If you want to talk your numbers through with someone, show them from your own login. If you leave, you can download your data and then delete it.",
+    ]),
+    ("M:R", "Use the weekly numbers to show them where they're actually losing people,",
+     "The Business health tab is private to each PT and you can't see it, so ask them to walk you through their weekly numbers from their own login, and use that to show them where they're actually losing people,", 1),
 ]
 
 SPECS[10] = [

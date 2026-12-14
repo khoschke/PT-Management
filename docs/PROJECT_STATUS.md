@@ -865,8 +865,8 @@ masters are rebuilt in Drive; the combined masters wait for Karl's full pass.
   and both `.md`, "amended only": untouched sections keep the master's own
   text. The new files sit beside the originals in Drive with "(rebuilt 13 Dec
   2026)" in the name. **Karl swaps them in** and deletes the originals and the
-  Part 7 "(updated 18 Nov 2026)" copies. Item 26's masters wait for its portal
-  build. Method: `tools/workbook-masters/README.md`.
+  Part 7 "(updated 18 Nov 2026)" copies. Item 26 followed on 14 Dec, so
+  Part 9 and the Full files carry "(rebuilt 14 Dec 2026)" instead. Method: `tools/workbook-masters/README.md`.
 - **Unverified lead import (change list Batch 2, 19 Nov 2026).** The PT
   Manager uploads GymMaster's weekly New Members report at `/admin/import`
   ("Import unverified" on the lead board) after email 2. It previews every

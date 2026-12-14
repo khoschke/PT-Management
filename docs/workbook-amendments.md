@@ -16,7 +16,7 @@ The single list of changes to the PT Workbook and the PT portal. Every workbook 
 
 **Every amended section rebuilt in the masters (Karl asked, "amended only" mode).** Sections an amendment touched take the portal wording in the master's own style; every other section keeps the master's fuller text. Rebuilt: all 20 per-part sources, both combined masters, the full PT Workbook PDF and both combined `.md`. There is no Cheat Sheet PDF, so none was made. Each file was uploaded beside its original with "(rebuilt 13 Dec 2026)" in the name: the Drive connector can't overwrite a file it didn't make, so **Karl swaps them in** and then deletes the originals and the Part 7 "(updated 18 Nov 2026)" copies, which the rebuild supersedes. Tooling and method: `tools/workbook-masters/README.md`.
 
-Covered: items 2, 3, 5 to 10, 12 to 19, 21 to 25, 27 to 31, plus the title rename (item 9). Items 1 and 4 needed nothing (the masters were already clean). Item 26's masters wait for its portal build.
+Covered: items 2, 3, 5 to 10, 12 to 19, 21 to 25, 27 to 31, plus the title rename (item 9). Items 1 and 4 needed nothing (the masters were already clean). Item 26 followed on 14 Dec 2026 once its portal build merged: Part 9 (both per-part files), both Full masters, the PDF and both `.md` were rebuilt again as "(rebuilt 14 Dec 2026)", and the 13 Dec versions of those files were moved to the Drive trash.
 
 ## Progress notes (17 to 18 Nov 2026)
 
@@ -61,39 +61,7 @@ Untouched sections keep the master's own wording; changed sections use the new p
 
 Items 20 to 27 came in from the Kinetic Hustl project list on 13 Dec 2026 (PR #85); that project doc now points here.
 
-### 26. PT portal build: a private Business Health dashboard for each PT (logged 12 Dec 2026)
-
-**Status:** Portal: built 13 Dec 2026, waiting on migration `0030` and the PR merge (move to Done once both are live). Masters: rebuild (Part 9's copy is updated in the portal).
-
-**Where:** the PT portal, plus `part9.ts`, "Tracking your business health" (the paragraph at line 96 and the Business Health Tracker link). PT portal and masters.
-
-**What:** the Business Health Tracker is a Google Sheet with weekly and monthly logs and a dashboard. Karl wants it rebuilt as an interactive dashboard in the portal, the way the metrics sheet became **My numbers**, optional for each PT. Unlike My numbers and My Development, which the PT Manager can see (the Trainer filter on Metrics), this covers a PT's own business and finances, so it stays separate from them.
-
-**Decisions (Karl, 12 Dec 2026):**
-- Build it as a portal dashboard, optional for each PT.
-- **Fully private, with no sharing switch.** Only the PT can ever see their own dashboard. The PT Manager has no access, not even by request through the portal. If a PT wants to share something, they show it from their own login on their own device. Safer for both parties.
-
-**Fix:**
-1. **Rebuild the sheet as a dashboard:** weekly (leads contacted, booked consults, consults reaching a sales chat, sign-ons, paid sessions delivered, active paying clients, recurring revenue, sessions per client), monthly (churn, average length of stay, referrals) and a view against the section's targets.
-2. **Fill in what the portal already knows:** leads contacted, consults booked and sign-ons come straight from the PT's own leads, including own leads (item 8). Sessions, clients and revenue are entered by the PT.
-3. **Private to the PT only:** no manager view, no sharing setting, no admin screen that shows it, and not included in the Metrics Trainer filter. Say it plainly and honestly on the page, e.g. "Only you can see this in the portal. The PT Manager can't. Like any app, the system administrator has technical access to the database, but your dashboard is never viewed."
-4. **Enforce it in the database, not just the screen:** RLS so only the owning PT can read or write the rows. Manager and admin accounts are blocked at the database level. Add the assertion to `supabase/reconcile/01_audit_live_schema.sql`.
-5. **When a PT leaves:** let them export their data, then delete it.
-6. **Update Part 9:** point the link at the dashboard, describe it accurately, and say it's private to each PT. The figure rule applies to any example targets shown.
-
-**Note:** Karl's own Kinetic Hustl dashboard (calendar, portal and Xero) could start from this rather than being built separately.
-
-**Built (13 Dec 2026):**
-- `/admin/business-health`, nav **Business health**, trainers only. Weekly log (sales chats, paid sessions, active paying clients, recurring revenue, notes), monthly log (clients at start, new, lost, referrals, why people left), and a dashboard of the latest week and month against targets, plus contacted-to-booked and booked-to-signed-on over the last 4 weeks.
-- **Auto-filled from the PT's leads:** leads contacted (first contact), consults booked (first Comp. Booked), sign-ons (first Converted), each in the Brisbane week it first happened, own leads included. Consults reaching a sales chat stays PT-entered, with the portal's Attended count shown beside it as a prompt.
-- **Churn** is lost over clients at start, as the sheet had it. **Average stay** is now worked out from churn (1 over the pooled churn of the last 12 logged months) rather than typed in. **Revenue** is entered, not estimated: the sheet's estimate needed a session rate and app fee, and the portal doesn't hold a PT's prices.
-- **Targets (settled from the sheet's own Targets & Settings tab):** each PT's own, editable, starting from the sheet's ballparks (25 clients, 25 sessions a week, 2 sign-ons a week, 2 sessions per client, 50% booking and sign-on rates, churn under 5%, 12-month stay, 2 referrals a month) plus Part 9's 5 leads a week. Revenue target starts blank, since it depends on what the PT charges. Framed on the page as starting points, not rules.
-- **Privacy:** migration `0030_business_health.sql`. Rows keyed on `auth.uid()`, not `trainer_id` (a manager can edit a profile's trainer link; they can't change their own uid). One policy per table, own rows and trainer role only, no `is_manager()`. Audit rows added. Checked on a throwaway database: another trainer, the manager (even relinked to the PT's trainer row), the owner and anon all see nothing. The page says so in Karl's words.
-- **Leaving:** CSV download of each log, then type DELETE to remove all three tables' rows. Deleting the auth account cascades too.
-- **Part 9 portal copy:** "Tracking your business health" now points at the tab, describes it, and says it's private. The Manager-view note no longer implies the PT Manager can see the numbers: it says to ask the PT to walk them through from their own login. Activity key unchanged.
-- **To go live:** apply `0030` in the Supabase SQL editor, then merge.
-- **Page copy (Karl, 13 Dec 2026):** the page stands alone for PTs who use the portal without the workbook, so its intro no longer mentions Part 9. The privacy box is now one line under the intro ("Only you can see this. The PT Manager can't."), with the full wording, including the system administrator line, moved to "Your data" at the bottom.
-
+Nothing open as of 14 Dec 2026.
 
 ## Done
 
@@ -590,6 +558,39 @@ Optional: a line noting that most people have a natural dip in alertness in the 
 **Fix:** add a short paragraph. Suggested wording:
 
 > "Not every hand-off needs a person. AI tools can take a share of the load too, such as drafting captions in your voice, planning a month of content, turning session notes into tidy check-in messages, or writing first drafts of emails and admin. Set them up with your business details and the way you write, and treat what they produce as a first draft to check. Keep clients' personal and health information out of any AI tool unless you're sure it's stored securely."
+
+### 26. PT portal build: a private Business Health dashboard for each PT (logged 12 Dec 2026)
+
+**Status:** Portal: done 13 Dec 2026 (PRs #89 and #90 merged, migration `0030` applied and checked live with RLS on, 14 Dec 2026). Masters: rebuilt 14 Dec 2026 (Part 9, both Full masters, the PDF and `.md`); the new files sit beside the originals on Drive for Karl to swap in.
+
+**Where:** the PT portal, plus `part9.ts`, "Tracking your business health" (the paragraph at line 96 and the Business Health Tracker link). PT portal and masters.
+
+**What:** the Business Health Tracker is a Google Sheet with weekly and monthly logs and a dashboard. Karl wants it rebuilt as an interactive dashboard in the portal, the way the metrics sheet became **My numbers**, optional for each PT. Unlike My numbers and My Development, which the PT Manager can see (the Trainer filter on Metrics), this covers a PT's own business and finances, so it stays separate from them.
+
+**Decisions (Karl, 12 Dec 2026):**
+- Build it as a portal dashboard, optional for each PT.
+- **Fully private, with no sharing switch.** Only the PT can ever see their own dashboard. The PT Manager has no access, not even by request through the portal. If a PT wants to share something, they show it from their own login on their own device. Safer for both parties.
+
+**Fix:**
+1. **Rebuild the sheet as a dashboard:** weekly (leads contacted, booked consults, consults reaching a sales chat, sign-ons, paid sessions delivered, active paying clients, recurring revenue, sessions per client), monthly (churn, average length of stay, referrals) and a view against the section's targets.
+2. **Fill in what the portal already knows:** leads contacted, consults booked and sign-ons come straight from the PT's own leads, including own leads (item 8). Sessions, clients and revenue are entered by the PT.
+3. **Private to the PT only:** no manager view, no sharing setting, no admin screen that shows it, and not included in the Metrics Trainer filter. Say it plainly and honestly on the page, e.g. "Only you can see this in the portal. The PT Manager can't. Like any app, the system administrator has technical access to the database, but your dashboard is never viewed."
+4. **Enforce it in the database, not just the screen:** RLS so only the owning PT can read or write the rows. Manager and admin accounts are blocked at the database level. Add the assertion to `supabase/reconcile/01_audit_live_schema.sql`.
+5. **When a PT leaves:** let them export their data, then delete it.
+6. **Update Part 9:** point the link at the dashboard, describe it accurately, and say it's private to each PT. The figure rule applies to any example targets shown.
+
+**Note:** Karl's own Kinetic Hustl dashboard (calendar, portal and Xero) could start from this rather than being built separately.
+
+**Built (13 Dec 2026):**
+- `/admin/business-health`, nav **Business health**, trainers only. Weekly log (sales chats, paid sessions, active paying clients, recurring revenue, notes), monthly log (clients at start, new, lost, referrals, why people left), and a dashboard of the latest week and month against targets, plus contacted-to-booked and booked-to-signed-on over the last 4 weeks.
+- **Auto-filled from the PT's leads:** leads contacted (first contact), consults booked (first Comp. Booked), sign-ons (first Converted), each in the Brisbane week it first happened, own leads included. Consults reaching a sales chat stays PT-entered, with the portal's Attended count shown beside it as a prompt.
+- **Churn** is lost over clients at start, as the sheet had it. **Average stay** is now worked out from churn (1 over the pooled churn of the last 12 logged months) rather than typed in. **Revenue** is entered, not estimated: the sheet's estimate needed a session rate and app fee, and the portal doesn't hold a PT's prices.
+- **Targets (settled from the sheet's own Targets & Settings tab):** each PT's own, editable, starting from the sheet's ballparks (25 clients, 25 sessions a week, 2 sign-ons a week, 2 sessions per client, 50% booking and sign-on rates, churn under 5%, 12-month stay, 2 referrals a month) plus Part 9's 5 leads a week. Revenue target starts blank, since it depends on what the PT charges. Framed on the page as starting points, not rules.
+- **Privacy:** migration `0030_business_health.sql`. Rows keyed on `auth.uid()`, not `trainer_id` (a manager can edit a profile's trainer link; they can't change their own uid). One policy per table, own rows and trainer role only, no `is_manager()`. Audit rows added. Checked on a throwaway database: another trainer, the manager (even relinked to the PT's trainer row), the owner and anon all see nothing. The page says so in Karl's words.
+- **Leaving:** CSV download of each log, then type DELETE to remove all three tables' rows. Deleting the auth account cascades too.
+- **Part 9 portal copy:** "Tracking your business health" now points at the tab, describes it, and says it's private. The Manager-view note no longer implies the PT Manager can see the numbers: it says to ask the PT to walk them through from their own login. Activity key unchanged.
+- **To go live:** apply `0030` in the Supabase SQL editor, then merge.
+- **Page copy (Karl, 13 Dec 2026):** the page stands alone for PTs who use the portal without the workbook, so its intro no longer mentions Part 9. The privacy box is now one line under the intro ("Only you can see this. The PT Manager can't."), with the full wording, including the system administrator line, moved to "Your data" at the bottom.
 
 ### 27. Part 10, "Review and ongoing development": works for new and existing PTs (logged 13 Dec 2026)
 
