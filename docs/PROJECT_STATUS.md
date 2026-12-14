@@ -861,7 +861,7 @@ masters are rebuilt in Drive; the combined masters wait for Karl's full pass.
   in (tooling and method: `tools/workbook-masters/`).
 - **Combined masters, PDFs and `.md`: rebuilt 13 Dec 2026** (Karl asked once
   the amendments list was settled). Every part's amended sections were rebuilt
-  in all 20 per-part sources, both combined masters, the full PT Workbook PDF
+  in all 20 per-part sources, both combined masters, both full PDFs
   and both `.md`, "amended only": untouched sections keep the master's own
   text. The new files sit beside the originals in Drive with "(rebuilt 13 Dec
   2026)" in the name. **Karl swaps them in** and deletes the originals and the
