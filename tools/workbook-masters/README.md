@@ -1,4 +1,33 @@
-# Rebuilding a workbook part's .docx masters
+# Rebuilding the workbook's .docx masters
+
+## Whole-workbook rebuild (13 Dec 2026)
+
+Applies the settled amendments (`docs/workbook-amendments.md`) to every master
+in place, "amended only": sections an amendment touched take the portal
+wording in the master's style, everything else keeps the master's own text.
+
+- `rebuild_specs.py`: `SPECS[1..10]`, the edits per part. Ops: `R` (replace
+  text inside runs), `AFTER`/`BEFORE` (insert paragraphs cloned from a template
+  paragraph; `**bold**` and a leading `- ` for bullets), `ACT` (clone an
+  activity with its answer lines), `NOTE` (clone a manager note box). Prefix an
+  anchor with `M:` or `W:` to apply it to the Cheat Sheet or Workbook only.
+- `rebuild.py KIND DOCUMENT_XML`: KIND is `W`, `M`, `FullW` or `FullM`. A
+  per-part file takes its part number from its directory name (`W08`). Full
+  masters scope each part's edits by its "Part N" title paragraph and skip
+  Part 7, which is transplanted instead.
+- `transplant.py FULL_XML PART_XML N`: swaps Part N's body in a Full master
+  for the rebuilt per-part body (used for Part 7, whose per-part masters
+  already carried the 18 Nov changes the Full masters lacked).
+
+Steps: download every master, unzip, `merge_runs.py`, run `rebuild.py`, zip
+with `zip -XrDy`, `validate.py --original`, then check: text diff of each Full
+master against its concatenated rebuilt parts (should be empty), no "Mel" in
+Parts 6 and 8, no em dashes, and render to look at the changed pages. The
+Full PDF comes from `soffice`; the `.md` from
+`pandoc -t markdown --markdown-headings=setext`. Upload beside the originals
+with "(rebuilt DATE)" in the name; Karl swaps them in.
+
+## Part 7 per-part rebuild (18 Nov 2026)
 
 Used on 18 Nov 2026 to apply the Part 7 amendments to the per-part masters in
 Drive. The Drive connector can't overwrite a file, so the flow is: download the
