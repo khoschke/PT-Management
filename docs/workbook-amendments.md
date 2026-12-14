@@ -61,7 +61,7 @@ Untouched sections keep the master's own wording; changed sections use the new p
 
 Items 20 to 27 came in from the Kinetic Hustl project list on 13 Dec 2026 (PR #85); that project doc now points here.
 
-Nothing open as of 14 Dec 2026.
+Nothing open right now.
 
 ## Done
 
@@ -561,7 +561,7 @@ Optional: a line noting that most people have a natural dip in alertness in the 
 
 ### 26. PT portal build: a private Business Health dashboard for each PT (logged 12 Dec 2026)
 
-**Status:** Portal: done 13 Dec 2026 (PRs #89 and #90 merged, migration `0030` applied and checked live with RLS on, 14 Dec 2026). Masters: rebuilt 14 Dec 2026 (Part 9, both Full masters, the PDF and `.md`); the new files sit beside the originals on Drive for Karl to swap in.
+**Status:** Portal: done 14 Dec 2026 (PRs #89 and #90 merged; migration `0030` applied to live 14 Dec 2026 and verified). Masters: rebuilt 14 Dec 2026 (Part 9, both Full masters, the PDF and `.md`); the new files sit beside the originals on Drive for Karl to swap in.
 
 **Where:** the PT portal, plus `part9.ts`, "Tracking your business health" (the paragraph at line 96 and the Business Health Tracker link). PT portal and masters.
 
@@ -589,7 +589,7 @@ Optional: a line noting that most people have a natural dip in alertness in the 
 - **Privacy:** migration `0030_business_health.sql`. Rows keyed on `auth.uid()`, not `trainer_id` (a manager can edit a profile's trainer link; they can't change their own uid). One policy per table, own rows and trainer role only, no `is_manager()`. Audit rows added. Checked on a throwaway database: another trainer, the manager (even relinked to the PT's trainer row), the owner and anon all see nothing. The page says so in Karl's words.
 - **Leaving:** CSV download of each log, then type DELETE to remove all three tables' rows. Deleting the auth account cascades too.
 - **Part 9 portal copy:** "Tracking your business health" now points at the tab, describes it, and says it's private. The Manager-view note no longer implies the PT Manager can see the numbers: it says to ask the PT to walk them through from their own login. Activity key unchanged.
-- **To go live:** apply `0030` in the Supabase SQL editor, then merge.
+- **Live (14 Dec 2026):** `0030` applied through the Supabase connector. Full audit 102 checks, 100 PRESENT (only 0007/0008 missing, as expected). Privacy exercised against live as real accounts inside a rolled-back block: the PT reads and writes their own rows, another trainer sees and changes 0, the PT Manager sees 0 and can't write, an owner and staff see 0, anon is denied, delete-all leaves 0. All three tables empty afterwards.
 - **Page copy (Karl, 13 Dec 2026):** the page stands alone for PTs who use the portal without the workbook, so its intro no longer mentions Part 9. The privacy box is now one line under the intro ("Only you can see this. The PT Manager can't."), with the full wording, including the system administrator line, moved to "Your data" at the bottom.
 
 ### 27. Part 10, "Review and ongoing development": works for new and existing PTs (logged 13 Dec 2026)
