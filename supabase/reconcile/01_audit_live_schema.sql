@@ -525,5 +525,28 @@ from (
     and exists (select 1 from information_schema.columns
                 where table_name = 'trainer_documents' and column_name = 'drive_sync_error')
     and to_regclass('public.trainer_documents_drive_pending_idx') is not null
+
+  -- 0030_business_health -------------------------------------------------------------
+  union all select '0030', 'relations business_health_weeks, _months, _targets (RLS on)',
+    (select count(*) from pg_class
+      where oid in (to_regclass('public.business_health_weeks'),
+                    to_regclass('public.business_health_months'),
+                    to_regclass('public.business_health_targets'))
+        and relrowsecurity) = 3
+  union all select '0030', 'business health is private: one own-rows trainer policy per table, none for managers',
+    (select count(*) from pg_policies
+      where schemaname = 'public'
+        and tablename in ('business_health_weeks', 'business_health_months', 'business_health_targets')) = 3
+    and (select count(*) from pg_policies
+          where schemaname = 'public'
+            and tablename in ('business_health_weeks', 'business_health_months', 'business_health_targets')
+            and qual like '%auth.uid()%' and qual like '%my_role()%'
+            and with_check like '%auth.uid()%'
+            and qual not like '%is_manager%' and with_check not like '%is_manager%') = 3
+  union all select '0030', 'anon cannot read business health tables',
+    to_regclass('public.business_health_weeks') is not null
+    and not has_table_privilege('anon', 'public.business_health_weeks', 'select')
+    and not has_table_privilege('anon', 'public.business_health_months', 'select')
+    and not has_table_privilege('anon', 'public.business_health_targets', 'select')
 ) checks
 order by migration, item;

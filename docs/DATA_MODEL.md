@@ -8,6 +8,8 @@ Bare `created_at` and `updated_at` stamps are left off most tables on purpose, t
 
 Update this when a migration adds or changes a table.
 
+`0025` to `0029` (rent-free weeks, owner role, compliance checklist, Drive copies) are not drawn yet. `0030` (Business health, item 26) is: its three tables hang off `auth.users`, not `trainers`, on purpose. They are private to the owning trainer account, with no manager policy (see the migration's header).
+
 ```mermaid
 erDiagram
     auth_users ||--o| profiles : "logs in as"
@@ -34,6 +36,10 @@ erDiagram
     trainers ||--o| trainer_setup_checklists : "setup header"
     trainers ||--o{ trainer_setup_checklist_items : "ticks off"
     setup_checklist_items ||--o{ trainer_setup_checklist_items : "template for"
+
+    auth_users ||--o{ business_health_weeks : "own weekly log (private)"
+    auth_users ||--o{ business_health_months : "own monthly log (private)"
+    auth_users ||--o| business_health_targets : "own targets (private)"
 
     auth_users {
         uuid id PK "Supabase Auth"
@@ -211,5 +217,29 @@ erDiagram
         text note
         uuid updated_by FK "auth.users"
         timestamptz updated_at
+    }
+    business_health_weeks {
+        uuid user_id PK "auth.uid(), not trainer_id"
+        date week_start PK "Monday"
+        int sales_chats
+        int paid_sessions
+        int active_clients
+        numeric recurring_revenue
+        text note
+    }
+
+    business_health_months {
+        uuid user_id PK
+        date month_start PK "1st of month"
+        int clients_at_start
+        int new_clients
+        int clients_lost
+        int referrals
+        text note
+    }
+
+    business_health_targets {
+        uuid user_id PK
+        numeric leads_contacted "and ten more targets, null = none"
     }
 ```

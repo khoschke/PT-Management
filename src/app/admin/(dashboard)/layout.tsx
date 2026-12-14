@@ -106,6 +106,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
               // A trainer's own numbers (Karl, 18 Nov 2026). Same page as the
               // manager's Metrics; RLS limits it to their own leads.
               ...(isTrainer ? [{ href: "/admin/metrics", label: "My numbers" }] : []),
+              // Business health (item 26; Karl, 12 Dec 2026). Trainers only, and
+              // private to each one: there is deliberately no manager link.
+              ...(isTrainer ? [{ href: "/admin/business-health", label: "Business health" }] : []),
               ...(seesOwnDevelopment(user.profile.role)
                 ? [{ href: "/admin/development", label: "My development" }]
                 : []),

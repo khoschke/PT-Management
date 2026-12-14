@@ -96,19 +96,20 @@ export const part9: OnboardingPart = {
         "**Sales metrics (weekly):** leads contacted, booked consults, consults reaching a sales chat, sign-ons. Orientation while building your book: contact 5-10 leads/week, turn about half into booked consults, sign roughly 4-6 of every 10 you sit down with.",
         "**Business metrics (weekly):** paid sessions delivered, active paying clients, recurring revenue, sessions per client (two a week is the default for meaningful progress). A PT ramping up builds toward 15-20 active clients in six months; established sits around 25-35 active clients and 20-30 sessions/week.",
         "**Experience metrics (monthly):** churn, average length of stay, referrals. Healthy is roughly: monthly churn under 5%, average stay 9-12+ months, a referral or two a month. A churn spike with falling referrals is an experience problem, not a marketing one.",
-        "The Fitaz Gym Business Health Tracker builds all three straight into a weekly log, monthly log, and a live dashboard against targets. Use it rather than a spreadsheet from scratch.",
+        "**Business health** in the portal (the Business health tab) keeps all three for you: a weekly log, a monthly log, and a dashboard showing your latest numbers against your targets. Leads contacted, consults booked and sign-ons fill in from your own leads in the portal, including leads you add yourself. You enter sessions, clients, revenue and the monthly numbers. The targets start as rough starting points, the same ballparks as above, and you change them to suit you. It's optional.",
+        "**It's private to you.** Only you can see your business health in the portal. The PT Manager can't, and there's no setting that changes that. Like any app, the system administrator has technical access to the database, but your dashboard is never viewed. If you want to talk your numbers through with someone, show them from your own login. If you leave, you can download your data and then delete it.",
       ],
       activities: [
         { key: "business-health-tracking-plan", prompt: "Which numbers will you track each week and each month, and where will you keep them?", multiline: true },
       ],
       links: [
         {
-          label: "Business Health Tracker (weekly/monthly logs + dashboard)",
-          url: "https://docs.google.com/spreadsheets/d/1GmGjfPHrNKMN5W2rHipGdZ4H0pIzrZjBW8jVdpgrv08/edit",
+          label: "Business health (your private weekly and monthly logs and dashboard)",
+          url: "/admin/business-health",
         },
       ],
       managerNote:
-        "Most new PTs obsess over the top of the funnel (chase more leads) when their real leak is the sales chat. Use the weekly numbers to show them where they're actually losing people. The sessions-per-client number is the early-warning metric: a client quietly dropping from twice a week to once a fortnight rarely announces they're leaving, the frequency just fades. On churn, make sure they capture the why behind every cancellation, not just the number. A pattern of ‘too expensive’ is a value-framing problem, ‘got bored’ is a programming or community problem. Read churn alongside referrals before they conclude it's a marketing issue.",
+        "Most new PTs obsess over the top of the funnel (chase more leads) when their real leak is the sales chat. The Business health tab is private to each PT and you can't see it, so ask them to walk you through their weekly numbers from their own login, and use that to show them where they're actually losing people. The sessions-per-client number is the early-warning metric: a client quietly dropping from twice a week to once a fortnight rarely announces they're leaving, the frequency just fades. On churn, make sure they capture the why behind every cancellation, not just the number. A pattern of ‘too expensive’ is a value-framing problem, ‘got bored’ is a programming or community problem. Read churn alongside referrals before they conclude it's a marketing issue.",
     },
     {
       heading: "Reassessing your business model",
