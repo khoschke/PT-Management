@@ -680,3 +680,19 @@ Optional: a line noting that most people have a natural dip in alertness in the 
 ### 37. Part 2 Ikigai visual and Part 3 Newie payment option (logged Sept 2026)
 
 **Status:** Portal and Full master: done (checked 13 Dec 2026). Part 2 has the four-circle diagram and Taylor's worked example; Part 3 lists Newie with the same treatment as the other options (raised by Dylan Heycox).
+
+### 38. Part 1, "Safety and emergency protocols": add skipping (logged 16 Dec 2026)
+
+**Status:** Portal: done 16 Dec 2026, live once its pull request is merged. Masters: rebuild (Part 1 was last rebuilt on 13 Dec 2026, before this item).
+
+**Where:** Part 1, "Safety and emergency protocols", straight after "Other situations". PT portal and masters (in the masters, under "Other Situations").
+
+**What:** Fitaz Gym now has a skipping rule and the workbook didn't mention it, so new PTs would miss it. It's a genuine gym rule, not a suggestion: agreed with Julie Manners and okayed by Danny on 15 Dec 2026.
+
+**Fix:** Two trainer-facing paragraphs: the rule with the safety reason first, then what to say to someone skipping on the gym floor, including the common sense line. No activity added, so no keys change.
+
+**Class times are left out on purpose.** The text points at the poster by the ropes, so a timetable change means updating one thing, not two.
+
+**Before merging:** get the poster up and the team email out first. The text refers to the poster, and the PTs should hear about the rule from Karl before they read it in the workbook.
+
+**Origin:** Karl, 16 Dec 2026. The full protocol, scripts and team email are in the Claude project doc `claude/skipping-protocol.md`.
