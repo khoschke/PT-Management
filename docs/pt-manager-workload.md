@@ -500,9 +500,23 @@ with it. A quiet, ordinary fortnight in January or February is worth more to
 the scope conversation than this one, because the ongoing load is the figure
 under negotiation.
 
-Also worth separating: having time to absorb Game Day is itself seasonal. The
-weeks before Christmas are quieter in Karl's own coaching business, so the
-capacity that made the absorption possible will not be there in February.
+What Karl actually reported, as distinct from what was inferred from it:
+17 December happened to be a quiet day for him, and he absorbed Game Day by
+**displacing systems work he wanted to do in his own business**. That is an
+opportunity cost he paid, not spare capacity he had going.
+
+An earlier version of this section claimed the capacity was seasonal, that
+December is quieter in his coaching business, and that it would not be there in
+February. Karl corrected all of it. None of it was observed, and it has been
+removed rather than softened.
+
+**NO FORWARD PREDICTIONS IN THIS DOCUMENT.** A pattern is established by
+something recurring, not by a one-off event or by a forecast. This is Karl's
+own rule from the first brief and it has been broken three times by inference
+running ahead of the data: a single moved client session read as displaced
+revenue on 6 December, one unusual week read as a standing role characteristic
+on 17 December, and a seasonality claim about February invented the same day.
+Each was corrected by Karl. Record what recurred; leave the rest alone.
 
 ### What week two added
 
