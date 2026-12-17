@@ -113,7 +113,29 @@ Each maps to a named duty in the role description.
 - **V5** Member and client support, ongoing through their journey
 - **V6** Owner liaison outside standup, including chasing decisions
 - **V7** PT rent collection oversight
-- **V8** Counter cover, unrostered, when the managers are out
+- **V8** Cover for absent staff. Originally "counter cover"; broadened
+  17 December 2026 when Game Day prep arrived by the same trigger. Holds both
+  cover the contract anticipates (the counter) and cover it does not (coaching
+  and event delivery)
+- **V9** Leadership team and gym-wide business. Added 14 December 2026. Work
+  Karl is in because he sits on the leadership team, not because it concerns
+  the PT team
+- **V10** Quality assurance, floor standards and environment. Added
+  15 December 2026, from the role description's Quality Assurance section,
+  whose compliance clause was already in V4 but whose safety and standards
+  clause had no home
+
+**V9 and V10 were added from observation, not from the contract.** The
+September list was built top down and still under-covered two of the role
+description's five duty sections. Marketing and Promotion remains a named
+section with no logged activity against it; if PT-client marketing appears it
+needs its own category and must not be folded into V9.
+
+**Classify by trigger, not by subject.** Established 16 December 2026 after a
+cleaning-schedule item was nearly filed as facilities. Its subject was
+cleaning; its trigger was a member contacting Karl directly, so it is V5. The
+decomposition was built on triggers from the first message and drifting off
+that was an error.
 
 **No V component has been measured.** See Gaps.
 
@@ -132,6 +154,25 @@ Four PTs plus Karl, plus Henry pending, reachable in person, by phone and by
 message, plus members at any point in their journey. A real cost, not a
 duration. Named deliberately without an hours figure rather than smuggled into
 V2.
+
+### M: the measurement itself
+
+Raised by Karl on 16 December 2026. By the September test, time spent logging
+PT Manager work is itself caused by the role. It is recorded here as a **known
+cost with no figure**, at his request, and sits OUTSIDE the headline total.
+
+Two reasons for keeping it out. It is the single easiest line for an owner to
+dismiss, and a total containing "time spent recording my time" is softer than
+one that does not. And the measurement would otherwise be measuring itself.
+
+It answers a different and fair question: what did it cost to find this out.
+
+Also recorded: the capture method **broke its own design constraint**. The
+September brief was a method taking under five minutes a week. Logging by
+conversation, several times a day, does not. Karl was offered a once-daily
+batch on 16 December and declined it, on the grounds that an end-of-day batch
+becomes a chore or gets forgotten entirely, while logging when it suits him
+survives a bad day. His judgement, and the better one.
 
 ## The contract position
 
@@ -404,15 +445,110 @@ Rules settled during the week:
 - Decide which a session is before starting it. Reconstructing afterwards does
   not work.
 
+## Measured: week two to date, 14 to 17 December 2026
+
+Four days. Logged live, the same way as week one.
+
+| Day | Logged | Entries |
+|---|---|---|
+| Mon 14 Dec | 3 h 10 m | FGT 50, development session 45, WhatsApp 5, Claude Code 30, Claude Code 60 |
+| Tue 15 Dec | 2 h 15 m | email batch 10, FGT 50, leads block 15, testimonials 30, skipping poster 30 |
+| Wed 16 Dec | 1 h 15 m | security 7.5, cleaning 7.5, emails 60 |
+| Thu 17 Dec | 3 h 20 m | Game Day prep 200 |
+| **Total** | **10 h 00 m** | Friday, Saturday and Sunday still to come |
+
+### The composition has inverted, and this is the finding
+
+| Component | Week 1 (7 days) | Week 2 (4 days) |
+|---|---|---|
+| Fixed | 2 h 55 m, 20% | 2 h 40 m, 27% |
+| Variable | 2 h 45 m, 18% | **5 h 50 m, 58%** |
+| Capital | 7 h 13 m, 49% | 1 h 30 m, 15% |
+| Mixed | 2 h 00 m, 13% | 0 |
+
+**Variable more than doubled while capital fell by almost 80%.**
+
+This is the peak-and-steady-state argument arriving as evidence rather than
+reasoning. Week one was dominated by the portal and workbook push. As that
+tapered, the total did not fall with it: operational work expanded into the
+space. Game Day prep alone, at 200 minutes, exceeds week one's entire variable
+total of 165 minutes.
+
+Two weeks is not a trend. But it is the first direct evidence that **the
+ongoing load does not shrink when the building stops**, which is precisely
+what the steady-state figure has to establish.
+
+### What week two added
+
+**V7 rent collection oversight is now the only variable category never
+observed.** Nine of ten have appeared in eleven logged days, including V3
+recruitment and V5 member support, both of which first appeared this week.
+
+**The development session cost 75 minutes, not 30.** It ran 45 rather than the
+scheduled 30, with 30 minutes of prep on the Sunday. Attendance was Shahd only,
+of four PTs invited. Against a contracted KPI of one technical session per
+quarter, the block closed having run fortnightly at two and a half times its
+visible cost per session.
+
+**A fixed commitment did not fire.** The Weekly Standup was cancelled on
+14 December. Its instance was deleted from the calendar rather than left
+counting 30 minutes that did not happen, and the absence is recorded on the F3
+entry so it does not read as a logging gap. Recurring entries are a plan, not a
+record.
+
+**No mixed entries at all.** The rules settled in week one, building is C and
+operating is V, decide which before starting, appear to have held.
+
+**Game Day prep is the sharpest scope entry in the dataset.** The head coach
+was sick, the gym was under-prepared, and Karl absorbed 3 h 20 m two days
+before the event: the workout, the event poster, the TV card, zone posters,
+scorecards and the master score sheet. Event delivery appears nowhere in the
+role description. At 200 minutes it is the largest single entry logged and 67%
+of the contracted week in one sitting.
+
+### Corrections run in both directions
+
+Three reported durations have been revised against evidence or recall. Recorded
+because a record that only ever corrects upward is not one anybody can argue
+from.
+
+| Entry | Reported | Logged | Why |
+|---|---|---|---|
+| Part 9 audit, 12 Dec | 90 min | 84 | 90 will not fit inside Karl's own start and finish timestamps |
+| Sunday amendments, 13 Dec | 30 min | 49 | Commit span alone was 49 minutes, and span is a floor |
+| Georgio conversation, 16 Dec | 10 min | 15 | Karl recalled the real clock times, 15:25 to 15:40 |
+
+### Work that generates work
+
+Two chains in the record now run from a passing remark to standing ownership.
+
+**The skipping poster.** A five-minute chat with Julie on 9 December became a
+drafted email and poster on 15 December (30 min), then a rebuild to the 2026
+brand guidelines on 16 December, plus a team review round.
+
+**The cleaning schedule.** A member raised it with Karl, he took it to the
+team, the team made a schedule, he told the member it was done, and he is now
+verifying it happened because he is the one who promised. That verification
+needs Henry, who was away.
+
+Karl's framing: *"I'm following up a process that I helped put in place."*
+
+This is the mechanism behind the 9 December observation that the role has no
+natural ceiling. Not that Karl takes on too much, but that **fixing something
+makes him its permanent maintainer**, and nothing ever leaves the list. Two
+fifteen-minute conversations on 16 December created two new open items: a
+security email to the PTs, and the cleaning verification.
+
 ## Gaps, named as gaps
 
 | Gap | Status | What would close it |
 |---|---|---|
-| Variable components | **One week measured**, 7 to 13 Dec 2026. V3, V5 and V7 not yet observed | More logged weeks |
-| Session lead-in before the first commit | **One observation**, 32 min on 7 Dec 2026 | Four more, then take the median |
+| Variable components | **Two weeks measured**, from 7 Dec 2026. Only V7 rent oversight not yet observed | More logged weeks |
+| Session lead-in before the first commit | **Not a constant.** Three observations: 32, 18 and ~0 min. It is a function of how the session opens, cold or from existing work | Classify historical sessions by how each opened; three observations cannot |
 | Time inside Claude Project threads | **Unreachable retrospectively.** Workbook parts 1 to 8 were built there | Ask that thread for MESSAGE TIMESTAMPS, never for its estimate of hours, then apply the span method |
 | Gym floor, phone and in-person work | **Unreachable** | Log it as it happens |
 | Displaced client revenue | **One confirmed instance** | Below |
+| Cost of the measurement itself (M) | **Named, deliberately unquantified** | Nothing; Karl's choice, and it stays outside the headline |
 
 ### Displaced client revenue
 
@@ -438,12 +574,22 @@ archive; durations are not. Measured 6 December 2026:
 - **Excludes** email to members, leads and recruitment candidates, so it is a
   floor on the count as well. V1, V3 and V5 correspondence sits outside it.
 
-**How to turn the count into time without guessing.** Log V6 email sessions on
-the capture calendar for a few weeks with their real durations. That gives a
-measured minutes-per-email figure. Applying it to the historical counts then
-produces a **derived** figure for V6 back to 16 July, not a measured one, and
-it must be labelled that way wherever it appears. The counts are measured, the
-per-instance duration is measured, the product is derived.
+**This method is now in serious doubt, as at 15 December 2026.** It assumed a
+stable minutes-per-email figure. Two email sessions on the same day, in the
+same inbox, measured five-fold apart:
+
+| Session | Emails | Minutes | Per email |
+|---|---|---|---|
+| 15 Dec morning, pre-drafted | 5 to 6 | 10 | under 2 min |
+| 15 Dec afternoon, composed live | 3 | 30 | about 10 min |
+
+An average across those is meaningless, and applying it to 227 historical
+threads would produce a confident number built on nothing. The backfill is not
+dead, but it requires the sessions classified by type first, the same way the
+commit sessions do, and two observations cannot do that.
+
+This is the second time the same lesson has landed. Lead-in was not a constant
+either. **What varies is not the duration, it is the kind of session.**
 
 The frequency is a finding on its own, independent of any duration. Eleven
 outbound emails a week to a five-person team is evidence of the liaison and
