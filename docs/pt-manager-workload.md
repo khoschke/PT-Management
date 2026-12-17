@@ -478,6 +478,32 @@ Two weeks is not a trend. But it is the first direct evidence that **the
 ongoing load does not shrink when the building stops**, which is precisely
 what the steady-state figure has to establish.
 
+### Karl's caveat, and it cuts against the week two figure
+
+Recorded 17 December 2026, in his terms, because it qualifies the numbers
+above rather than sitting beside them.
+
+Week two contained two unusual conditions at once: overlapping staff leave
+across a weekend, and a crucial team member falling sick immediately before a
+major gym event. Neither is normal. Karl also notes that absorbing each other's
+gaps is mutual at Fitaz rather than one-directional, and that he picked up Game
+Day partly because he happened to have time that day.
+
+**So week two is not the steady state, and neither its total nor its
+composition should be presented as such.** That includes the inversion above.
+Some of the variable surge is anomaly, not structure, and a reader has no way
+to tell how much.
+
+This matters more than it first appears. The strongest-looking week in the
+record is the least representative one, which is an argument against leading
+with it. A quiet, ordinary fortnight in January or February is worth more to
+the scope conversation than this one, because the ongoing load is the figure
+under negotiation.
+
+Also worth separating: having time to absorb Game Day is itself seasonal. The
+weeks before Christmas are quieter in Karl's own coaching business, so the
+capacity that made the absorption possible will not be there in February.
+
 ### What week two added
 
 **V7 rent collection oversight is now the only variable category never
